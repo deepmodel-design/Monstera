@@ -1,4 +1,6 @@
 # Monstera next-generation research specification
+
+> **Current production-scope amendment (24 Dec 2026):** [Forecast-only data-purpose boundary](FORECAST_BOUNDARY.md) supersedes earlier real-market paper competition, virtual capital/returns and alternate-feed assumptions. All paper artifacts below are historical or fictional software QA only. No real Kite data may enter a paper ledger. The production Lab remains blocked pending data rights, exact source quality and real workflow timing; no strategy promotion is authorized.
 Accepted product design, 2026-12-24. This is a forward specification, not a claim of implemented features. The 2.7.0 fictional baseline and its audit evidence remain unchanged.
 
 ## Phase boundaries

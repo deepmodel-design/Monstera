@@ -20,6 +20,7 @@ from .agents import run_profile
 from .alerts import from_run
 from .models import SPECS
 from .scenario import ORIGIN,ISINS,SECTORS,SYMBOLS,frame
+from .feed import Candle
 from .universe import IST
 from .validation_demo import schedules
 from .replay import _schedule
@@ -63,6 +64,11 @@ def lease(path):
             except OSError:raise RuntimeError("another paper runner owns this workspace") from None
         yield
     finally:f.close()
+
+def require_fixture_bar(b):
+    if type(b) is not Candle or b.evidence.synthetic is not True or not b.evidence.url.startswith("fixture:"):
+        raise PermissionError("paper execution requires fictional candle provenance only")
+
 
 @dataclass
 class Book:
@@ -151,6 +157,7 @@ class Book:
         elif net<0:self.losses+=1;self.loss_sum+=net
         self.event("paper_exit",at,isin=i,horizon=h,qty=p["qty"],price=exit_price,reason=why,fee=fee,tax=tax,pnl=net,idea_id=p["idea_id"],entry=p["entered"],source="synthetic raw bar")
     def open_bar(self,h,b):
+        require_fixture_bar(b)
         i=b.isin;at=b.at;self.expire(at);self.mark(at,((i,b.open),))
         p=self.positions.get(i)
         if p:
@@ -187,6 +194,7 @@ class Book:
         self.event("paper_entry",at,isin=i,horizon=h,qty=q,price=price,fee=fee,idea_id=a["idea_id"],source="synthetic raw open")
         self.mark(at)
     def close_bar(self,h,b):
+        require_fixture_bar(b)
         i=b.isin;at=b.evidence.available_at;p=self.positions.get(i)
         if p:
             p["bars"]+=1
@@ -216,6 +224,9 @@ class Book:
             self.pending[i]=canon(a);self.event("research_idea",at,isin=i,horizon=h,idea_id=a.idea_id,source="fixture agents",stage="NOT_READY")
         if observer is not None:observer(h,"finished",None)
     def cycle(self,f,scan_inputs,enabled,observer=None):
+        # Validate all current-session inputs before any cash/mark or log mutation.
+        for h in Horizon:
+            for b in f.bars(h):require_fixture_bar(b)
         self.events=[];self.scans=[]
         for i,a in list(self.pending.items()):
             if a["horizon"] not in enabled:
@@ -373,7 +384,7 @@ class League:
                     tracker.archive(rec[-1]);continue
                 if len(rec)!=done:raise ValueError("profile cycle missing or unexpected advance")
                 if p=="vidura":
-                    b=dict(f.market)[Horizon.LONG][-1];first=rec[0]["result"]["initial_proxy_open"] if rec else str(b.open)
+                    b=dict(f.market)[Horizon.LONG][-1];require_fixture_bar(b);first=rec[0]["result"]["initial_proxy_open"] if rec else str(b.open)
                     prev=rec[-1]["result"] if rec else None
                     factor=dec(prev["expense_factor"]) if prev else D(1)
                     if prev:elapsed=(f.day-date.fromisoformat(prev["fixture_day"])).days
