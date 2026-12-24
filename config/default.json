@@ -1,0 +1,13 @@
+{
+  "virtual_capital": null,
+  "start": null,
+  "actual_capital": null,
+  "time_allocations": {},
+  "enabled_paper_horizons": [],
+  "permitted_actual_horizons": [],
+  "liquidity_median_value": "50000000",
+  "liquidity_adv_fraction": "0.01",
+  "liquidity_months": 6,
+  "limits_confirmed": false,
+  "kill_switch": true
+}

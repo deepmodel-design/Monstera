@@ -1,0 +1,314 @@
+{
+  "notice": "SYNTHETIC ONLY. No network, actual stock, signal or order.",
+  "plan": {
+    "excluded": [],
+    "shards": [
+      [
+        [
+          "NSE",
+          100
+        ]
+      ]
+    ]
+  },
+  "quote": {
+    "ask": "100.05",
+    "at": "2026-12-24T03:59:59+00:00",
+    "bid": "99.95",
+    "evidence": {
+      "available_at": "2026-12-24T03:59:59+00:00",
+      "content_sha256": "a7d042517c9209d8f8789df15224d71a4a6ffc93af0558494fa01e09fbb21e44",
+      "observed_at": "2026-12-24T03:59:59+00:00",
+      "retrieved_at": "2026-12-24T04:00:00+00:00",
+      "rights_id": "fixture",
+      "source": "Synthetic Kite quote",
+      "synthetic": true,
+      "url": "fixture:kite/quote"
+    },
+    "exchange": "NSE",
+    "isin": "INE000A01001",
+    "last": "100"
+  },
+  "retained_historical_delisting": {
+    "effective_at": "2026-06-23T18:30:00+00:00",
+    "evidence": {
+      "available_at": "2026-06-23T18:30:00+00:00",
+      "content_sha256": "09c93fd43cab83de7efcc1546f56836d862f60d8dd0cc59a5159dbba013daf97",
+      "observed_at": "2026-06-23T18:30:00+00:00",
+      "retrieved_at": "2026-06-23T18:30:00+00:00",
+      "rights_id": "fixture",
+      "source": "Synthetic master",
+      "synthetic": true,
+      "url": "fixture:master"
+    },
+    "exchange": "NSE",
+    "isin": "INE000A01005",
+    "listed": true,
+    "mainboard": true,
+    "sector": "Synthetic sector",
+    "series": "EQ",
+    "symbol": "DELIST",
+    "token": 104,
+    "verified": true
+  },
+  "universe": {
+    "blocked_cross_venue": [
+      "INE000A01003",
+      "INE000A01004"
+    ],
+    "coverage_complete": true,
+    "eligible": [
+      {
+        "completed_sessions": 131,
+        "computed_at": "2026-12-24T04:00:00+00:00",
+        "expected_sessions": 131,
+        "instrument": {
+          "eligibility_verified": true,
+          "exchange": "NSE",
+          "isin": "INE000A01001",
+          "liquid": true,
+          "listed": true,
+          "mainboard": true,
+          "restrictions": [],
+          "sector": "Synthetic sector",
+          "series": "EQ",
+          "status_asof": "2026-12-24T02:30:00+00:00",
+          "symbol": "ALPHA_NEW"
+        },
+        "issues": [],
+        "mean_turnover": "70000000",
+        "median_turnover": "70000000",
+        "months": 6,
+        "provenance": "6abbbc97059111e75052579b1ef2d21fbba19c3c6e018c0281d1a943312c57b4",
+        "token": 100,
+        "window_end": "2026-12-23",
+        "window_start": "2026-06-24"
+      }
+    ],
+    "failed_exchanges": {},
+    "rows": [
+      {
+        "completed_sessions": 131,
+        "computed_at": "2026-12-24T04:00:00+00:00",
+        "expected_sessions": 131,
+        "instrument": {
+          "eligibility_verified": true,
+          "exchange": "NSE",
+          "isin": "INE000A01001",
+          "liquid": true,
+          "listed": true,
+          "mainboard": true,
+          "restrictions": [],
+          "sector": "Synthetic sector",
+          "series": "EQ",
+          "status_asof": "2026-12-24T02:30:00+00:00",
+          "symbol": "ALPHA_NEW"
+        },
+        "issues": [],
+        "mean_turnover": "70000000",
+        "median_turnover": "70000000",
+        "months": 6,
+        "provenance": "6abbbc97059111e75052579b1ef2d21fbba19c3c6e018c0281d1a943312c57b4",
+        "token": 100,
+        "window_end": "2026-12-23",
+        "window_start": "2026-06-24"
+      },
+      {
+        "completed_sessions": 131,
+        "computed_at": "2026-12-24T04:00:00+00:00",
+        "expected_sessions": 131,
+        "instrument": {
+          "eligibility_verified": true,
+          "exchange": "NSE",
+          "isin": "INE000A01002",
+          "liquid": false,
+          "listed": true,
+          "mainboard": true,
+          "restrictions": [],
+          "sector": "Synthetic sector",
+          "series": "EQ",
+          "status_asof": "2026-12-24T02:30:00+00:00",
+          "symbol": "THIN"
+        },
+        "issues": [
+          "low liquidity"
+        ],
+        "mean_turnover": "100000",
+        "median_turnover": "100000",
+        "months": 6,
+        "provenance": "9e7aa3717c40547178debc03b8c2da36e8e1ce7995afabfb6ae8e0298a502314",
+        "token": 101,
+        "window_end": "2026-12-23",
+        "window_start": "2026-06-24"
+      },
+      {
+        "completed_sessions": 131,
+        "computed_at": "2026-12-24T04:00:00+00:00",
+        "expected_sessions": 131,
+        "instrument": {
+          "eligibility_verified": true,
+          "exchange": "NSE",
+          "isin": "INE000A01003",
+          "liquid": true,
+          "listed": true,
+          "mainboard": true,
+          "restrictions": [
+            "ASM"
+          ],
+          "sector": "Synthetic sector",
+          "series": "EQ",
+          "status_asof": "2026-12-24T02:30:00+00:00",
+          "symbol": "BLOCKED"
+        },
+        "issues": [
+          "ASM"
+        ],
+        "mean_turnover": "80000000",
+        "median_turnover": "80000000",
+        "months": 6,
+        "provenance": "78dfea6ff16c0d451ea78d21f1fe54aa4b6bcb8895ade23ff1a0913dc5d79d2a",
+        "token": 102,
+        "window_end": "2026-12-23",
+        "window_start": "2026-06-24"
+      },
+      {
+        "completed_sessions": 0,
+        "computed_at": "2026-12-24T04:00:00+00:00",
+        "expected_sessions": 131,
+        "instrument": {
+          "eligibility_verified": true,
+          "exchange": "NSE",
+          "isin": "INE000A01004",
+          "liquid": false,
+          "listed": true,
+          "mainboard": false,
+          "restrictions": [],
+          "sector": "Synthetic sector",
+          "series": "EQ",
+          "status_asof": "2026-12-24T02:30:00+00:00",
+          "symbol": "SME"
+        },
+        "issues": [
+          "SME/non-mainboard",
+          "missing completed-session liquidity"
+        ],
+        "mean_turnover": null,
+        "median_turnover": null,
+        "months": 6,
+        "provenance": null,
+        "token": 103,
+        "window_end": "2026-12-23",
+        "window_start": "2026-06-24"
+      },
+      {
+        "completed_sessions": 131,
+        "computed_at": "2026-12-24T04:00:00+00:00",
+        "expected_sessions": 131,
+        "instrument": {
+          "eligibility_verified": true,
+          "exchange": "BSE",
+          "isin": "INE000A01001",
+          "liquid": true,
+          "listed": true,
+          "mainboard": true,
+          "restrictions": [],
+          "sector": "Synthetic sector",
+          "series": "A",
+          "status_asof": "2026-12-24T02:30:00+00:00",
+          "symbol": "ALPHA_NEW"
+        },
+        "issues": [],
+        "mean_turnover": "60000000",
+        "median_turnover": "60000000",
+        "months": 6,
+        "provenance": "e50aa1fd2123cb9d1a51934a9daf522033104735ea54184f25e216be6a090127",
+        "token": 200,
+        "window_end": "2026-12-23",
+        "window_start": "2026-06-24"
+      },
+      {
+        "completed_sessions": 131,
+        "computed_at": "2026-12-24T04:00:00+00:00",
+        "expected_sessions": 131,
+        "instrument": {
+          "eligibility_verified": true,
+          "exchange": "BSE",
+          "isin": "INE000A01002",
+          "liquid": false,
+          "listed": true,
+          "mainboard": true,
+          "restrictions": [],
+          "sector": "Synthetic sector",
+          "series": "A",
+          "status_asof": "2026-12-24T02:30:00+00:00",
+          "symbol": "THIN"
+        },
+        "issues": [
+          "low liquidity"
+        ],
+        "mean_turnover": "100000",
+        "median_turnover": "100000",
+        "months": 6,
+        "provenance": "04b40eca420430f6cbe8d4c7cebdbdf9c6780bf2390b55b9a5e71e422232f3ec",
+        "token": 201,
+        "window_end": "2026-12-23",
+        "window_start": "2026-06-24"
+      },
+      {
+        "completed_sessions": 131,
+        "computed_at": "2026-12-24T04:00:00+00:00",
+        "expected_sessions": 131,
+        "instrument": {
+          "eligibility_verified": true,
+          "exchange": "BSE",
+          "isin": "INE000A01003",
+          "liquid": true,
+          "listed": true,
+          "mainboard": true,
+          "restrictions": [],
+          "sector": "Synthetic sector",
+          "series": "A",
+          "status_asof": "2026-12-24T02:30:00+00:00",
+          "symbol": "BLOCKED"
+        },
+        "issues": [],
+        "mean_turnover": "80000000",
+        "median_turnover": "80000000",
+        "months": 6,
+        "provenance": "5fe491c98d945f07a090611c4e057b9a07eb55d62c9dd52cd1f5a67bb2568069",
+        "token": 202,
+        "window_end": "2026-12-23",
+        "window_start": "2026-06-24"
+      },
+      {
+        "completed_sessions": 0,
+        "computed_at": "2026-12-24T04:00:00+00:00",
+        "expected_sessions": 131,
+        "instrument": {
+          "eligibility_verified": true,
+          "exchange": "BSE",
+          "isin": "INE000A01004",
+          "liquid": false,
+          "listed": true,
+          "mainboard": false,
+          "restrictions": [],
+          "sector": "Synthetic sector",
+          "series": "A",
+          "status_asof": "2026-12-24T02:30:00+00:00",
+          "symbol": "SME"
+        },
+        "issues": [
+          "SME/non-mainboard",
+          "missing completed-session liquidity"
+        ],
+        "mean_turnover": null,
+        "median_turnover": null,
+        "months": 6,
+        "provenance": null,
+        "token": 203,
+        "window_end": "2026-12-23",
+        "window_start": "2026-06-24"
+      }
+    ]
+  }
+}

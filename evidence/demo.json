@@ -1,0 +1,101 @@
+{
+  "live_alerts": false,
+  "notice": "SYNTHETIC ONLY, no actual stocks, trading or forecast. Limits illustrative. No models trained. All NOT READY.",
+  "profiles": [
+    {
+      "assessment": {
+        "disposition": "RESEARCH_ONLY",
+        "idea_id": "596e1600b2553b958486f1c3694d6fa762130eb55a9875971b4d07b9a0eda2d7",
+        "modeled_risk": "18544.88",
+        "profile": "bheema",
+        "quantity": 1976,
+        "readiness": "NOT_READY",
+        "reasons": [
+          "synthetic sizing only; NOT READY"
+        ]
+      },
+      "capital": "1000000",
+      "journal_valid": true,
+      "profile": "bheema",
+      "start": "2026-12-24T04:00:00+00:00",
+      "strategy_design": "momentum_and_event_catalyst",
+      "style": "Very aggressive"
+    },
+    {
+      "assessment": {
+        "disposition": "RESEARCH_ONLY",
+        "idea_id": "d9ee28be48fea45f4563e07c7f5cd1fae009ad39fbc9ca6bf0f358870c14d7f6",
+        "modeled_risk": "13911.16",
+        "profile": "arjuna",
+        "quantity": 1482,
+        "readiness": "NOT_READY",
+        "reasons": [
+          "synthetic sizing only; NOT READY"
+        ]
+      },
+      "capital": "1000000",
+      "journal_valid": true,
+      "profile": "arjuna",
+      "start": "2026-12-24T04:00:00+00:00",
+      "strategy_design": "trend_and_growth",
+      "style": "Aggressive"
+    },
+    {
+      "assessment": {
+        "disposition": "RESEARCH_ONLY",
+        "idea_id": "50c0fff0895d5848a40fd54d738b2d40f9432aba25f23e0a4a252501e60319df",
+        "modeled_risk": "9277.44",
+        "profile": "bhisma",
+        "quantity": 988,
+        "readiness": "NOT_READY",
+        "reasons": [
+          "synthetic sizing only; NOT READY"
+        ]
+      },
+      "capital": "1000000",
+      "journal_valid": true,
+      "profile": "bhisma",
+      "start": "2026-12-24T04:00:00+00:00",
+      "strategy_design": "quality_value_and_momentum",
+      "style": "Balanced"
+    },
+    {
+      "assessment": {
+        "disposition": "RESEARCH_ONLY",
+        "idea_id": "9c58eab3449f69c26bd2716502caa666f88aa9cbe3eab3bbb6e4fca28358c0e3",
+        "modeled_risk": "4990.78",
+        "profile": "yudhishtir",
+        "quantity": 531,
+        "readiness": "NOT_READY",
+        "reasons": [
+          "synthetic sizing only; NOT READY"
+        ]
+      },
+      "capital": "1000000",
+      "journal_valid": true,
+      "profile": "yudhishtir",
+      "start": "2026-12-24T04:00:00+00:00",
+      "strategy_design": "defensive_quality_low_volatility",
+      "style": "Safe"
+    },
+    {
+      "assessment": {
+        "disposition": "REJECTED",
+        "idea_id": "32a33b126f6621558e324c0e530028e11ed6ca044aba2e7f4673800ca3ae6fa5",
+        "modeled_risk": null,
+        "profile": "vidura",
+        "quantity": 0,
+        "readiness": "NOT_READY",
+        "reasons": [
+          "Vidura is passive"
+        ]
+      },
+      "capital": "1000000",
+      "journal_valid": true,
+      "profile": "vidura",
+      "start": "2026-12-24T04:00:00+00:00",
+      "strategy_design": "nifty_500_index_fund",
+      "style": "Passive benchmark"
+    }
+  ]
+}

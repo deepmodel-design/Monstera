@@ -1,0 +1,81 @@
+{
+  "actual_capital": null,
+  "kill_switch": true,
+  "limits_confirmed": false,
+  "live_alerts": false,
+  "profiles": [
+    {
+      "id": "bheema",
+      "limits": {
+        "daily_loss": "0.04",
+        "drawdown": "0.35",
+        "max_positions": 8,
+        "open_risk": "0.06",
+        "risk_trade": "0.02",
+        "sector_cap": "0.35",
+        "stock_cap": "0.20",
+        "weekly_loss": "0.08"
+      },
+      "passive": false,
+      "strategy": "momentum_and_event_catalyst",
+      "style": "Very aggressive"
+    },
+    {
+      "id": "arjuna",
+      "limits": {
+        "daily_loss": "0.03",
+        "drawdown": "0.25",
+        "max_positions": 10,
+        "open_risk": "0.045",
+        "risk_trade": "0.015",
+        "sector_cap": "0.30",
+        "stock_cap": "0.15",
+        "weekly_loss": "0.06"
+      },
+      "passive": false,
+      "strategy": "trend_and_growth",
+      "style": "Aggressive"
+    },
+    {
+      "id": "bhisma",
+      "limits": {
+        "daily_loss": "0.02",
+        "drawdown": "0.18",
+        "max_positions": 12,
+        "open_risk": "0.03",
+        "risk_trade": "0.01",
+        "sector_cap": "0.25",
+        "stock_cap": "0.10",
+        "weekly_loss": "0.04"
+      },
+      "passive": false,
+      "strategy": "quality_value_and_momentum",
+      "style": "Balanced"
+    },
+    {
+      "id": "yudhishtir",
+      "limits": {
+        "daily_loss": "0.01",
+        "drawdown": "0.10",
+        "max_positions": 15,
+        "open_risk": "0.015",
+        "risk_trade": "0.005",
+        "sector_cap": "0.20",
+        "stock_cap": "0.07",
+        "weekly_loss": "0.02"
+      },
+      "passive": false,
+      "strategy": "defensive_quality_low_volatility",
+      "style": "Safe"
+    },
+    {
+      "id": "vidura",
+      "limits": null,
+      "passive": true,
+      "strategy": "nifty_500_index_fund",
+      "style": "Passive benchmark"
+    }
+  ],
+  "stage": "NOT_READY",
+  "virtual_capital": null
+}
