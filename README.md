@@ -37,6 +37,10 @@ See [Workflow and MIS guide](docs/WORKFLOW_MIS.md) for actual recorded fictional
 
 See [Strategy Lab guide and verification](docs/STRATEGY_LAB.md). Choose the new Strategy lab tab in the local dashboard, or use the bounded CLI research coordinator. Every card, frozen test, and rejection remains profile-local. Synthetic shadow only; no live model promotion.
 
+## Independent forecast-only model research (proposal)
+
+Use the separate [fictional fitted research viewer](docs/FORECAST_BOUNDARY.md#private-fitted-research-viewer-fictional-only) for real recorded toy screen decisions and calibrated forecast comparisons. The archived paper dashboard is not a real-market validation tool.
+
 ## Extended QA
 
 [60-session runtime verification and 326 unit tests](docs/EXTENDED_QA.md) · [60-session dashboard capture](docs/screenshots/extended-league-desktop.png). All results are fictional; no strategy is live-ready.

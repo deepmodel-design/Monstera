@@ -214,7 +214,7 @@ class ForecastSnapshotHandler(JSONHandler):
             if self.path=="/v1/health":
                 data={k:data.get(k) for k in ("schema","mode","actual_data","readiness","promotion_allowed","phase","availability","age_seconds","generated_at")}
             return self.send(200,data)
-        except (OSError,ValueError,KeyError,TypeError,ArithmeticError):
+        except (OSError,ValueError,KeyError,TypeError,ArithmeticError,sqlite3.Error):
             return self.send(503,{"error":"Verified forecast snapshot unavailable."})
 
 class ForecastClient(SnapshotClient):
@@ -268,8 +268,9 @@ class ForecastViewerHandler(ViewerHandler):
             authorized="monstera_view" in c and secrets.compare_digest(c["monstera_view"].value,self.server.session)
         except Exception:authorized=False
         if not authorized:return self.send(401,{"error":"Open the private local viewer URL."})
-        try:html=render(self.server.client.fetch())
-        except Exception:html=render()
+        renderer=getattr(self.server,"renderer",render)
+        try:html=renderer(self.server.client.fetch())
+        except Exception:html=renderer()
         return self.send(200,html,"text/html; charset=utf-8")
 
 class ForecastViewerServer(ViewerServer):

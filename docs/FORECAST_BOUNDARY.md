@@ -50,3 +50,18 @@ Four profile-isolated ridge models derive momentum and volatility from explicitl
 Fixed split per target/horizon/profile: 18 nonoverlapping matured training labels, 12 later calibration labels for three empirical residual-scenario groups, 12 still-later untouched validation labels. No validation labels participate in model coefficients or residual grouping. Label intervals and availability are strictly ordered; the current prediction is generated after the last matured historical label. All profile/target/horizon predictions are journaled before generating the fixture outcomes. Independent evaluation matches all five profile cohorts; the candidate selection cannot promote any strategy.
 
 This is a **bounded arithmetic/software experiment**, not actual model quality, market data readiness, or the required 4,000-name live workflow. The synthetic per-interval close windows are separate toy snapshots, not exchange-certified candle reconstructions or production lookbacks; the nonoverlapping long-horizon toy chronology may extend beyond ten years and does not establish sufficient real-market long-horizon samples. Context is fixed fictional evidence, not actual filings, news or macro analysis. No external model calls, no order execution, no positions, cash or P&L. Production exact candle/coverage, actual independent quantitative and AI review, source/derived retention rights, real chronological sample sizing, latency and forecast validation all remain gated.
+
+### Private fitted research viewer (fictional only)
+
+Run one complete bounded research fixture in a **new empty** directory:
+```
+python -m monstera.cli forecast-research --state-dir research-demo --targets 3
+```
+Each of the four active profiles screens each fictional target and horizon independently. The report is sealed by digest in its forecast journal before outcomes are generated. All forecasts, including rejects and the passive reference, mature before the completed research summary is atomically written. An interrupted run is not a completed experiment; preserve it and use a new directory rather than overwriting historical evidence.
+
+For the read-only viewer, set the same high-entropy `MONSTERA_VIEW_TOKEN` environment variable in the snapshot and viewer terminals (see the private worker configuration for the exact secret-handling procedure). Run:
+```
+python -m monstera.cli research-snapshot --state-dir research-demo --port 8786
+python -m monstera.cli research-viewer --origin http://127.0.0.1:8786 --port 8787 --open
+```
+Only the local session holder can view the results. The server verifies the completed report against the sealed journals on each GET. It rejects missing rows, changed evidence, invalid metrics, raw/foreign fields, contradictory scores and incomplete cohorts. It emits only fictional derived screening/evaluation values. The static forecast viewer is a different mode and will reject this projection. The timestamp is the completion time, not the viewing time. Neither a fictional shortlist nor a lower loss constitutes strategy approval or evidence of real-market performance. No public endpoint or real-data activation is supported.

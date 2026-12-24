@@ -156,6 +156,7 @@ def fit_and_forecast(profile,history,current):
     prediction=Forecast(profile,current.target,current.horizon,current.issued,current.maturity,modelid,scenarios)
     return prediction,{"profile":profile,"target":current.target,"horizon":current.horizon,
         "training":len(train),"calibration":len(calibration),"holdout":len(holdout),
+        "model_version":prediction.model_version,"input_digest":digest(current),
         "holdout_mae":mae,"holdout_brier":brier,"passive_mae":base_mae,"passive_brier":base_brier,
         "expected_return":expected,"shortlisted":qualifies,"promotion_allowed":False,
         "training_end":train[-1].observed,"calibration_end":calibration[-1].observed,"holdout_end":holdout[-1].observed}
@@ -218,15 +219,20 @@ def run_fixture(root,target_count=3):
                 cases.append((current,outcome_seed,tuple(predictions)))
         # Stage 1: freeze every screened case, even rejected forecasts. No
         # selective outcome reporting or future outcomes in the training inputs.
+        report_lookup={(r["profile"],r["target"],r["horizon"]):r for r in report}
         for s,_,predictions in cases:
-            e=ev(s.issued,"frozen-input",digest(s))
-            for f in predictions:ForecastJournal(root,f.profile,fixture_rights()).freeze(f,e,s.issued)
+            for f in predictions:
+                r=report_lookup.get((f.profile,f.target,f.horizon))
+                # Seal the screened decision and its source fingerprint before
+                # any prospective outcome is generated.
+                e=ev(s.issued,"frozen-input",digest(r) if r is not None else digest(s))
+                ForecastJournal(root,f.profile,fixture_rights()).freeze(f,e,s.issued)
         # Stage 2: advance the fictional maturity clock in horizon order.
         for s,seed,predictions in sorted(cases,key=lambda c:c[0].maturity):
             label=_label(s,seed)
             for f in predictions:
                 ForecastJournal(root,f.profile,fixture_rights()).observe(f.key,f.target,f.horizon,label.observed,label.realized,label.evidence,label.observed)
-        result={"notice":NOTICE,"mode":"FICTIONAL_MODEL_RESEARCH","actual_data":False,"promotion_allowed":False,
+        result={"generated_at":datetime.now(timezone.utc),"notice":NOTICE,"mode":"FICTIONAL_MODEL_RESEARCH","actual_data":False,"promotion_allowed":False,
             "universe":target_count,"screened":len(report),"shortlisted":sum(r["shortlisted"] for r in report),
             "model_reports":report,"cohort_comparison":comparison(root),
             "limitations":["small isolated synthetic price windows, no verified exchange calendars or live OHLCV",
