@@ -10,7 +10,7 @@ from urllib.parse import urlsplit,parse_qs
 import hashlib,secrets,sqlite3,webbrowser
 from .contracts import canonical,Horizon
 from .journal import Journal
-from .fixture_backup import ALLOWLIST,capture,read_blob,decrypt,no_symlink,validate_entries
+from .fixture_backup import ALLOWLIST,capture,read_blob,decrypt,no_symlink,validate_entries,freshness
 from .strategy_catalog import Catalog
 from .trader_risk import ProfileRegistry,Limits,OPTIONS,exposure,ident
 from .reconciliation import Ledger,describe
@@ -49,9 +49,11 @@ class VerifiedBackup:
     def status(self,heads=None):
         try:same=hashlib.sha256(read_blob(self.path)).hexdigest()==self.hash
         except (OSError,ValueError):same=False
+        matched=bool(same and heads is not None and heads==self.heads)
+        state=freshness(self.created_at,datetime.now(timezone.utc).isoformat(),matched) if same and heads is not None else "not_verified_against_current_journals"
         return {"status":("verified" if same else "changed_or_unavailable"),
-            "created_at":self.created_at,"verified_at":self.verified_at,"event_counts":self.counts,
-            "matches_viewed_journal_heads":bool(same and heads is not None and heads==self.heads)}
+            "freshness":state,"created_at":self.created_at,"verified_at":self.verified_at,"event_counts":self.counts,
+            "matches_viewed_journal_heads":matched}
 
 class TraderProjection:
     def __init__(self,root,backup=None):
@@ -255,7 +257,7 @@ def render(data,tab,f):
         b=data["backup"]
         body=page("Local system health",table(("Component","Status"),[("Fixture journal replay","Verified"),("Selected fixture profile","Selected" if p else "Missing"),("Actual broker connection","Disabled"),("Actual strategy approvals","None"),("Mobile alerts","Not enabled or verified"),("Cloud execution / Windows","Not verified"),("Journal freshness","Fixture clock only; not live")]))
         body+=page("Encrypted backup status",f'<p>{e(b["status"])}</p>'+(
-            f'<p>Verified during this local session: {e(b["verified_at"])} · Archive created {e(b["created_at"])} · Current journal heads match archive: {"Yes" if b["matches_viewed_journal_heads"] else "No"}</p>' if b["status"]=="verified" else '<p>No current verified backup is asserted. Verification requires explicit local archive and recovery secret on launch.</p>'))
+            f'<p>Verified during this local session: {e(b["verified_at"])} · Archive created {e(b["created_at"])} · Daily freshness (IST): {e(b["freshness"])} · Current journal heads match archive: {"Yes" if b["matches_viewed_journal_heads"] else "No"}</p>' if b["status"]=="verified" else '<p>No current verified backup is asserted. Verification requires explicit local archive and recovery secret on launch.</p>'))
         body+=page("Journal integrity",table(("Fixture journal","Head digest"),((k,short(v)) for k,v in data["heads"].items())))
         body+=page("Broker connection and setup",'<p class="empty">Broker wizard, owner authentication, actual data rights, actionable alerts and Windows installation remain gated. No connection attempts or credential prompts occur in this read-only viewer.</p>')
     return shell(body,TAB_NAMES[tab],tab,True)

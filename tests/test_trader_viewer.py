@@ -131,6 +131,8 @@ class TraderViewerTests(unittest.TestCase):
             data=TraderProjection(self.root,v).snapshot()
             self.assertEqual(data["backup"]["status"],"verified")
             self.assertTrue(data["backup"]["matches_viewed_journal_heads"])
+            self.assertEqual(data["backup"]["freshness"],"today_current")
+            self.assertIn("Daily freshness (IST)",render(data,"health",{}))
             self.assertIn("Verified during this local session",render(data,"health",{}))
             (dest/NAME).write_bytes(b"damaged")
             self.assertEqual(TraderProjection(self.root,v).snapshot()["backup"]["status"],"changed_or_unavailable")
