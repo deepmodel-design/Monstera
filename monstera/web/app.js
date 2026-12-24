@@ -22,7 +22,7 @@ function badge(value,kind="muted"){return el("span","badge "+kind,value);}
 function cell(tr,v){tr.append(el("td","",v??"—"));}
 function empty(container,txt){container.append(el("div","empty",txt));}
 function tableEmpty(t,n,txt){let tr=el("tr"),td=el("td","",txt);td.colSpan=n;tr.append(td);t.append(tr);}
-function show(page){document.querySelectorAll(".page").forEach(n=>n.classList.toggle("hidden",n.id!==page));document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("selected",n.dataset.page===page));if(page==="arena")drawChart();if(page==="workflow")renderGraph();if(page==="league")refreshLeague();if(page==="lab")refreshLab();}
+function show(page){document.querySelectorAll(".page").forEach(n=>n.classList.toggle("hidden",n.id!==page));document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("selected",n.dataset.page===page));if(page==="arena")drawChart();if(page==="workflow")renderGraph();if(page==="league")refreshLeague();if(page==="lab")refreshLab();if(page==="funnel")refreshFunnel();if(page==="mis")loadMIS();}
 document.querySelectorAll(".nav").forEach(n=>n.addEventListener("click",()=>show(n.dataset.page)));
 async function refresh(){
   if(loading)return;loading=true;
@@ -218,3 +218,88 @@ $("lab-run").addEventListener("click",async()=>{if(labRequested)return;labReques
  catch(e){err(e)}finally{labRequested=false;await refreshLab();}
 });
 setInterval(()=>{if(!$("lab").classList.contains("hidden"))refreshLab()},2500);
+
+let funnelLoading=false,funnelQueued=false;
+const gateNames={input:"Observed input",enabled:"Enabled horizons",data:"Data & eligibility",news:"News",fundamental:"Fundamentals",technical:"Technical",macro_sector:"Macro / sector",quant:"Quant",bear_case:"Bear case",risk:"Risk veto",committee:"Committee"};
+async function refreshFunnel(){
+  if(funnelLoading){funnelQueued=true;return;}funnelLoading=true;
+  const profile=$("funnel-profile").value,mode=$("funnel-mode").value,cycle=mode==="archive"?$("funnel-cycle").value:mode;
+  $("funnel-cycle").disabled=mode!=="archive";
+  try{
+    const f=await api("/api/funnel?profile="+encodeURIComponent(profile)+"&cycle="+encodeURIComponent(cycle));
+    if(profile===$("funnel-profile").value&&mode===$("funnel-mode").value)renderFunnel(f);
+  }catch(e){err(e)}finally{funnelLoading=false;if(funnelQueued){funnelQueued=false;refreshFunnel();}}
+}
+function renderFunnel(f){
+  $("funnel-status").textContent=f.status.toUpperCase();
+  $("funnel-status").className="badge "+(f.committed?"ok":f.status==="processing"?"warn":"muted");
+  let openKeys=new Set([...$("funnel-candidates").querySelectorAll("details[open]")].map(d=>d.dataset.candidate));
+  let meta=clear($("funnel-meta")),bars=clear($("funnel-bars")),table=clear($("funnel-table")),details=clear($("funnel-candidates"));
+  for(let [label,v] of [["Cycle",f.cycle??"—"],["Commit",f.committed?"Verified":"Not committed"],["Fixture date",f.fixture_day??"—"],["Last observed active callback",names[f.last_observed_profile]??"—"],["Last receipt",dt(f.updated_at)],["Coverage",f.coverage]]){
+    let n=el("span");n.append(document.createTextNode(label+"  "),el("strong","",v));meta.append(n);
+  }
+  if(!f.gates.length){empty(bars,"No recorded fixture cycle. Advance a fictional session in Paper operations.");tableEmpty(table,6,"No counts recorded.");return;}
+  const max=Math.max(1,f.gates[0].candidate_count);
+  for(let g of f.gates){
+    let item=el("div","funnel-step"),p=el("progress","");p.max=max;p.value=g.candidate_count;p.setAttribute("aria-label",gateNames[g.stage]+" surviving candidates");
+    item.append(el("strong","",gateNames[g.stage]),p,el("span","",g.unique_stock_count+" stocks / "+g.candidate_count+" candidates"));bars.append(item);
+    let tr=el("tr");[gateNames[g.stage],g.unique_stock_count,g.candidate_count,g.evaluated,g.pending,g.failures].forEach(x=>cell(tr,x));table.append(tr);
+  }
+  for(let c of f.candidates){
+    const d=el("details","validation-entry");d.dataset.candidate=c.key;d.open=openKeys.has(c.key);d.append(el("summary","",c.symbol+" · "+horizons[c.horizon]+" · "+c.state),
+      el("p","fine",c.isin+" · "+c.sector+" · "+c.source+" · run "+(c.run_id??"not started")));
+    if(c.first_nonpass)d.append(el("p","fine","First non-pass: "+gateNames[c.first_nonpass.agent]+" · "+c.first_nonpass.status+" · "+c.first_nonpass.reason));
+    if(!c.events.length)d.append(el("p","fine","No recorded agent events."));
+    for(let e of c.events)d.append(el("p","fine",e.seq+" · "+gateNames[e.agent]+" · "+e.status+" · "+dt(e.processed_at)+" · "+e.reason+" · evidence "+(e.evidence_hashes.length?e.evidence_hashes.map(h=>h.slice(0,12)).join(", "):"none recorded")));
+    details.append(d);
+  }
+}
+for(let id of ["funnel-profile","funnel-mode","funnel-cycle"])$(id).addEventListener("change",refreshFunnel);
+$("funnel-refresh").addEventListener("click",refreshFunnel);
+setInterval(()=>{if(!$("funnel").classList.contains("hidden")&&$("funnel-mode").value==="live")refreshFunnel()},3000);
+
+let misLoading=false,misQueued=false,misQuery=null,misVersion=0;
+function makeMISQuery(){
+  let q=new URLSearchParams({profile:$("mis-profile").value,horizon:$("mis-horizon").value,sector:$("mis-sector").value,model:$("mis-model").value});
+  const dateMode=$("mis-from-date").value||$("mis-to-date").value;
+  if(dateMode){if($("mis-from-date").value)q.set("from_date",$("mis-from-date").value);if($("mis-to-date").value)q.set("to_date",$("mis-to-date").value);}
+  else{q.set("start",$("mis-start").value||"1");if($("mis-end").value)q.set("end",$("mis-end").value);}
+  return q;
+}
+async function loadMIS(){
+  if(misLoading){misQueued=true;return;}misLoading=true;misQuery=null;$("mis-export").disabled=true;const version=misVersion;
+  try{ok();const q=makeMISQuery(),m=await api("/api/mis?"+q.toString());
+    if(version===misVersion){renderMIS(m);misQuery=q;$("mis-export").disabled=!m.reconciled;}
+  }catch(e){err(e);$("mis-status").textContent="NOT VERIFIED";}finally{misLoading=false;if(misQueued){misQueued=false;loadMIS();}}
+}
+function selectOptions(id,values){
+  let s=$(id),prev=s.value;clear(s);let all=el("option","","All");all.value="all";s.append(all);
+  for(let v of values){let o=el("option","",v);o.value=v;s.append(o);}
+  if(prev!=="all"&&!values.includes(prev)){let o=el("option","",prev+" (no matches in period)");o.value=prev;s.append(o);}
+  s.value=prev||"all";
+}
+function renderMIS(m){
+  $("mis-status").textContent=m.reconciled?"RECONCILED":"NO COMPLETED SESSIONS";
+  $("mis-status").className="badge "+(m.reconciled?"ok":"muted");
+  selectOptions("mis-sector",m.options.sectors);selectOptions("mis-model",m.options.models);
+  const k=clear($("mis-kpis"));
+  for(let [name,value] of [["Open NAV",money(m.opening_nav,1)],["Closing NAV",money(m.closing_nav,1)],["Total marked P&L",money(m.totals?.net_pnl,1)],["Selected P&L",money(m.selected_totals?.net_pnl,1)],["Recorded fees",money(m.totals?.fees,1)],["Recorded taxes",money(m.totals?.taxes,1)]]){
+    let box=el("div","kpi",name);box.append(el("strong","",value));k.append(box);
+  }
+  let daily=clear($("mis-daily")),trades=clear($("mis-trades")),breakdown=clear($("mis-breakdown")),positions=clear($("mis-positions"));
+  for(let d of m.daily){let tr=el("tr");[d.cycle+" / "+d.fixture_day,money(d.opening_nav,1),money(d.closing_nav,1),money(d.opening_cash,1),money(d.closing_cash,1),money(d.realized,1),money(d.unrealized_change,1),money(d.portfolio_nav_change,1),money(d.selected?.net_pnl,1),money(d.fees,1),money(d.taxes,1),money(d.reconciliation_residual,1)].forEach(v=>cell(tr,v));daily.append(tr);}
+  for(let x of m.breakdown){let tr=el("tr");[x.symbol,x.sector,horizons[x.horizon],x.model_id,money(x.realized,1),money(x.unrealized_change,1),money(x.net_pnl,1),money(x.fees,1),money(x.taxes,1),x.entries+" / "+x.exits].forEach(v=>cell(tr,v));breakdown.append(tr);}
+  for(let x of m.trades){let tr=el("tr");[x.cycle,dt(x.at),x.symbol,x.side,x.qty,money(x.price,1),money(x.fee,1),money(x.tax,1),money(x.realized_net_trade_pnl,1),horizons[x.horizon]+" / "+x.model_id,x.reason,x.run_id.slice(0,12)+" / "+x.idea_id.slice(0,12)].forEach(v=>cell(tr,v));trades.append(tr);}
+  for(let x of m.positions){let tr=el("tr");[x.symbol,x.sector,horizons[x.horizon],x.model_id,x.qty,money(x.entry,1),money(x.mark,1),money(x.value,1),money(x.unrealized,1)].forEach(v=>cell(tr,v));positions.append(tr);}
+  if(!daily.children.length)tableEmpty(daily,12,m.notice);
+  if(!trades.children.length)tableEmpty(trades,12,"No selected virtual fills in this period.");
+  if(!breakdown.children.length)tableEmpty(breakdown,10,"No selected strategy attribution.");
+  if(!positions.children.length)tableEmpty(positions,9,"No selected open virtual positions.");
+}
+$("mis-profile").addEventListener("change",()=>{misVersion++;$("mis-horizon").value="all";$("mis-sector").value="all";$("mis-model").value="all";loadMIS();});
+$("mis-load").addEventListener("click",loadMIS);
+for(let id of ["mis-start","mis-end","mis-from-date","mis-to-date","mis-horizon","mis-sector","mis-model"])$(id).addEventListener("change",()=>{misVersion++;misQuery=null;$("mis-export").disabled=true;});
+$("mis-export").addEventListener("click",()=>{
+ if(!misQuery)return;let q=new URLSearchParams(misQuery);q.set("format","csv");q.set("report",$("mis-export-kind").value);
+ let a=el("a");a.href="/api/mis?"+q.toString();a.download="monstera-fictional-"+$("mis-export-kind").value+".csv";document.body.append(a);a.click();a.remove();
+});

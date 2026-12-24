@@ -17,6 +17,8 @@ def main():
     lab=s.add_parser("strategy-lab");lab.add_argument("--state-dir",default="runtime/dashboard/strategy-lab");lab.add_argument("--profile",choices=("bheema","arjuna","bhisma","yudhishtir"),required=True);lab.add_argument("--horizon",choices=("intraday","swing","short_term","long_term"),default="swing");lab.add_argument("--generation",type=int,default=1)
     lc=s.add_parser("strategy-cycle");lc.add_argument("--state-dir",default="runtime/dashboard/strategy-lab");lc.add_argument("--limit",type=int,default=4);lc.add_argument("--max-generation",type=int,default=2)
     ls=s.add_parser("strategy-status");ls.add_argument("--state-dir",default="runtime/dashboard/strategy-lab");ls.add_argument("--profile",choices=("bheema","arjuna","bhisma","yudhishtir"),required=True)
+    fun=s.add_parser("funnel-status");fun.add_argument("--state-dir",default="runtime/dashboard/league");fun.add_argument("--profile",choices=("bheema","arjuna","bhisma","yudhishtir"),required=True);fun.add_argument("--cycle",default="latest")
+    mis=s.add_parser("mis");mis.add_argument("--state-dir",default="runtime/dashboard/league");mis.add_argument("--profile",choices=("bheema","arjuna","bhisma","yudhishtir","vidura"),required=True);mis.add_argument("--start",type=int,default=1);mis.add_argument("--end",type=int);mis.add_argument("--horizon",default="all");mis.add_argument("--sector",default="all");mis.add_argument("--model",default="all");mis.add_argument("--from-date");mis.add_argument("--to-date");mis.add_argument("--csv",choices=("daily","trades","breakdown","positions"))
     s.add_parser("doctor")
     dash=s.add_parser("dashboard");dash.add_argument("--state-dir",default="runtime/dashboard");dash.add_argument("--port",type=int,default=8765);dash.add_argument("--open",action="store_true")
     e=s.add_parser("evidence-demo");e.add_argument("--manifest",default="fixtures/point_in_time.json")
@@ -53,6 +55,15 @@ def main():
     elif a.command=="strategy-status":
         from .strategy_lab import ProfileLab
         print(json.dumps(json.loads(canonical(ProfileLab(a.state_dir,a.profile).state())),indent=2))
+    elif a.command=="funnel-status":
+        from .runner import League
+        from .reporting import get_funnel
+        print(json.dumps(json.loads(canonical(get_funnel(League(a.state_dir),a.profile,a.cycle if a.cycle in ("latest","live") else int(a.cycle)))),indent=2))
+    elif a.command=="mis":
+        from .runner import League
+        from .reporting import mis_report,mis_csv
+        report=mis_report(League(a.state_dir),a.profile,a.start,a.end,a.horizon,a.sector,a.model,a.from_date,a.to_date)
+        print(mis_csv(report,a.csv) if a.csv else json.dumps(json.loads(canonical(report)),indent=2))
     elif a.command=="doctor":
         from .provider import integration_readiness
         from pathlib import Path
