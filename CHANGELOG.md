@@ -44,3 +44,9 @@ This is the plain-language team record. Source commit history is authoritative f
 - Changed real Kite HTTP into a disabled stub; even a claimed grant cannot enable it. Existing legacy paper fixtures are preserved as test evidence, with non-fictional bar and quote paths rejected.
 - Added offline CLI forecast fixture/status commands and regression tests. No broker credentials or external AI calls.
 - Pending: independent prediction quality and real-index benchmarking, approved derived-data rights, exact stream quality and complete timing, private viewer integration, Windows packaging and acceptance. No strategy can be promoted from these tests.
+
+## Proposed forecast-only private worker/viewer
+- Separate staged fixture-only forecast job, four horizons, five profile journals, exact matched-cohort comparison, predictive error and sample counts; no portfolio accounting.
+- Added a private read-only authenticated loopback snapshot and viewer with strict schema/cross-mode gates and stale/unavailable status. Archived paper viewer untouched.
+- Added explicit closed-period daily/week/month aggregation using supplied fictional session calendar; no real source inference.
+- Pending: actual Chromium/Windows acceptance, real passive benchmark, calibrated forecast models, full research integration, permitted source and latency gates. No real data or paid services.

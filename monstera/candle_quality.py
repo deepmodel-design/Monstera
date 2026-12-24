@@ -64,3 +64,47 @@ def aggregate_session(bars, session_open, session_close, source_minutes, target_
         group.append(b)
     result.append(pack(group,begin))
     return tuple(result)
+
+
+def aggregate_calendar_period(bars, expected_sessions, period_start, period_end, interval, cutoff, coverage):
+    """Offline daily -> complete calendar week/month using an explicit session calendar.
+
+    The supplied fixture session dates must be independently verified outside this
+    arithmetic function. No inference that a missing day was a market holiday.
+    """
+    from datetime import date, datetime, time
+    from .universe import IST
+    for t in (period_start,period_end):
+        if type(t) is not date:raise ValueError("calendar date required")
+    aware(cutoff)
+    if interval=="week":
+        if period_start.weekday()!=0 or period_end!=period_start+timedelta(days=6):
+            raise ValueError("complete Monday-Sunday period required")
+    elif interval=="month":
+        if period_start.day!=1 or (period_end+timedelta(days=1)).day!=1 or period_end.month!=period_start.month or period_end.year!=period_start.year:
+            raise ValueError("complete calendar month required")
+    else:raise ValueError("unsupported calendar interval")
+    if cutoff<datetime.combine(period_end+timedelta(days=1),time.min,IST):
+        raise ValueError("calendar period not closed")
+    if type(coverage) is not Coverage or not coverage.exact_eligible():
+        raise PermissionError("calendar/source coverage unverified")
+    if (not isinstance(expected_sessions,tuple) or not expected_sessions or any(type(x) is not date or not period_start<=x<=period_end for x in expected_sessions)
+        or tuple(sorted(set(expected_sessions)))!=expected_sessions):
+        raise ValueError("explicit ordered unique sessions required")
+    if not isinstance(bars,tuple) or not bars or any(type(b) is not Candle for b in bars):
+        raise ValueError("immutable daily candle tuple required")
+    if tuple(b.at.astimezone(IST).date() for b in bars)!=expected_sessions:
+        raise ValueError("missing, extra, duplicate or out-of-order sessions")
+    if len({(b.isin,b.exchange,b.evidence.rights_id) for b in bars})!=1:raise ValueError("mixed calendar identity")
+    for b in bars:
+        e=b.evidence;day=b.at.astimezone(IST).date()
+        if (e.synthetic is not True or e.observed_at!=b.at or not e.url.startswith("fixture:")
+            or e.available_at < datetime.combine(day,time(15,30),IST) or e.retrieved_at>cutoff):
+            raise PermissionError("daily source not complete or not fictional")
+    begin=datetime.combine(period_start,time.min,IST)
+    available=max(datetime.combine(period_end+timedelta(days=1),time.min,IST),*(b.evidence.available_at for b in bars))
+    received=max(available,*(b.evidence.retrieved_at for b in bars))
+    e=Evidence("Fictional complete calendar aggregation","fixture:calendar/"+interval,begin,available,received,
+        digest(tuple(b.evidence.content_sha256 for b in bars)),bars[0].evidence.rights_id,True)
+    return Candle(bars[0].isin,bars[0].exchange,begin,bars[0].open,max(b.high for b in bars),
+        min(b.low for b in bars),bars[-1].close,sum(b.volume for b in bars),e)

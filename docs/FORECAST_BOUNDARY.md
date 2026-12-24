@@ -23,3 +23,20 @@ The fixture writes five sealed fictional forecasts and observations; repeated fi
 
 ## Deployment and release
 Maintain independent profile/model state, all four horizon candle matrices, full planned lookbacks, 10-minute intraday and two-hour other-horizon deadlines, mandatory quality re-review, fundamentals and scenario coverage. The candidate cost and 8.25-hour schedule in [cost proposal](CLOUD_AI_DATA_COSTS.md) are conditional; actual runtime and source rights must be verified. Kite's quote stream is not tick-by-tick; exact OHLCV and strategy-specific eligibility are unproven. Fail closed if the source cannot meet the quality gate, rather than weakening it. Complete verified real-index comparator and independently calibrated frozen forecasts on permitted data only, sufficient matured samples over applicable horizons; three months alone cannot establish long-horizon or execution evidence. Do not claim prospective forecast accuracy proves portfolio execution or approve any real-money strategy on that basis. No new purchase or live connection authorized.
+
+## Separate forecast worker and read-only viewer proposal
+A bounded fixture-only worker now freezes four horizon-specific forecast targets for each of five profiles, then matures the same 20 predictions in a second explicit phase using deterministic fictional observations. This is a staged arithmetic/transport test, not elapsed market time or an AI-trained forecast. Model-specific predictions are fixed ahead of outcomes. Every comparison requires the same target, horizon, issue and maturity timestamps and identical observed return/reference digest across all five journals. Missing or immature cohorts stay unscored, and conflicting outcome references or overlapping model versions fail closed. Mean absolute expected-return error and directional Brier loss are reported separately for four horizons and a fictional passive Vidura reference. No actual index benchmark or claims of skill.
+
+Use a dedicated new directory, never the old paper worker workspace:
+```
+python -m monstera.cli forecast-worker --state-dir runtime/forecast-lab --phase freeze
+python -m monstera.cli forecast-worker --state-dir runtime/forecast-lab --phase mature
+```
+Set a private randomly generated `MONSTERA_VIEW_TOKEN` in both local processes, then run:
+```
+python -m monstera.cli forecast-snapshot --state-dir runtime/forecast-lab
+python -m monstera.cli forecast-viewer --origin http://127.0.0.1:8776
+```
+Open the one-time local viewer URL printed by the viewer. Read-only loopback transport, explicit authentication and no remote job submission; fresh, stale and unavailable states are distinguishable. No raw data, simulated positions, P&L, credential or peer model state in the projection. The separate worker can resume incomplete fixture freeze or maturation without duplicate records. An incomplete or inconsistent journal cannot replace the last valid snapshot. This is not a private cloud deployment.
+
+Daily-to-week/month arithmetic now requires all independently supplied fixture session dates, a closed calendar period, and verified fictional reference coverage. Known fixture holidays can be absent only if omitted by the explicit calendar. Missing/extra sessions, open periods, incorrect boundaries and unverified source coverage are rejected. Actual Indian exchange calendar and market data remain unverified.
