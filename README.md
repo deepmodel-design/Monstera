@@ -25,6 +25,10 @@ Signals-only Indian equity research laboratory. This is a new cumulative baselin
 
 **Start with [Module 7 installation and operational guide](MODULE_07.md).** Real data and live alerts are disabled. Use `py -3.13 -m monstera.cli doctor` for preflight and `py -3.13 -m monstera.cli paper-runner --once` for a fictional persistent league cycle.
 
+## Extended QA
+
+[60-session runtime verification and 326 unit tests](docs/EXTENDED_QA.md) · [60-session dashboard capture](docs/screenshots/extended-league-desktop.png). All results are fictional; no strategy is live-ready.
+
 ## Dashboard previews (actual Chromium render, fictional data only)
 
 [Competitor arena](docs/screenshots/arena-desktop.png) · [Agent pipeline](docs/screenshots/workflow-desktop.png) · [Mobile arena](docs/screenshots/arena-mobile.png) · [Paper operations](docs/screenshots/league-desktop.png)
