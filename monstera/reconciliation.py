@@ -8,6 +8,9 @@ from .trader_risk import Pool,Lot,ProfileRegistry,ident,amount,hash_ok
 from .central_risk import Intent,Observation,CrisisState,FIXTURE_VERSIONS,evaluate,tick
 from .journal import Journal
 from .ledger import rows,append
+from .scale_book import ScaleBook
+from .scaling import Plan,Conditions
+from .allocation import Candidate,Policy,allocation,risk_for
 MODE="FICTIONAL_RECONCILIATION"
 CENTS=D(".01")
 UNIT=D(".00000001")
@@ -140,7 +143,7 @@ def accounting(opening,confirmed,actions):
 class State:
     def __init__(self):
         self.opening=None;self.at=0;self.crisis=CrisisState();self.actions={};self.dispositions={}
-        self.sources=set();self.intents=set();self.imports={};self.applied={};self.exceptions={};self.voided=set();self.review_refs=set()
+        self.sources=set();self.intents=set();self.imports={};self.applied={};self.exceptions={};self.voided=set();self.review_refs=set();self.scale=ScaleBook();self.allocation_reports=[]
 
     def snapshot(self):
         if self.opening is None:raise ValueError("fixture ledger not initialized")
@@ -172,10 +175,13 @@ class State:
         # No guessed slippage tolerances: different price is a reconciliation exception.
         # An explicit future correction can separately document a reviewed fixture.
         if f.price!=a.quote:return "price_differs_from_fixture_quote"
+        scale_issue=self.scale.issue(f,ref)
+        if scale_issue:return scale_issue
         try:
             accounting(self.opening,tuple((self.imports[k],v) for k,v in self.applied.items())+((f,ref),),self.actions)
         except ValueError:return "accounting_discrepancy"
         self.applied[f.ref]=ref
+        self.scale.consume(f,ref,a)
         return None
 
     def apply(self,kind,p):
@@ -191,7 +197,8 @@ class State:
             exact(p,("at",))
             return
         if kind=="fixture_batch":
-            exact(p,("at","source","source_sha256","intents","prices","actions","crisis","previous_crisis_sha256","observation"))
+            fields=("at","source","source_sha256","intents","prices","actions","crisis","previous_crisis_sha256","observation")
+            exact(p,fields+("integration",) if "integration" in p else fields)
             if p["previous_crisis_sha256"]!=digest(self.crisis):raise ValueError("crisis state changed")
             obs=unpack(p["observation"],Observation,("broad_loss","volatility_multiple","liquidity_fraction"))
             if obs.at<=self.crisis.at:raise ValueError("replayed observation")
@@ -210,7 +217,46 @@ class State:
                 raise ValueError("invalid crisis state")
             expected=derive_actions(source,intents,p["prices"],p["at"])
             if canonical(expected)!=canonical(p["actions"]):raise ValueError("action mismatch")
-            if any(a.intent.direction=="increase" for a in expected) and (self.exceptions or self.open_actions()):
+            extra_refs=set();links={};prepared_by_action={}
+            integration=p.get("integration")
+            if integration is not None:
+                kind_i=integration.get("kind")
+                if kind_i=="scale":
+                    exact(integration,("kind","plan_sha256","original_intent","conditions","preview_sha256"))
+                    link_key=integration["plan_sha256"]
+                    original=decode_intent(integration["original_intent"])
+                    conditions=unpack(integration["conditions"],Conditions)
+                    prepared=self.scale.prepare(link_key,original,self.snapshot()["pool"],obs,p["at"],conditions)
+                    if prepared["preview_sha256"]!=integration["preview_sha256"] or intents!=(prepared["proposed"],):
+                        raise ValueError("scale preview or central input mismatch")
+                    if len(expected)>1:raise ValueError("one linked action per preview")
+                    if expected:
+                        links[expected[0].ref]=link_key;prepared_by_action[expected[0].ref]=prepared
+                elif kind_i in ("allocation","scaled_allocation"):
+                    extra_refs=validate_allocation_integration(integration,source,intents)
+                    if extra_refs & self.intents:raise ValueError("reused allocation candidate reference")
+                    if kind_i=="scaled_allocation":
+                        by_ref={};plan_keys=set()
+                        for spec in integration["scale_specs"]:
+                            exact(spec,("plan_sha256","original_intent","conditions","preview_sha256"))
+                            k=spec["plan_sha256"]
+                            if k in plan_keys:raise ValueError("duplicate scaling plan in batch")
+                            plan_keys.add(k)
+                            pv=self.scale.prepare(k,decode_intent(spec["original_intent"]),self.snapshot()["pool"],obs,p["at"],unpack(spec["conditions"],Conditions))
+                            if pv["preview_sha256"]!=spec["preview_sha256"]:raise ValueError("scaled allocation preview mismatch")
+                            i=pv["proposed"]
+                            if i.ref in by_ref or i.direction!="increase":raise ValueError("invalid scaled allocation candidate")
+                            by_ref[i.ref]=(k,pv)
+                        candidates={x["intent"]["ref"]:decode_intent(x["intent"]) for x in integration["candidates"]}
+                        if set(by_ref)!=set(candidates) or any(pv["proposed"]!=candidates[ref] for ref,(k,pv) in by_ref.items()):
+                            raise ValueError("allocation candidates differ from scale previews")
+                        for a in expected:
+                            if a.intent.ref in by_ref:
+                                k,pv=by_ref[a.intent.ref]
+                                links[a.ref]=k;prepared_by_action[a.ref]=pv
+                else:raise ValueError("unknown fixture integration")
+            self.scale.ensure_linked(expected,links)
+            if any(a.intent.direction=="increase" for a in expected) and (self.exceptions or self.open_actions() or self.scale.review_required or any(not x["closed"] for x in self.scale.links.values())):
                 raise PermissionError("unreconciled or open actions block new risk")
             if any(a.ref in self.actions for a in expected):raise ValueError("duplicate action")
             # Conservative cash reservation including illustrative costs, not sale proceeds.
@@ -223,7 +269,25 @@ class State:
                 if a.intent.direction=="reduce":
                     k=a.intent.lot_id;reserved[k]=reserved.get(k,0)+a.quantity-self.used(a.ref)
             if any(v>holdings.get(k,0) for k,v in reserved.items()):raise ValueError("reduction reservation exceeds held units")
-            self.actions.update({a.ref:a for a in expected});self.sources.add(source_hash);self.intents.update(i.ref for i in intents);self.crisis=c
+            for a in expected:
+                if a.ref in links:self.scale.link(links[a.ref],prepared_by_action[a.ref],a,source)
+            if integration is not None and integration["kind"] in ("allocation","scaled_allocation"):
+                self.allocation_reports.append({"sha256":integration["report_sha256"],"source_sha256":source_hash,"report":integration["report"]})
+            self.actions.update({a.ref:a for a in expected});self.sources.add(source_hash);self.intents.update(i.ref for i in intents);self.intents.update(extra_refs);self.crisis=c
+        elif kind=="fixture_scale_plan":
+            exact(p,("at","plan","plan_sha256"))
+            plan=unpack(p["plan"],Plan,("total",),True)
+            if plan.sha256!=p["plan_sha256"]:raise ValueError("plan digest mismatch")
+            if self.open_actions():raise PermissionError("reconcile existing actions before registering plan")
+            self.scale.register(plan)
+        elif kind=="fixture_scale_close":
+            exact(p,("at","action_ref","reference","reason"))
+            if p["reason"] not in REASONS or self.exceptions:raise PermissionError("review unresolved evidence before scale closure")
+            self.scale.close(p["action_ref"],p["reference"],self.status_for(p["action_ref"]))
+        elif kind=="fixture_scale_retire":
+            exact(p,("at","plan_sha256","reference","reason"))
+            if p["reason"] not in REASONS or self.exceptions:raise PermissionError("review unresolved evidence before retirement")
+            self.scale.retire(p["plan_sha256"],p["reference"])
         elif kind=="fixture_disposition":
             exact(p,("at","ref","status"))
             ref=p["ref"];a=self.actions.get(ref);status=p["status"]
@@ -269,7 +333,7 @@ class State:
                 raise ValueError("invalid correction")
             tentative=tuple((self.imports[k],a) for k,a in self.applied.items() if k!=ref)
             accounting(self.opening,tentative,self.actions)
-            del self.applied[ref];self.voided.add(ref);self.review_refs.add(p["reference"])
+            del self.applied[ref];self.voided.add(ref);self.review_refs.add(p["reference"]);self.scale.void(ref)
         else:raise ValueError("foreign reconciliation event")
 
 
@@ -291,6 +355,43 @@ def derive_actions(source,intents,prices,now):
             ref="FIXTURE_ACTION_"+digest((source["intents_sha256"],i.ref))[:24].upper()
             out.append(Action(ref,i,n,quote,now,digest(source)))
     return tuple(sorted(out,key=lambda a:a.ref))
+
+
+def validate_allocation_integration(integration,source,intents):
+    exact(integration,("kind","report","report_sha256","candidates","reductions")+(("scale_specs",) if integration["kind"]=="scaled_allocation" else ()))
+    report=integration["report"]
+    if (digest(report)!=integration["report_sha256"] or report.get("mode")!="FICTIONAL_ALLOCATION"
+        or report.get("actual_data") is not False or report.get("live_approved") is not False
+        or report.get("orders")!=[] or report.get("fills")!=[] or canonical(report["central"])!=canonical(source)
+        or canonical(report["central_inputs"])!=canonical(intents)):
+        raise ValueError("invalid allocation source report")
+    candidates=[]
+    for c in integration["candidates"]:
+        exact(c,("intent","observation_sha256","opportunity","regime_fit"))
+        candidates.append(Candidate(decode_intent(c["intent"]),c["observation_sha256"],c["opportunity"],c["regime_fit"]))
+    reductions=tuple(decode_intent(i) for i in integration["reductions"])
+    policy=unpack(report["policy"],Policy,("fee_rate","cycle_budget_fraction"))
+    if policy.sha256!=report["policy_sha256"]:raise ValueError("allocation policy digest mismatch")
+    if report["input_sha256"]!=digest((tuple(sorted(candidates,key=lambda c:c.intent.ref)),tuple(sorted(reductions,key=lambda i:i.ref)))):
+        raise ValueError("allocation originals mismatch")
+    original={c.intent.ref:c.intent for c in candidates}
+    if len(original)!=len(candidates) or set(original)&{i.ref for i in reductions}:raise ValueError("duplicate allocation originals")
+    detail={x["ref"]:x for x in report["candidates"]}
+    if set(detail)!=set(original) or len(detail)!=len(report["candidates"]):raise ValueError("allocation detail mismatch")
+    admitted={r["ref"] for r in source["accepted_fixture_intents"]}
+    seen={i.ref:i for i in intents}
+    if not set(seen)<=set(original)|{i.ref for i in reductions}:raise ValueError("foreign central allocation input")
+    total=D(0)
+    for ref,i in original.items():
+        v=D(detail[ref]["allocated_fixture"])
+        total+=v
+        if not 0<=v<=i.value or D(detail[ref]["requested"])!=i.value or D(detail[ref]["unallocated"])!=i.value-v:raise ValueError("allocation value mismatch")
+        if v and (ref not in admitted or seen[ref].value!=v or seen[ref].risk!=risk_for(i,v) or D(detail[ref]["risk"])!=seen[ref].risk or any(getattr(seen[ref],k)!=getattr(i,k) for k in Intent.__dataclass_fields__ if k not in ("value","risk"))):
+            raise ValueError("allocated amount not bound to central input")
+        if not v and ref in admitted:raise ValueError("unallocated source admitted")
+    if total!=D(report["gross_increase"]):raise ValueError("allocation gross total mismatch")
+    if any(seen.get(i.ref)!=i for i in reductions):raise ValueError("allocation reduction mismatch")
+    return set(original)|{i.ref for i in reductions}
 
 
 class Ledger:
@@ -327,19 +428,63 @@ class Ledger:
 
     def state(self):return self.inspect()[1]
 
-    def batch(self,registry,obs,now,intents,prices,review=None):
+    def _batch(self,registry,obs,now,intents,prices,review=None,integration=None,expected_source=None):
         s=self.state();pool=s.snapshot()["pool"]
         if now<s.at:raise ValueError("ledger time moved backwards")
         source=evaluate(registry,pool,obs,now,s.crisis,intents,review=review)
+        if expected_source is not None and canonical(source)!=canonical(expected_source):raise ValueError("central recomputation mismatch")
         if "replayed_observation" in source["observation_issues"]:raise ValueError("fresh source required")
         if any(i.ref in s.intents for i in intents):raise ValueError("duplicate signal source")
         for k,v in prices.items():ident(k);money(v,True)
         normalized={k:str(v) for k,v in prices.items()}
         actions=derive_actions(source,intents,normalized,now)
-        self._event("fixture_batch",{"at":now,"source":source,"source_sha256":digest(source),"intents":intents,
+        payload={"at":now,"source":source,"source_sha256":digest(source),"intents":intents,
                     "prices":normalized,"actions":actions,"crisis":source["crisis"],
-                    "previous_crisis_sha256":digest(s.crisis),"observation":obs})
+                    "previous_crisis_sha256":digest(s.crisis),"observation":obs}
+        if integration is not None:payload["integration"]=integration
+        self._event("fixture_batch",payload)
         return actions
+
+    def batch(self,registry,obs,now,intents,prices,review=None):
+        return self._batch(registry,obs,now,intents,prices,review)
+
+    def register_plan(self,registry,plan,now):
+        if type(plan) is not Plan:raise ValueError("fixture Plan required")
+        active=registry.status()["fixture_selected"]
+        if not active or active["profile_sha256"]!=plan.profile_sha256:raise PermissionError("profile not selected")
+        return self._event("fixture_scale_plan",{"at":now,"plan":plan,"plan_sha256":plan.sha256},idempotent=True)
+
+    def scale_batch(self,registry,plan_sha256,intent,obs,now,conditions,prices,review=None):
+        s=self.state();p=s.scale.prepare(plan_sha256,intent,s.snapshot()["pool"],obs,now,conditions)
+        return self._batch(registry,obs,now,(p["proposed"],),prices,review,
+            {"kind":"scale","plan_sha256":plan_sha256,"original_intent":intent,"conditions":conditions,
+             "preview_sha256":p["preview_sha256"]})
+
+    def close_scale(self,action_ref,reference,reason,now):
+        return self._event("fixture_scale_close",{"at":now,"action_ref":action_ref,"reference":reference,"reason":reason},idempotent=True)
+
+    def retire_scale(self,key,reference,reason,now):
+        return self._event("fixture_scale_retire",{"at":now,"plan_sha256":key,"reference":reference,"reason":reason},idempotent=True)
+
+    def allocate_batch(self,registry,obs,now,candidates,reductions,policy,policy_sha256,prices,review=None):
+        s=self.state()
+        r=allocation(registry,s.snapshot()["pool"],obs,now,s.crisis,candidates,reductions,policy,policy_sha256,review=review)
+        integration={"kind":"allocation","report":r,"report_sha256":digest(r),"candidates":candidates,"reductions":reductions}
+        return self._batch(registry,obs,now,r["central_inputs"],prices,review,integration,r["central"])
+
+    def allocate_scaled_batch(self,registry,obs,now,requests,reductions,policy,policy_sha256,prices,review=None):
+        """One atomic fixture batch, each increase sized by both an exact plan and an allocation policy."""
+        s=self.state();specs=[];candidates=[]
+        if not isinstance(requests,tuple) or not requests:raise ValueError("typed scale requests required")
+        for key,intent,conditions,opportunity,regime_fit in requests:
+            p=s.scale.prepare(key,intent,s.snapshot()["pool"],obs,now,conditions)
+            candidates.append(Candidate(p["proposed"],digest(obs),opportunity,regime_fit))
+            specs.append({"plan_sha256":key,"original_intent":intent,"conditions":conditions,"preview_sha256":p["preview_sha256"]})
+        candidates=tuple(candidates)
+        r=allocation(registry,s.snapshot()["pool"],obs,now,s.crisis,candidates,reductions,policy,policy_sha256,review=review)
+        integration={"kind":"scaled_allocation","report":r,"report_sha256":digest(r),"candidates":candidates,
+                     "reductions":reductions,"scale_specs":specs}
+        return self._batch(registry,obs,now,r["central_inputs"],prices,review,integration,r["central"])
 
     def advance_clock(self,now):
         return self._event("fixture_clock",{"at":now},idempotent=True)
@@ -365,6 +510,8 @@ class Ledger:
         events,s=self.inspect();snap=s.snapshot()
         gates=[]
         if s.exceptions:gates.append("unresolved_reconciliation")
+        if s.scale.review_required:gates.append("scale_plan_review_required")
+        if any(not x["closed"] for x in s.scale.links.values()):gates.append("unclosed_scale_action")
         if s.open_actions():gates.append("pending_fixture_action")
         if s.crisis.phase not in ("normal","restricted"):gates.append("crisis_veto")
         if not s.crisis.at or s.at-s.crisis.at>60:gates.append("fresh_observation_required")
@@ -374,9 +521,9 @@ class Ledger:
             "confirmed_fictional_fills":[{"fill":s.imports[k],"action_ref":a} for k,a in sorted(s.applied.items())],
             "exceptions":s.exceptions,"voided":sorted(s.voided),"import_count":len(s.imports),
             "fixture_new_risk_blocked":bool(gates),"fixture_gate_reasons":gates,
-            "event_count":len(events),"journal_head":events[-1][3],
+            "event_count":len(events),"journal_head":events[-1][3],"scale":s.scale.report(),"allocation_reports":s.allocation_reports,
             "review_history":[{"seq":n,"kind":k,"event":p,"hash":h} for n,k,p,h in events
-                if k in ("fixture_review","fixture_void")],
+                if k in ("fixture_review","fixture_void","fixture_scale_close","fixture_scale_retire")],
             "real_risk_increase_allowed":False,"accounting":snap}
 
 
@@ -396,4 +543,35 @@ def run_fixture(root):
     l.disposition(a.ref,"accepted",102)
     f=Fill("FIXTURE_FILL_1",a.ref,i.symbol,i.strategy,i.version,i.horizon,i.direction,2,D(10),D(".10"),103)
     l.import_fill(f,200);l.import_fill(f,201)  # delayed duplicate, not re-applied
+    return Ledger(root).status()
+
+
+def integrated_fixture(root):
+    """Rehearse two independent plan previews, joint sizing and explicit delayed
+    synthetic fills. Reopen returns existing durable state without inventing fills.
+    """
+    from .trader_risk import proposal,fixture_answers
+    registry=ProfileRegistry(Path(root)/"profiles")
+    p=proposal(fixture_answers(),"very_high");key=registry.submit(p)
+    registry.select_fixture(key,1,"FIXTURE_RECON_SELECTION")
+    l=Ledger(root);l.init(D(1000))
+    if l.state().actions or l.state().scale.plans:return l.status()
+    obs=Observation(100,digest(l.state().snapshot()["pool"]),True,True,D(".01"),D(1),D(".95"))
+    requests=[]
+    for k,h,symbol,opportunity in (("A",Horizon.SWING,"FIXTURE_X",80),("B",Horizon.INTRADAY,"FIXTURE_Y",40)):
+        sid=f"FIXTURE_{k}"
+        hsh=FIXTURE_VERSIONS[(sid,1,h)]
+        i=Intent(f"FIXTURE_INTEGRATED_{k}",sid,1,h,symbol,"FIXTURE_SEC","FIXTURE_GROUP",
+            D(50000),"increase",D(90),D(4),key,hsh,digest(obs),140)
+        plan=Plan(f"FIXTURE_PLAN_{k}",sid,1,h,hsh,key,symbol,"single",D(90))
+        l.register_plan(registry,plan,1)
+        requests.append((plan.sha256,i,Conditions(digest(obs),True,True,True,"flat",False),opportunity,50))
+    policy=Policy("opportunity_based")
+    actions=l.allocate_scaled_batch(registry,obs,101,tuple(requests),(),policy,policy.sha256,
+                                    {"FIXTURE_X":D(2),"FIXTURE_Y":D(2)})
+    for n,a in enumerate(actions):
+        i=a.intent
+        f=Fill(f"FIXTURE_INTEGRATED_FILL_{n}",a.ref,i.symbol,i.strategy,i.version,i.horizon,i.direction,
+               a.quantity,a.quote,D(".10"),103)
+        l.import_fill(f,200+n);l.import_fill(f,202+n)
     return Ledger(root).status()
