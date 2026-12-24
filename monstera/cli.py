@@ -40,6 +40,10 @@ def main():
     rr=s.add_parser("reconciliation-fixture");rr.add_argument("--state-dir",required=True)
     rrstatus=s.add_parser("reconciliation-status");rrstatus.add_argument("--state-dir",required=True)
     ri=s.add_parser("integrated-fixture");ri.add_argument("--state-dir",required=True)
+    bd=s.add_parser("fixture-backup-demo");bd.add_argument("--state-dir",required=True)
+    bc=s.add_parser("fixture-backup-create");bc.add_argument("--state-dir",required=True);bc.add_argument("--destination",required=True);bc.add_argument("--fixture-id",required=True)
+    bp=s.add_parser("fixture-backup-preview");bp.add_argument("--backup",required=True);bp.add_argument("--fixture-id",required=True)
+    br=s.add_parser("fixture-backup-restore");br.add_argument("--backup",required=True);br.add_argument("--destination",required=True);br.add_argument("--fixture-id",required=True)
     s.add_parser("doctor")
     dash=s.add_parser("dashboard");dash.add_argument("--state-dir",default="runtime/dashboard");dash.add_argument("--port",type=int,default=8765);dash.add_argument("--open",action="store_true")
     e=s.add_parser("evidence-demo");e.add_argument("--manifest",default="fixtures/point_in_time.json")
@@ -146,6 +150,24 @@ def main():
     elif a.command=="integrated-fixture":
         from .reconciliation import integrated_fixture
         print(canonical(integrated_fixture(a.state_dir)))
+    elif a.command=="fixture-backup-demo":
+        from .fixture_backup import run_fixture
+        print(canonical(run_fixture(a.state_dir)))
+    elif a.command in ("fixture-backup-create","fixture-backup-preview","fixture-backup-restore"):
+        import sys,getpass,warnings
+        from .fixture_backup import backup,preview_backup,restore
+        if not sys.stdin.isatty():raise SystemExit("Interactive private recovery secret required; no piped secret or command-line password")
+        def recovery_prompt(prompt):
+            with warnings.catch_warnings():
+                warnings.simplefilter("error",getpass.GetPassWarning)
+                return getpass.getpass(prompt).encode()
+        secret=recovery_prompt("Fixture recovery secret (at least 16 bytes): ")
+        if a.command=="fixture-backup-create":
+            if secret!=recovery_prompt("Confirm recovery secret: "):raise SystemExit("Recovery secrets differ")
+            result=backup(a.state_dir,a.destination,secret,a.fixture_id)
+        elif a.command=="fixture-backup-preview":result=preview_backup(a.backup,secret,a.fixture_id)
+        else:result=restore(a.backup,a.destination,secret,a.fixture_id)
+        print(canonical(result))
     elif a.command=="doctor":
         from .provider import integration_readiness
         from pathlib import Path
