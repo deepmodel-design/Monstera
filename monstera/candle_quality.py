@@ -32,7 +32,7 @@ def aggregate_session(bars, session_open, session_close, source_minutes, target_
         raise PermissionError("unverified candle completeness or reconnect")
     if (type(source_minutes) is not int or type(target_minutes) is not int
         or source_minutes not in (1,5,15,60) or target_minutes not in (1,5,15,60)
-        or target_minutes % source_minutes or session_close<=session_open or cutoff<session_close):
+        or target_minutes % source_minutes or not timedelta(0)<session_close-session_open<=timedelta(days=1) or cutoff<session_close):
         raise ValueError("invalid interval or unfinished session")
     if not isinstance(bars,tuple) or not bars or any(type(b) is not Candle for b in bars):
         raise ValueError("immutable nonempty source candles required")
@@ -64,6 +64,39 @@ def aggregate_session(bars, session_open, session_close, source_minutes, target_
         group.append(b)
     result.append(pack(group,begin))
     return tuple(result)
+
+
+def aggregate_completed_prefix(bars, session_open, session_close, source_minutes, target_minutes, cutoff, coverage):
+    """Validate every completed source bucket through the cutoff, emit only
+    completed target buckets. The final short bucket is eligible only at the
+    real session close. Pure offline arithmetic; no source certification.
+    """
+    for t in (session_open,session_close,cutoff):aware(t)
+    if type(coverage) is not Coverage or not coverage.exact_eligible():
+        raise PermissionError("unverified candle completeness or reconnect")
+    if (type(source_minutes) is not int or type(target_minutes) is not int
+        or source_minutes not in (1,5,15,60) or target_minutes not in (1,5,15,60)
+        or target_minutes%source_minutes or not timedelta(0)<session_close-session_open<=timedelta(days=1)):
+        raise ValueError("invalid session or interval")
+    if not isinstance(bars,tuple) or any(type(b) is not Candle for b in bars):
+        raise ValueError("immutable source candles required")
+    step=timedelta(minutes=source_minutes)
+    end=session_open
+    until=min(cutoff,session_close)
+    # Count the complete original grid, including the true final short bucket.
+    while end<session_close and min(end+step,session_close)<=until:
+        end=min(end+step,session_close)
+    if end==session_open:
+        if bars:raise ValueError("source includes an unfinished or future bucket")
+        return ()
+    # Reuse the existing strict exact coverage, identity and evidence checks
+    # on *all* completed source bars, including those in a still-open target.
+    staged=aggregate_session(bars,session_open,end,source_minutes,target_minutes,cutoff,coverage)
+    if end==session_close:return staged
+    width=timedelta(minutes=target_minutes)
+    # aggregate_session's last bucket may be partial for this shortened prefix.
+    # Never expose it as a complete target before its true close.
+    return tuple(b for b in staged if b.at+width<=end)
 
 
 def aggregate_calendar_period(bars, expected_sessions, period_start, period_end, interval, cutoff, coverage):

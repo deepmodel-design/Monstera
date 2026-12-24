@@ -106,9 +106,14 @@ def parse_candles(raw,universe:Universe,exchange,isin,token,cutoff,received_at,r
         if interval_minutes is None:
             available=session.closes
         else:
-            if type(interval_minutes) is not int or interval_minutes<=0 or not session.during(t):raise ValueError("intraday timestamp invalid")
-            available=t+timedelta(minutes=interval_minutes)
-            if available>session.closes:raise ValueError("bar crosses session end")
+            if (type(interval_minutes) is not int or interval_minutes not in (1,5,15,60)
+                or not session.during(t)):raise ValueError("intraday timestamp invalid")
+            step=timedelta(minutes=interval_minutes)
+            if (t-session.opens)%step:raise ValueError("intraday candle not aligned to session open")
+            # The 375-minute session has a genuine final 15-minute hourly
+            # bucket. Its availability is the actual session close, never a
+            # synthetic full hour or an in-flight partial bucket.
+            available=min(t+step,session.closes)
         if available>cutoff or available>received_at:raise ValueError("unfinished/future candle")
         e=Evidence("Synthetic Kite historical","fixture:kite/historical",t,available,received_at,digest(item),rights_id,True)
         out.append(Candle(isin,exchange,t,*(number(x) for x in item[1:5]),item[5],e))

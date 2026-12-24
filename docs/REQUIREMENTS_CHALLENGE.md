@@ -128,3 +128,12 @@ are useful even if the real deployment remains blocked. Test and publish
 each corrective proposal separately; do not mark main accepted, approve
 strategies or publish private artifacts. Update this matrix after corrections
 using exact observed tests and limitations.
+
+### First correction proposed after this audit
+
+The closed-candle-prefix proposal addresses remedy 1's verified code gap,
+not the production live-source gate. See the correction in FORECAST_BOUNDARY
+and tests/test_closed_candle_prefix.py. No real transport or eligibility
+changes. Correctness on fixture prefixes still does not prove complete native
+real-time candles. Remaining P0: per-case independent review coverage and
+experiment/forecast-input integration.
