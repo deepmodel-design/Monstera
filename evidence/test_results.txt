@@ -1,3 +1,38 @@
+test_all_horizons (test_agents.AgentTests.test_all_horizons) ... ok
+test_data_errors_no_alert (test_agents.AgentTests.test_data_errors_no_alert) ... ok
+test_different_profile_scores (test_agents.AgentTests.test_different_profile_scores) ... ok
+test_distinct_model_states (test_agents.AgentTests.test_distinct_model_states) ... ok
+test_foreign_event_rejected (test_agents.AgentTests.test_foreign_event_rejected) ... ok
+test_four_regimes (test_agents.AgentTests.test_four_regimes) ... ok
+test_inadequate_reward_risk (test_agents.AgentTests.test_inadequate_reward_risk) ... ok
+test_insufficient_labels (test_agents.AgentTests.test_insufficient_labels) ... ok
+test_journal_replay_workflow (test_agents.AgentTests.test_journal_replay_workflow) ... ok
+test_kill_switch_veto (test_agents.AgentTests.test_kill_switch_veto) ... ok
+test_labels_strictly_mature (test_agents.AgentTests.test_labels_strictly_mature) ... ok
+test_lender_no_industrial_ratio_substitution (test_agents.AgentTests.test_lender_no_industrial_ratio_substitution) ... ok
+test_lookahead_future_suffix_ignored (test_agents.AgentTests.test_lookahead_future_suffix_ignored) ... ok
+test_lower_minimum_blocked (test_agents.AgentTests.test_lower_minimum_blocked) ... ok
+test_missing_bar (test_agents.AgentTests.test_missing_bar) ... ok
+test_missing_fundamental_no_idea (test_agents.AgentTests.test_missing_fundamental_no_idea) ... ok
+test_news_adverse_veto (test_agents.AgentTests.test_news_adverse_veto) ... ok
+test_news_future_not_used (test_agents.AgentTests.test_news_future_not_used) ... ok
+test_no_forecast_before_training_cutoff (test_agents.AgentTests.test_no_forecast_before_training_cutoff) ... ok
+test_no_model_cross_horizon (test_agents.AgentTests.test_no_model_cross_horizon) ... ok
+test_no_model_cross_profile (test_agents.AgentTests.test_no_model_cross_profile) ... ok
+test_no_same_benchmark (test_agents.AgentTests.test_no_same_benchmark) ... ok
+test_profile_macro_filters_differ (test_agents.AgentTests.test_profile_macro_filters_differ) ... ok
+test_quote_identity (test_agents.AgentTests.test_quote_identity) ... ok
+test_real_evidence_rejected (test_agents.AgentTests.test_real_evidence_rejected) ... ok
+test_regime_haircuts_only_reduce (test_agents.AgentTests.test_regime_haircuts_only_reduce) ... ok
+test_repeat_deduplicated (test_agents.AgentTests.test_repeat_deduplicated) ... ok
+test_research_only (test_agents.AgentTests.test_research_only) ... ok
+test_rights_fail_closed (test_agents.AgentTests.test_rights_fail_closed) ... ok
+test_stale_cov_blocks (test_agents.AgentTests.test_stale_cov_blocks) ... ok
+test_unverified_coverage (test_agents.AgentTests.test_unverified_coverage) ... ok
+test_vidura_no_active_run (test_agents.AgentTests.test_vidura_no_active_run) ... ok
+test_vidura_no_training (test_agents.AgentTests.test_vidura_no_training) ... ok
+test_workflow_all_nine (test_agents.AgentTests.test_workflow_all_nine) ... ok
+test_wrong_interval (test_agents.AgentTests.test_wrong_interval) ... ok
 test_archive_unverified_uses_receipt (test_evidence.EvidenceTests.test_archive_unverified_uses_receipt) ... ok
 test_archive_verified_original_release (test_evidence.EvidenceTests.test_archive_verified_original_release) ... ok
 test_bad_capex (test_evidence.EvidenceTests.test_bad_capex) ... ok
@@ -163,6 +198,6 @@ test_unverified_snapshot (test_v2.LeagueTests.test_unverified_snapshot) ... ok
 test_vidura_reject (test_v2.LeagueTests.test_vidura_reject) ... ok
 
 ----------------------------------------------------------------------
-Ran 163 tests in 2.969s
+Ran 198 tests in 4.695s
 
 OK

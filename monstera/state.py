@@ -59,7 +59,7 @@ class ProfileState:
         self.journal=Journal(root/(profile_id+".sqlite3"))
         self.snapshot=None;self.peak=config.virtual_capital;self.day_base=self.week_base=config.virtual_capital
         self.drawdown_locked=False;self.day_locked=False;self.week_locked=False
-        self.disposed=set(); self.review_count=0; self.halted=config.kill_switch
+        self.disposed=set(); self.review_count=0; self.halted=config.kill_switch; self.workflow_seq={}
         try: self._restore()
         except Exception:
             self.journal.close(); raise
@@ -80,6 +80,9 @@ class ProfileState:
                 self.review_count+=1
                 if not self.profile.passive and self.drawdown<self.profile.limits.drawdown: self.drawdown_locked=False
             elif kind=="halt": self.halted=True
+            elif kind=="workflow":
+                if x.get("profile")!=self.profile.id or x["seq"]!=self.workflow_seq.get(x["run_id"],0)+1: raise ValueError("foreign or unordered workflow event")
+                self.workflow_seq[x["run_id"]]=x["seq"]
             elif kind=="assessment":
                 if x.get("profile")!=self.profile.id: raise ValueError("foreign assessment")
                 self.disposed.add(x["idea_id"])
@@ -132,6 +135,10 @@ class ProfileState:
         self._append("review",{"ref":review_ref,"at":at,"drawdown":self.drawdown})
         self.review_count+=1
         if not self.profile.passive and self.drawdown<self.profile.limits.drawdown: self.drawdown_locked=False
+    def record_workflow(self,event):
+        if event.profile!=self.profile.id or event.seq!=self.workflow_seq.get(event.run_id,0)+1: raise ValueError("foreign or unordered workflow event")
+        self._append("workflow",event)
+        self.workflow_seq[event.run_id]=event.seq
     def record_assessment(self,idea_id,result):
         if idea_id in self.disposed: raise ValueError("duplicate assessment")
         if result.profile!=self.profile.id or result.idea_id!=idea_id: raise ValueError("foreign result")
