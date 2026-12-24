@@ -44,6 +44,7 @@ def main():
     bc=s.add_parser("fixture-backup-create");bc.add_argument("--state-dir",required=True);bc.add_argument("--destination",required=True);bc.add_argument("--fixture-id",required=True)
     bp=s.add_parser("fixture-backup-preview");bp.add_argument("--backup",required=True);bp.add_argument("--fixture-id",required=True)
     br=s.add_parser("fixture-backup-restore");br.add_argument("--backup",required=True);br.add_argument("--destination",required=True);br.add_argument("--fixture-id",required=True)
+    tv=s.add_parser("trader-viewer");tv.add_argument("--state-dir",required=True);tv.add_argument("--port",type=int,default=8790);tv.add_argument("--open",action="store_true");tv.add_argument("--backup");tv.add_argument("--fixture-id")
     s.add_parser("doctor")
     dash=s.add_parser("dashboard");dash.add_argument("--state-dir",default="runtime/dashboard");dash.add_argument("--port",type=int,default=8765);dash.add_argument("--open",action="store_true")
     e=s.add_parser("evidence-demo");e.add_argument("--manifest",default="fixtures/point_in_time.json")
@@ -168,6 +169,19 @@ def main():
         elif a.command=="fixture-backup-preview":result=preview_backup(a.backup,secret,a.fixture_id)
         else:result=restore(a.backup,a.destination,secret,a.fixture_id)
         print(canonical(result))
+    elif a.command=="trader-viewer":
+        from .trader_viewer import serve,VerifiedBackup
+        backup=None
+        if bool(a.backup)!=bool(a.fixture_id):raise SystemExit("Supply both backup and fixture identity")
+        if a.backup:
+            import sys,getpass,warnings
+            if not sys.stdin.isatty():raise SystemExit("Private interactive recovery secret required")
+            with warnings.catch_warnings():
+                warnings.simplefilter("error",getpass.GetPassWarning)
+                secret=getpass.getpass("Fixture recovery secret: ").encode()
+            backup=VerifiedBackup(a.backup,secret,a.fixture_id)
+            del secret
+        serve(a.state_dir,a.port,a.open,backup)
     elif a.command=="doctor":
         from .provider import integration_readiness
         from pathlib import Path

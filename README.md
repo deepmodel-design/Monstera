@@ -136,3 +136,10 @@ explicit unique synthetic fill evidence.
 [Encrypted backup and replacement-device restore](docs/FIXTURE_BACKUP.md)
 rehearses an authenticated single-latest archive of three allowlisted
 synthetic journals and verifies complete recovery before replacement.
+
+## Private local Trader viewer (offline proposal)
+
+[Private Trader control desk](docs/PRIVATE_TRADER_VIEWER.md) is a separate
+read-only local surface for verified synthetic portfolio, risk, strategy,
+allocation, reconciliation, MIS and backup state. Default approved-only
+view remains empty; no live trading or real accounts.

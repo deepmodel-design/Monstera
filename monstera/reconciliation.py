@@ -507,25 +507,29 @@ class Ledger:
         return self._event("fixture_void",{"at":now,"fill_ref":fill_ref,"reference":ref,"reason":reason},idempotent=True)
 
     def status(self):
-        events,s=self.inspect();snap=s.snapshot()
-        gates=[]
-        if s.exceptions:gates.append("unresolved_reconciliation")
-        if s.scale.review_required:gates.append("scale_plan_review_required")
-        if any(not x["closed"] for x in s.scale.links.values()):gates.append("unclosed_scale_action")
-        if s.open_actions():gates.append("pending_fixture_action")
-        if s.crisis.phase not in ("normal","restricted"):gates.append("crisis_veto")
-        if not s.crisis.at or s.at-s.crisis.at>60:gates.append("fresh_observation_required")
-        return {"mode":MODE,"actual_data":False,"live_approved":False,"orders":[],"real_approved_strategies":0,
-            "at":s.at,"crisis":s.crisis,"model_actions":[{"action":a,"status":s.status_for(k),"confirmed_quantity":s.used(k)}
-                for k,a in sorted(s.actions.items())],
-            "confirmed_fictional_fills":[{"fill":s.imports[k],"action_ref":a} for k,a in sorted(s.applied.items())],
-            "exceptions":s.exceptions,"voided":sorted(s.voided),"import_count":len(s.imports),
-            "fixture_new_risk_blocked":bool(gates),"fixture_gate_reasons":gates,
-            "event_count":len(events),"journal_head":events[-1][3],"scale":s.scale.report(),"allocation_reports":s.allocation_reports,
-            "review_history":[{"seq":n,"kind":k,"event":p,"hash":h} for n,k,p,h in events
-                if k in ("fixture_review","fixture_void","fixture_scale_close","fixture_scale_retire")],
-            "real_risk_increase_allowed":False,"accounting":snap}
+        return describe(*self.inspect())
 
+
+def describe(events,s):
+    """Single read-only projection of an already verified fixture replay."""
+    snap=s.snapshot()
+    gates=[]
+    if s.exceptions:gates.append("unresolved_reconciliation")
+    if s.scale.review_required:gates.append("scale_plan_review_required")
+    if any(not x["closed"] for x in s.scale.links.values()):gates.append("unclosed_scale_action")
+    if s.open_actions():gates.append("pending_fixture_action")
+    if s.crisis.phase not in ("normal","restricted"):gates.append("crisis_veto")
+    if not s.crisis.at or s.at-s.crisis.at>60:gates.append("fresh_observation_required")
+    return {"mode":MODE,"actual_data":False,"live_approved":False,"orders":[],"real_approved_strategies":0,
+        "at":s.at,"crisis":s.crisis,"model_actions":[{"action":a,"status":s.status_for(k),"confirmed_quantity":s.used(k)}
+            for k,a in sorted(s.actions.items())],
+        "confirmed_fictional_fills":[{"fill":s.imports[k],"action_ref":a} for k,a in sorted(s.applied.items())],
+        "exceptions":s.exceptions,"voided":sorted(s.voided),"import_count":len(s.imports),
+        "fixture_new_risk_blocked":bool(gates),"fixture_gate_reasons":gates,
+        "event_count":len(events),"journal_head":events[-1][3],"scale":s.scale.report(),"allocation_reports":s.allocation_reports,
+        "review_history":[{"seq":n,"kind":k,"event":p,"hash":h} for n,k,p,h in events
+            if k in ("fixture_review","fixture_void","fixture_scale_close","fixture_scale_retire")],
+        "real_risk_increase_allowed":False,"accounting":snap}
 
 def run_fixture(root):
     from .trader_risk import proposal,fixture_answers
