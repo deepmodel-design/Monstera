@@ -82,7 +82,7 @@ class KiteReadAdapter:
     def history(self,eligible,interval,start,end):
         if not isinstance(eligible,EligibleRow) or eligible.issues or not eligible.instrument.eligibility_verified or not eligible.instrument.listed or eligible.instrument.restrictions or eligible.instrument.exchange not in ("NSE","BSE"):raise ValueError("verified eligible cash identity required")
         token=eligible.token
-        if type(token)!=int or token<=0 or interval not in ("5minute","day"):raise ValueError("positive verified cash token and interval required")
+        if type(token)!=int or token<=0 or interval not in ("minute","5minute","15minute","60minute","day"):raise ValueError("positive verified cash token and interval required")
         aware(start);aware(end)
         if start>=end:raise ValueError("invalid historical period")
         r=self._request("/instruments/historical/"+str(token)+"/"+interval,

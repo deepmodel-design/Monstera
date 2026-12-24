@@ -65,3 +65,25 @@ python -m monstera.cli research-snapshot --state-dir research-demo --port 8786
 python -m monstera.cli research-viewer --origin http://127.0.0.1:8786 --port 8787 --open
 ```
 Only the local session holder can view the results. The server verifies the completed report against the sealed journals on each GET. It rejects missing rows, changed evidence, invalid metrics, raw/foreign fields, contradictory scores and incomplete cohorts. It emits only fictional derived screening/evaluation values. The static forecast viewer is a different mode and will reject this projection. The timestamp is the completion time, not the viewing time. Neither a fictional shortlist nor a lower loss constitutes strategy approval or evidence of real-market performance. No public endpoint or real-data activation is supported.
+
+### Closed-candle prefix correction (fixture-only)
+
+The requirements challenge identified a mismatch: full-session aggregation
+could not run before market close, the fixture historical request adapter
+omitted native 1m/15m routes, and intraday candle parsing accepted off-grid
+starts or rejected the legitimate last short 60-minute candle. The offline
+correction supports fixture-only native minute/5/15/60/day requests (no real
+transport), exact session-open alignment and true closing-bucket availability.
+`aggregate_completed_prefix` validates every completed source bucket through
+the cutoff (including those in an unfinished target candle) then emits only
+completed targets; it never reports a still-open partial hour, and emits the
+real final short bucket only after session close. Missing, duplicate,
+out-of-order, mismatched, future/delayed, unverified or reconnect-pending
+source records fail closed; no pruning a missing trailing source to report
+success. Session length bounded to a day. Tests compare all 376 minute
+boundaries across all four intervals with independently full-session
+aggregates on a complete fictional grid, direct/via-15 at selected boundaries,
+valid short closing candle, incorrect timestamp, native routes and real access
+denial. This still uses complete synthetic bars with an explicit fixture
+coverage assertion, not actual Kite stream completeness, extended history
+coverage, source rights, or the 10-minute research SLA.
