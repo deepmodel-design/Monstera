@@ -62,3 +62,8 @@ This is the plain-language team record. Source commit history is authoritative f
 - Existing static fixture viewer stays separate. New transport is loopback-only; offline/invalid results are visibly unavailable and old results stale. No actual market accuracy, production deployment, graphical browser or Windows acceptance claim.
 
 **Verified locally:** 414 offline tests, CLI research/snapshot/viewer with authenticated HTTP, and maximum bounded 20-symbol fixture (320 active screens, 73 shortlisted, 80 matched matured cohorts). These timings and results are synthetic only.
+
+## Proposed deterministic offline viewer package
+- Added a source-only reproducible Python zipapp with exact module allowlist, internal manifest and independently approved SHA-256 gate; read-only fictional viewer entrypoint, isolated local self-test, no bundled keys, runtime data or general CLI.
+- Added local install, explicit upgrade/rollback and non-destructive deactivation with atomic activation pointer and exclusive lock. Corruption, unknown hashes, failed self-test or concurrent updates block switching. Existing private data remains outside program files.
+- Added Windows source wrappers and [packaging guide](docs/VIEWER_PACKAGING.md); no Setup.exe, code signing, actual Windows/browser acceptance, deployment or live-data claim.
