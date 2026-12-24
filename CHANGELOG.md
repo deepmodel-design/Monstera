@@ -67,3 +67,8 @@ This is the plain-language team record. Source commit history is authoritative f
 - Added a source-only reproducible Python zipapp with exact module allowlist, internal manifest and independently approved SHA-256 gate; read-only fictional viewer entrypoint, isolated local self-test, no bundled keys, runtime data or general CLI.
 - Added local install, explicit upgrade/rollback and non-destructive deactivation with atomic activation pointer and exclusive lock. Corruption, unknown hashes, failed self-test or concurrent updates block switching. Existing private data remains outside program files.
 - Added Windows source wrappers and [packaging guide](docs/VIEWER_PACKAGING.md); no Setup.exe, code signing, actual Windows/browser acceptance, deployment or live-data claim.
+
+## Proposed fixture-only strategy package/catalog boundary
+- Added digest-bound versioned model/config/evidence package contract, explicit predecessor lineage, fictional four-horizon coverage and benchmark/quality/expiry/compatibility checks.
+- Separate append-only catalog and version-specific denied approval rehearsal with immutable rejection history; default ready/approved lists empty. Positive-looking fictional metrics still cannot authorize a package.
+- Added CLI register/status fixture and regressions for tampering, unknown scope, stale versions, duplicate references and forged approvals. Real validation, trusted executable model signatures, authenticated owner approval, allocation/Trader integration and deployment remain gated.
