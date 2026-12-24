@@ -118,3 +118,9 @@ creating trades or approving strategies.
 [Deterministic fixture allocation and tranche contract](docs/ALLOCATION_SCALING_CONTRACT.md)
 compares four illustrative shared capital policies, enforces central risk
 limits, and rehearses explicit partial confirmation without creating trades.
+
+## Durable fictional reconciliation (offline proposal)
+
+[Separate reconciliation ledger](docs/FIXTURE_RECONCILIATION.md) rehearses
+explicit fill confirmation, delayed imports, conflicts, accounting,
+corrections and restart recovery, without touching real accounts.
