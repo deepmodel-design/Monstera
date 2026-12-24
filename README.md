@@ -112,3 +112,9 @@ See [private worker and viewer setup](docs/PRIVATE_WORKER_VIEWER.md) for bounded
 [Fixture-only central veto and conflict contract](docs/CENTRAL_RISK_CONTRACT.md) rehearses
 freshness, shared capital, crisis/recovery and conflict attribution without
 creating trades or approving strategies.
+
+## Allocation and scaling (offline proposal)
+
+[Deterministic fixture allocation and tranche contract](docs/ALLOCATION_SCALING_CONTRACT.md)
+compares four illustrative shared capital policies, enforces central risk
+limits, and rehearses explicit partial confirmation without creating trades.
