@@ -130,3 +130,9 @@ corrections and restart recovery, without touching real accounts.
 [Integrated fictional plan and fill reconciliation](docs/DURABLE_SCALE_ALLOCATION.md)
 binds allocation and tranche decisions to the single durable ledger and
 explicit unique synthetic fill evidence.
+
+## Encrypted rolling fixture backup (offline proposal)
+
+[Encrypted backup and replacement-device restore](docs/FIXTURE_BACKUP.md)
+rehearses an authenticated single-latest archive of three allowlisted
+synthetic journals and verifies complete recovery before replacement.
