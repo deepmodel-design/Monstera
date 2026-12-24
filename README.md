@@ -49,6 +49,10 @@ Use the separate [fictional fitted research viewer](docs/FORECAST_BOUNDARY.md#pr
 
 [Fixture-only package and approval contract](docs/STRATEGY_CATALOG_CONTRACT.md) rehearses versioned rejection history; no candidate is ready or approved.
 
+## Local Trader risk contract (offline proposal)
+
+[Fixture-only suitability and common-pool impact](docs/TRADER_RISK_CONTRACT.md) rehearses profile selection and exposure limits without any real portfolio or order authority.
+
 ## Extended QA
 
 [60-session runtime verification and 326 unit tests](docs/EXTENDED_QA.md) · [60-session dashboard capture](docs/screenshots/extended-league-desktop.png). All results are fictional; no strategy is live-ready.
