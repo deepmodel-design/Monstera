@@ -135,14 +135,14 @@ function renderLeague(){
   $("league-tick").disabled=l.control.paused||(["processing","waiting"].includes(status)&&!l.status.stale)||status==="fixture_exhausted"||leagueBusy;
   $("league-pause").textContent=l.control.paused?"Resume runner":"Pause runner";
   let meta=clear($("league-meta"));
-  for(let [label,v] of [["Complete sessions",l.completed],["Partial session",l.partial_cycle||"—"],["Actual elapsed observation days",Number(l.wall_observed_days).toFixed(3)],["Last receipt (IST)",dt(l.last_receipt)],["Heartbeat (IST)",dt(l.status.heartbeat)],["Real paper requirement","NOT MET"]]){
+  for(let [label,v] of [["Virtual starting capital",money(l.virtual_capital)],["Complete sessions",l.completed],["Partial session",l.partial_cycle||"—"],["Actual elapsed observation days",Number(l.wall_observed_days).toFixed(3)],["Last receipt (IST)",dt(l.last_receipt)],["Heartbeat (IST)",dt(l.status.heartbeat)],["Real paper requirement","NOT MET"]]){
     let n=el("span");n.append(document.createTextNode(label+"  "),el("strong","",v));meta.append(n);
   }
   let hc=clear($("league-control-horizons"));for(let [h,name] of Object.entries(horizons)){let b=el("button","secondary",name+": "+(l.control.horizons.includes(h)?"enabled":"disabled"));b.addEventListener("click",()=>leagueControl({horizon:h,enabled:!l.control.horizons.includes(h)}));hc.append(b);}
   let cards=clear($("league-cards")),table=clear($("league-table")),ex=clear($("league-exposures")),positions=clear($("league-positions"));
   for(let p of l.profiles){
     let c=el("article","card profile-"+p.profile);c.append(el("h3","",names[p.profile]),el("div","style",styles[p.profile]),el("div","value",money(p.value)),el("strong",Number(p.net_return)>=0?"positive":"negative",percent(p.net_return)+" marked"),el("div","loss","Max fall "+percent(p.max_drawdown)),badge(p.stage,p.profile==="vidura"?"muted":"locked"));cards.append(c);
-    let tr=el("tr");[names[p.profile],money(p.cash),percent(p.net_return),percent(p.max_drawdown),p.trades,percent(p.win_rate),money(p.average_win,1)+" / "+money(p.average_loss,1),p.risk_adjusted_rank,p.open_positions.length+" / "+p.pending].forEach(v=>cell(tr,v));table.append(tr);
+    let tr=el("tr");[names[p.profile],money(p.cash),money(p.net_profit),p.profit_rank??(p.competition_status==="benchmark"?"Benchmark":p.competition_status==="drawdown_limit_reached"?"Ineligible":"—"),percent(p.net_return),percent(p.max_drawdown),p.trades,percent(p.win_rate),money(p.average_win,1)+" / "+money(p.average_loss,1),p.risk_adjusted_rank,p.open_positions.length+" / "+p.pending].forEach(v=>cell(tr,v));table.append(tr);
     let xt=el("tr");[names[p.profile],...Object.keys(horizons).map(h=>money(p.horizon_exposure[h]))].forEach(v=>cell(xt,v));ex.append(xt);
     for(let v of p.open_positions){let row=el("tr");[names[p.profile],v.symbol,horizons[v.horizon],v.qty,money(v.entry,1),money(v.mark,1),money(v.stop,1),money(v.target,1)].forEach(x=>cell(row,x));positions.append(row);}
   }

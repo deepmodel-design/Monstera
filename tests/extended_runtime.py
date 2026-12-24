@@ -26,7 +26,7 @@ def audit(league,n):
         j=Journal(league._profile_path(p))
         try:assert j.verify()
         finally:j.close()
-        cash=CAPITAL;fees=D(0);taxes=D(0)
+        cash=league.capital;fees=D(0);taxes=D(0)
         ideas={};open_pos={};entered=set();exited=set();counts=Counter();events=Counter();scans=0
         for rec in recs:
             r=rec["result"]
@@ -78,11 +78,11 @@ def audit(league,n):
       "profile_summary":report,"profiles":s["profiles"],"real_paper_requirement_met":False}
 
 def main():
-    p=ArgumentParser();p.add_argument("--state-dir",required=True);p.add_argument("--sessions",type=int,default=40);p.add_argument("--audit-only",action="store_true");a=p.parse_args()
+    p=ArgumentParser();p.add_argument("--state-dir",required=True);p.add_argument("--sessions",type=int,default=40);p.add_argument("--audit-only",action="store_true");p.add_argument("--capital",help="virtual INR for new test, default 50000000");a=p.parse_args()
     if not 2<=a.sessions<=120:raise ValueError("2–120 fixture sessions only")
     root=Path(a.state_dir)
     if not a.audit_only and root.exists() and any(root.iterdir()):raise ValueError("new run requires an empty state directory")
-    l=League(root);start=time.monotonic();fault=False;paused=False
+    l=League(root,a.capital);start=time.monotonic();fault=False;paused=False
     if not a.audit_only:
         for i in range(1,a.sessions+1):
             if i==12:

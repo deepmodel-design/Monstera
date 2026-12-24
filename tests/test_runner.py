@@ -14,7 +14,7 @@ from monstera.journal import Journal
 class LeagueTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp=TemporaryDirectory();cls.league=League(cls.tmp.name)
+        cls.tmp=TemporaryDirectory();cls.league=League(cls.tmp.name,CAPITAL)
         cls.first=cls.league.tick();cls.second=cls.league.tick()
         cls.snapshot=cls.league.status()
     @classmethod

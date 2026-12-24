@@ -10,3 +10,9 @@ This is the plain-language team record. Source commit history is authoritative f
 **Added:** [Next-generation specification](docs/NEXT_GENERATION_SPEC.md) and [contribution guide](CONTRIBUTING.md). Includes cloud-first paper research, configurable equal virtual portfolio capital, independent strategy discovery, immutable failed-experiment history, market regime testing, workflow/MIS views and safe Windows upgrade design. These are approved development requirements, not completed software.
 **Added:** Cross-AI project protocol, plain-language team guide and progress record.
 **Next:** implement league configuration/profit ranking, then strategy labs and selection validation, real workflow funnels/reporting, private backend/viewer, installer/updater, data audit and authorized historical validation. See [open issues](https://github.com/deepmodel-design/Monstera/issues) and [proposed PRs](https://github.com/deepmodel-design/Monstera/pulls). No real trading or per-paper-trade notifications.
+
+## Next-generation milestone 1 — configurable fictional league
+**Added:** New paper leagues start with equal INR 50,000,000 virtual capital; optional whole-INR opening capital; existing sealed capital inferred from its original journal. Different capital requires a new experiment.
+**Changed:** Paper scoreboard displays net profit, active profit rank, and drawdown eligibility alongside risk-adjusted rank; passive Vidura is a comparison, not an active winner. Historical fixtures and risk constraints remain intact.
+**Tests:** 332 unit tests, archived 60-session journal verification and new 12-session recovery/accounting audit. [QA report](docs/MILESTONE_01_LEAGUE_QA.md). General software QA only; no real price history or new strategy profitability established.
+**Next:** isolated strategy-card registry, candidate comparison and rejection archive.

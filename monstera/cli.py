@@ -11,7 +11,7 @@ def main():
     s.add_parser("universe-demo")
     s.add_parser("agents-demo")
     s.add_parser("validation-demo")
-    league=s.add_parser("paper-runner");league.add_argument("--state-dir",default="runtime/dashboard/league");league.add_argument("--interval-seconds",type=int,default=1800);league.add_argument("--once",action="store_true");league.add_argument("--max-cycles",type=int)
+    league=s.add_parser("paper-runner");league.add_argument("--state-dir",default="runtime/dashboard/league");league.add_argument("--interval-seconds",type=int,default=1800);league.add_argument("--capital",help="whole INR virtual only, new league (default 50000000)");league.add_argument("--once",action="store_true");league.add_argument("--max-cycles",type=int)
     status=s.add_parser("paper-status");status.add_argument("--state-dir",default="runtime/dashboard/league")
     ctl=s.add_parser("paper-control");ctl.add_argument("--state-dir",default="runtime/dashboard/league");ctl.add_argument("action",choices=("pause","resume","disable","enable","review"));ctl.add_argument("--horizon");ctl.add_argument("--profile");ctl.add_argument("--reference")
     s.add_parser("doctor")
@@ -28,7 +28,7 @@ def main():
         print(json.dumps(json.loads(canonical(universe_run())),indent=2))
     elif a.command=="paper-runner":
         from .runner import League
-        w=League(a.state_dir)
+        w=League(a.state_dir,a.capital)
         if a.once:print(canonical(w.tick()))
         else:w.loop(a.interval_seconds,a.max_cycles)
     elif a.command=="paper-status":

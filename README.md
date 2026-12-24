@@ -1,4 +1,6 @@
-# Monstera v2 — Modules 1–7 (version 2.7.0)
+# Monstera — multi-profile research laboratory
+
+**Team:** [Start here](docs/TEAM_START_HERE.md) · [Progress log](CHANGELOG.md) · [Approved next-generation design](docs/NEXT_GENERATION_SPEC.md)
 
 Signals-only Indian equity research laboratory. This is a new cumulative baseline for the five-profile research architecture. The previous v0.1/v0.2 ZIP packages are superseded prototypes; do not merge them. There is no active broker connection, transaction endpoint, order automation, paid service, AI API or real stock data. An optional gated raw-read interface exists, but is not activated by this release.
 
@@ -70,5 +72,7 @@ Rights gate: [Kite WebSocket](https://kite.trade/docs/connect/v3/websocket/) doc
 
 ## Evidence
 `evidence/test_results.txt` and `evidence/demo.json` are actual offline generated results. Test count includes no live source, network, actual broker or Windows test. The actual environment was Linux Python 3.12; Windows commands are provided but not independently tested on Windows. Test output confirms controls, not strategy performance.
+
+New paper-runner leagues default to equal ₹5 crore virtual capital. To choose a different fictional amount use `python -m monstera.cli paper-runner --state-dir runtime/new-league --capital 1000000 --once`. Capital is sealed in the original journal; reopening auto-detects it and rejects a different value. Archived ₹10 lakh fixture evidence remains unchanged. The isolated one-shot demo above remains the old ₹10 lakh fixture. The paper scoreboard now also shows net marked profit and rank among active profiles that have not reached their max drawdown, with Vidura excluded from active ranking. No real capital is configured.
 
 See [Module 2](MODULE_02.md), [Module 3](MODULE_03.md), [Module 4](MODULE_04.md), [Module 5](MODULE_05.md), [Module 6](MODULE_06.md), [Module 7](MODULE_07.md) and [GUI roadmap](docs/GUI_ROADMAP.md). Public repository is code and synthetic fixtures only. Never commit real data, account files, passwords, API tokens or journal databases.

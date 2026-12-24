@@ -24,7 +24,8 @@ from .universe import IST
 from .validation_demo import schedules
 from .replay import _schedule
 
-CAPITAL=D(1000000)
+CAPITAL=D(1000000)  # archived v2.7 fixture compatibility
+DEFAULT_LEAGUE_CAPITAL=D(50000000)  # new fictional experiments only
 PROFILES=tuple(p.id for p in presets())
 ACTIVE=PROFILES[:-1]
 DELAY=timedelta(seconds=30)
@@ -33,8 +34,15 @@ def wall():return datetime.now(timezone.utc)
 def canon(x):return json.loads(canonical(x))
 def dt(x):return datetime.fromisoformat(x) if isinstance(x,str) else x
 def dec(x):return D(str(x))
-def config():
-    return LeagueConfig(presets(),CAPITAL,ORIGIN,time_allocations=tuple((h,D(".25")) for h in Horizon),
+def checked_capital(value):
+    if isinstance(value,bool):raise ValueError("virtual capital must be positive INR")
+    try: amount=D(str(value))
+    except Exception:raise ValueError("invalid virtual capital") from None
+    if not amount.is_finite() or not D(1)<=amount<=D("1000000000000") or amount!=amount.to_integral_value():
+        raise ValueError("virtual capital must be whole INR in [1, 10^12]")
+    return amount.quantize(D(1))
+def config(capital=CAPITAL):
+    return LeagueConfig(presets(),checked_capital(capital),ORIGIN,time_allocations=tuple((h,D(".25")) for h in Horizon),
         enabled_paper_horizons=frozenset(Horizon),limits_confirmed=True,kill_switch=False)
 
 @contextmanager
@@ -84,6 +92,7 @@ class Book:
     scans:list=field(default_factory=list)
     def __post_init__(self):
         if self.profile not in ACTIVE:raise ValueError("active profile only")
+        self._capital=CAPITAL
     @property
     def limits(self):return config().profile(self.profile).limits
     @property
@@ -93,14 +102,16 @@ class Book:
     @property
     def locked(self):return self.drawdown_locked or self.day_locked or self.week_locked
     def to_json(self):
-        return canon({k:v for k,v in self.__dict__.items() if k not in ("events","scans")})
+        return canon({k:v for k,v in self.__dict__.items() if k not in ("events","scans","_capital")})
     @classmethod
-    def load(cls,p,raw=None):
-        if not raw:return cls(p)
+    def load(cls,p,raw=None,capital=CAPITAL):
+        capital=checked_capital(capital)
+        obj=cls(p,cash=capital,peak=capital,day_base=capital,week_base=capital)
+        obj._capital=capital
+        if raw is None:return obj
         if raw["profile"]!=p:raise ValueError("foreign book")
-        obj=cls(p)
         for k,v in raw.items():
-            if k not in obj.__dict__ or k in ("events","scans"):raise ValueError("invalid saved book")
+            if k not in obj.__dict__ or k in ("events","scans","_capital"):raise ValueError("invalid saved book")
             if isinstance(getattr(obj,k),D):v=dec(v)
             elif k=="week":v=tuple(v)
             setattr(obj,k,v)
@@ -164,7 +175,7 @@ class Book:
         stressed=price-stop*D(".98")*(1-s.slippage-s.half_spread)+s.fee(price,True,intraday)+s.fee(price,False,True)
         risk=min(eq*l.risk_trade,eq*l.open_risk-self.risk_used())-(D(0) if intraday else s.demat)
         q=min(a["quantity"],math.floor(self.cash/unit),math.floor(eq*l.stock_cap/price),
-            math.floor((eq*l.sector_cap-sector_used)/price),math.floor((eq*dict(config().time_allocations)[h]-sleeve)/price),
+            math.floor((eq*l.sector_cap-sector_used)/price),math.floor((eq*dict(config(self._capital).time_allocations)[h]-sleeve)/price),
             math.floor(risk/stressed),math.floor(D(80000000)*D(".01")/price))
         if price*q>=D(80000000)*D(".01"):q-=1
         if q<=0:self.event("paper_entry_veto",at,isin=i,idea_id=a["idea_id"],reason="zero size under limits");return
@@ -189,7 +200,7 @@ class Book:
             self.event("scan_disabled",at,isin=i,horizon=h);return
         # Independent per-profile agent state, derived from the persistent paper book.
         with TemporaryDirectory() as directory:
-            st=ProfileState(directory,config(),self.profile)
+            st=ProfileState(directory,config(self._capital),self.profile)
             try:
                 st.record(self.snapshot(at))
                 if self.locked:st.halt("persistent paper book loss lock")
@@ -220,15 +231,44 @@ class Book:
         return {"state":self.to_json(),"events":self.events,"scans":self.scans,
                 "nav":str(self.nav),"drawdown":str(self.drawdown),"fixture_end":f.close}
 
+def competition_ranks(scores,completed):
+    """Net marked profit ranks active profiles, not benchmark or breached drawdown histories.
+    Ties share rank; no ranked winner before any complete equal-date cycle.
+    """
+    limits={p.id:p.limits for p in presets() if not p.passive}
+    eligible=[]
+    for row in scores:
+        p=row["profile"]
+        profit=dec(row["value"])-dec(row["initial"])
+        row["net_profit"]=str(profit)
+        row["profit_rank"]=None
+        row["competition_eligible"]=bool(completed and p in limits and dec(row["max_drawdown"])<limits[p].drawdown)
+        row["competition_status"]="benchmark" if p=="vidura" else "not_started" if not completed else "eligible" if row["competition_eligible"] else "drawdown_limit_reached"
+        if row["competition_eligible"]:eligible.append((p,profit))
+    for row in scores:
+        if row["competition_eligible"]:
+            row["profit_rank"]=1+sum(v>dec(row["net_profit"]) for _,v in eligible)
+    return scores
+
 class League:
     """A raw-cycle coordinator and five independent append-only profile journals.
     Partial commits are resumable: a committed profile-cycle is never rerun.
     Only completed equal-date cycles appear on the league scoreboard.
     """
-    def __init__(self,root):
+    def __init__(self,root,capital=None):
         self.root=Path(root).resolve();self.root.mkdir(parents=True,exist_ok=True)
         self.coord=self.root/"cycles.sqlite3";self.control_path=self.root/"controls.sqlite3";self.health_path=self.root/"health.json"
-        self.fingerprint=digest((config(), "fixture-session-v1", DELAY.total_seconds(),schedules()))
+        # Recover sealed virtual capital from the original journal; never rewrite history.
+        history=self._log(self.coord) if self.coord.is_file() else []
+        existing=None
+        if history:
+            if history[0][1]!="initialized":raise ValueError("missing league initialization")
+            existing=checked_capital(history[0][2]["capital"])
+        requested=checked_capital(capital) if capital is not None else None
+        if existing is not None and requested is not None and requested!=existing:
+            raise ValueError("runner capital mismatch; preserve old league and use a new workspace")
+        self.capital=existing if existing is not None else (requested if requested is not None else DEFAULT_LEAGUE_CAPITAL)
+        self.fingerprint=digest((config(self.capital), "fixture-session-v1", DELAY.total_seconds(),schedules()))
     def _log(self,path):
         j=Journal(path)
         try:return rows(j)
@@ -257,7 +297,7 @@ class League:
     def _coord_state(self):
         old=self._log(self.coord)
         if not old:return 0,None
-        if old[0][1]!="initialized" or old[0][2]["fingerprint"]!=self.fingerprint:raise ValueError("runner configuration mismatch; preserve old league and use a new workspace")
+        if old[0][1]!="initialized" or old[0][2]["fingerprint"]!=self.fingerprint or checked_capital(old[0][2]["capital"])!=self.capital:raise ValueError("runner configuration mismatch; preserve old league and use a new workspace")
         completed=0;pending=None
         for _,k,p,_ in old[1:]:
             if k=="cycle_started":
@@ -304,7 +344,7 @@ class League:
         if c["paused"]:
             self._health("paused",completed=done);return {"status":"paused","completed":done}
         self._verify_committed(done)
-        if not self._log(self.coord):self._save(self.coord,"initialized",{"fingerprint":self.fingerprint,"start":ORIGIN,"capital":CAPITAL,"created_at":wall()})
+        if not self._log(self.coord):self._save(self.coord,"initialized",{"fingerprint":self.fingerprint,"start":ORIGIN,"capital":self.capital,"created_at":wall()})
         n=done+1;self._health("processing",cycle=n,completed=done)
         try:
             f=frame(n)
@@ -332,13 +372,13 @@ class League:
                     if prev:elapsed=(f.day-date.fromisoformat(prev["fixture_day"])).days
                     else:elapsed=1
                     factor*=1-D(".002")*D(elapsed)/D(365)
-                    nav=CAPITAL*dec(b.close)/dec(first)*factor
-                    peak=max(CAPITAL,nav,dec(prev["peak"]) if prev else CAPITAL)
+                    nav=self.capital*dec(b.close)/dec(first)*factor
+                    peak=max(self.capital,nav,dec(prev["peak"]) if prev else self.capital)
                     dd=1-nav/peak;result={"state":None,"events":[],"scans":[],"nav":str(nav),"drawdown":str(dd),"peak":str(peak),
                         "max_drawdown":str(max(dd,dec(prev["max_drawdown"]) if prev else D(0))),"initial_proxy_open":first,"expense_factor":str(factor),"fixture_day":f.day.isoformat(),"fixture_end":f.close,
                         "notice":"Synthetic buy-and-hold total-return proxy, expense-adjusted marked value; no liquidation/tax assumption"}
                 else:
-                    bk=Book.load(p,rec[-1]["result"]["state"] if rec else None)
+                    bk=Book.load(p,rec[-1]["result"]["state"] if rec else None,self.capital)
                     if reviewed:bk.drawdown_locked=False
                     result=bk.cycle(f,scans,enabled)
                 self._save(self._profile_path(p),"cycle",{"profile":p,"cycle":n,"fingerprint":self.fingerprint,"raw_hash":f.raw_hash,"recorded_at":wall(),"result":result})
@@ -355,7 +395,7 @@ class League:
             if pending:raise ValueError("finish or recover current cycle before review")
             rec,reviewed=self._profile_records(p)
             if not rec or len(rec)!=done or reviewed:raise ValueError("review not applicable")
-            bk=Book.load(p,rec[-1]["result"]["state"])
+            bk=Book.load(p,rec[-1]["result"]["state"],self.capital)
             if not bk.drawdown_locked or bk.drawdown>=bk.limits.drawdown:raise ValueError("drawdown still at limit or no lock")
             self._save(self._profile_path(p),"drawdown_review",{"profile":p,"cycle":done,"reference":reference,"recorded_at":wall(),"drawdown":str(bk.drawdown)})
     def status(self):
@@ -372,27 +412,28 @@ class League:
         for p in PROFILES:
             hist,reviewed=self._profile_records(p);rec=hist[:done]
             if not done:
-                scores.append({"profile":p,"initial":str(CAPITAL),"value":str(CAPITAL),"stage":"NOT_READY" if p!="vidura" else "BENCHMARK_PROXY","open_positions":[],"pending":0,"net_return":"0","max_drawdown":"0","trades":0 if p!="vidura" else None,"win_rate":None,"average_win":None,"average_loss":None,"sharpe":None,"horizon_exposure":{h.value:"0" for h in Horizon},"curve":[]})
+                scores.append({"profile":p,"initial":str(self.capital),"value":str(self.capital),"stage":"NOT_READY" if p!="vidura" else "BENCHMARK_PROXY","open_positions":[],"pending":0,"net_return":"0","max_drawdown":"0","trades":0 if p!="vidura" else None,"win_rate":None,"average_win":None,"average_loss":None,"sharpe":None,"horizon_exposure":{h.value:"0" for h in Horizon},"curve":[]})
                 continue
-            r=rec[-1]["result"];nav=dec(r["nav"]);series=[CAPITAL]+[dec(x["result"]["nav"]) for x in rec]
+            r=rec[-1]["result"];nav=dec(r["nav"]);series=[self.capital]+[dec(x["result"]["nav"]) for x in rec]
             returns=[b/a-1 for a,b in zip(series,series[1:]) if a>0];vol=stdev(returns) if len(returns)>=20 else D(0)
             sharpe=mean(returns)/vol*D(252).sqrt() if vol>0 else None
             if p=="vidura":
                 detail={"open_positions":[],"pending":0,"trades":None,"win_rate":None,"average_win":None,"average_loss":None,"max_drawdown":r["max_drawdown"],"horizon_exposure":{h.value:"0" for h in Horizon}}
             else:
-                b=Book.load(p,r["state"]);positions=[]
+                b=Book.load(p,r["state"],self.capital);positions=[]
                 for i,v in b.positions.items():
                     positions.append({"isin":i,"symbol":SYMBOLS[Horizon(v["horizon"])],"horizon":v["horizon"],"qty":v["qty"],"mark":b.marks[i],"value":str(dec(b.marks[i])*v["qty"]),"stop":v["stop"],"target":v["target"],"entry":v["entry"]})
                 detail={"open_positions":positions,"pending":len(b.pending),"trades":b.trades,"win_rate":D(b.wins)/D(b.trades) if b.trades else None,
                     "average_win":b.win_sum/D(b.wins) if b.wins else None,"average_loss":b.loss_sum/D(b.losses) if b.losses else None,
                     "max_drawdown":b.max_drawdown,"cash":b.cash,"fees":b.fees,"taxes":b.taxes,"locks":{"drawdown":b.drawdown_locked and not (reviewed and len(hist)==done),"daily":b.day_locked,"weekly":b.week_locked},
                     "horizon_exposure":{h.value:sum((dec(b.marks[i])*v["qty"] for i,v in b.positions.items() if v["horizon"]==h.value),D(0)) for h in Horizon}}
-            scores.append(canon({"profile":p,"initial":CAPITAL,"value":nav,"net_return":nav/CAPITAL-1,"stage":"BENCHMARK_PROXY" if p=="vidura" else "NOT_READY",
-                "sharpe":sharpe,"curve":[(ORIGIN,str(CAPITAL))]+[(x["result"]["fixture_end"],x["result"]["nav"]) for x in rec],**detail}))
+            scores.append(canon({"profile":p,"initial":self.capital,"value":nav,"net_return":nav/self.capital-1,"stage":"BENCHMARK_PROXY" if p=="vidura" else "NOT_READY",
+                "sharpe":sharpe,"curve":[(ORIGIN,str(self.capital))]+[(x["result"]["fixture_end"],x["result"]["nav"]) for x in rec],**detail}))
         rank=sorted((x for x in scores if x["sharpe"] is not None),key=lambda x:(-dec(x["sharpe"]),x["profile"]))
         for x in scores:x["risk_adjusted_rank"]=next((i+1 for i,v in enumerate(rank) if v["profile"]==x["profile"]),None)
+        competition_ranks(scores,done)
         return {"notice":"FICTIONAL prospective operational sessions, never real market returns or readiness. Open positions marked, no liquidation tax on unrealized gains.",
-            "status":health,"control":self.control(),"completed":done,"partial_cycle":pending["cycle"] if pending else None,
+            "status":health,"control":self.control(),"virtual_capital":str(self.capital),"completed":done,"partial_cycle":pending["cycle"] if pending else None,
             "wall_observed_days":span,"first_receipt":receipts[0] if receipts else None,"last_receipt":receipts[-1] if receipts else None,
             "paper_requirement_met":False,"profiles":scores,"actual_data":False,"readiness":"NOT_READY"}
     def history(self,p,cycle):
