@@ -106,3 +106,9 @@ See [Module 2](MODULE_02.md), [Module 3](MODULE_03.md), [Module 4](MODULE_04.md)
 ### Private Lab worker / viewer (proposed offline proof)
 
 See [private worker and viewer setup](docs/PRIVATE_WORKER_VIEWER.md) for bounded fictional research/paper batches and authenticated read-only loopback transport. This does not deploy cloud infrastructure, access real market data or enable trading.
+
+## Central risk and strategy conflict (offline proposal)
+
+[Fixture-only central veto and conflict contract](docs/CENTRAL_RISK_CONTRACT.md) rehearses
+freshness, shared capital, crisis/recovery and conflict attribution without
+creating trades or approving strategies.
