@@ -27,3 +27,6 @@ This is the plain-language team record. Source commit history is authoritative f
 **Added:** per-competitor event-driven stock funnels with actual candidate counts, status and drill-down; daily and filtered paper-portfolio MIS, trade blotter, positions and CSV export. The local dashboard reports committed data and labels in-progress/interrupted work separately.
 **Verified:** 359 offline tests, Chromium reporting QA, CLI smoke, 300 existing fictional daily rows and 15 fills reconciled without changing old journals. [Workflow/MIS QA](docs/WORKFLOW_MIS.md). Four fictional securities only; no actual market scan or profitability claim.
 **Next:** private cloud job transport and viewer, data audit, Windows packaging. This branch is a proposal, not a production deployment.
+
+## Expanded Lab + Trader design (proposal, 2026-12-24)
+**Proposed requirements:** [Separate Research Lab and local Trader specification](docs/LAB_TRADER_SPEC.md), including catalog and explicit approval, risk profiles, allocation, scaling, crisis protection, feedback, delayed reconciliation and separate future compliance gates. No new implementation, real market testing, or order functionality. Existing Lab work remains intact; private personal settings are excluded.

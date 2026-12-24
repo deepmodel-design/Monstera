@@ -36,3 +36,6 @@ Zerodha Kite Connect paid existing-account path is preferred; no new brokerage a
 6. Licensed data approval/coverage audit, constrained historical batch pilot, incremental expansion and prospective paper validation. No guarantee of complete history or uninterrupted compute.
    
 Before claiming completion: compare each change with acceptance requirements, run relevant automated and entry-point tests, verify results on the actual target where possible, distinguish code tests from real-data readiness and explicitly identify blockers. No guaranteed return.
+
+## Later proposed product design
+See [Lab and Trader expanded design](LAB_TRADER_SPEC.md) for the separate future local Trader, strategy package lifecycle, and approved direction on risk, portfolio/alerts and testing. The current Research Lab remains signals-only and virtual; the expanded design does not enable real market access or execution.
