@@ -45,6 +45,10 @@ Use the separate [fictional fitted research viewer](docs/FORECAST_BOUNDARY.md#pr
 
 [Offline viewer package and upgrade/rollback](docs/VIEWER_PACKAGING.md) describes the reviewed source-only installer candidate. Windows execution and signed Setup.exe remain pending.
 
+## Strategy catalog (offline contract proposal)
+
+[Fixture-only package and approval contract](docs/STRATEGY_CATALOG_CONTRACT.md) rehearses versioned rejection history; no candidate is ready or approved.
+
 ## Extended QA
 
 [60-session runtime verification and 326 unit tests](docs/EXTENDED_QA.md) · [60-session dashboard capture](docs/screenshots/extended-league-desktop.png). All results are fictional; no strategy is live-ready.

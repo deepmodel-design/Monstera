@@ -30,6 +30,8 @@ def main():
     rs=s.add_parser("research-snapshot");rs.add_argument("--state-dir",required=True);rs.add_argument("--port",type=int,default=8786)
     rv=s.add_parser("research-viewer");rv.add_argument("--origin",default="http://127.0.0.1:8786");rv.add_argument("--port",type=int,default=8787);rv.add_argument("--open",action="store_true")
     fr=s.add_parser("forecast-research");fr.add_argument("--state-dir",required=True);fr.add_argument("--targets",type=int,default=3)
+    cat=s.add_parser("strategy-catalog-fixture");cat.add_argument("--state-dir",required=True)
+    cs=s.add_parser("strategy-catalog-status");cs.add_argument("--state-dir",required=True);cs.add_argument("--details",action="store_true")
     s.add_parser("doctor")
     dash=s.add_parser("dashboard");dash.add_argument("--state-dir",default="runtime/dashboard");dash.add_argument("--port",type=int,default=8765);dash.add_argument("--open",action="store_true")
     e=s.add_parser("evidence-demo");e.add_argument("--manifest",default="fixtures/point_in_time.json")
@@ -106,6 +108,12 @@ def main():
     elif a.command=="forecast-research":
         from .forecast_research import run_fixture
         print(canonical(run_fixture(a.state_dir,a.targets)))
+    elif a.command=="strategy-catalog-fixture":
+        from .strategy_catalog import run_fixture as catalog_fixture
+        print(canonical(catalog_fixture(a.state_dir)))
+    elif a.command=="strategy-catalog-status":
+        from .strategy_catalog import Catalog
+        print(canonical(Catalog(a.state_dir).status(a.details)))
     elif a.command=="doctor":
         from .provider import integration_readiness
         from pathlib import Path
