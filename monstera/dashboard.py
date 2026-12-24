@@ -107,7 +107,7 @@ class Workspace:
         c=self.control()
         return not c["demo_paused"] and h in c["demo_horizons"]
     def start(self,profile,horizon,kind="agents"):
-        if profile not in ACTIVE or horizon not in tuple(h.value for h in Horizon) or kind not in ("agents","replay"):raise ValueError("invalid fixture selection")
+        if profile not in ACTIVE or horizon not in tuple(h.value for h in Horizon) or kind not in ("agents","replay","strategy"):raise ValueError("invalid fixture selection")
         with self.lock:
             if not self._permitted(horizon):raise PermissionError("fixture work paused or horizon disabled")
             if any(j["status"] in ("queued","running") for j in self.list_jobs()):raise ValueError("another fixture job is running")
@@ -149,20 +149,44 @@ class Workspace:
                         box=Outbox(self.root/"profiles",job["profile"]);aid=box.enqueue(alert);box.expire(now())
                 write_json(path/"result.json",r)
                 update(status="complete",finished_at=now(),run_id=r.run_id,alert_id=aid,decision=str(r.result.disposition) if r.result else "REJECTED")
-            else:
+            elif job["kind"]=="replay":
                 from .validation_demo import run
                 r=run((h,),self.root/"profiles")
                 if not self._permitted(h.value):raise PermissionError("fixture paused; archived computation remains, scoreboard not replaced")
                 write_json(self.root/"scoreboard"/(h.value+".json"),r)
                 update(status="complete",finished_at=now(),decision="SYNTHETIC_REPLAY_ARCHIVED")
+            else:
+                from .strategy_lab import run_fixture_lab
+                lab=self.lab_status(job["profile"],h.value)
+                generation=lab["next_generation"]
+                if generation>5:raise ValueError("synthetic strategy generations exhausted")
+                update(generation=generation)
+                r=run_fixture_lab(self.root/"strategy-lab",job["profile"],h,generation)
+                write_json(path/"result.json",{"batch_id":r["batch_id"],"stage":"NOT_READY","synthetic":True})
+                if not self._permitted(h.value):raise PermissionError("fixture paused; completed shadow evaluation remains archived")
+                update(status="complete",finished_at=now(),decision="SHADOW_TRIAL_ARCHIVED",batch_id=r["batch_id"])
         except Exception as e:
             # No sensitive traceback or OS path in the public UI; local journal remains auditable.
             update(status="error",finished_at=now(),error=str(e)[:240])
+    def lab_status(self,profile,horizon):
+        from .strategy_lab import ProfileLab
+        if profile not in ACTIVE or horizon not in tuple(h.value for h in Horizon):raise ValueError("active lab profile and horizon required")
+        st=ProfileLab(self.root/"strategy-lab",profile).state()
+        complete=[r for r in st["completed"].values() if r["horizon"]==horizon]
+        generations={r["trial_plan"].get("fixture_generation") for r in complete if r["trial_plan"].get("fixture_generation") is not None}
+        if generations!=set(range(1,len(generations)+1)):raise ValueError("nonconsecutive fixture generations")
+        pending=sum(v["horizon"]==horizon and k not in st["completed"] for k,v in st["plans"].items())
+        jobs=self.list_jobs()
+        recent=next((r for r in jobs if r["kind"]=="strategy" and r["profile"]==profile and r["horizon"]==horizon),None)
+        return {"profile":profile,"horizon":horizon,"completed":complete,"pending":pending,
+                "graveyard":[v for v in st["graveyard"] if st["plans"][v["batch_id"]]["horizon"]==horizon],
+                "next_generation":len(generations)+1,"job":recent,"busy":any(j["status"] in ("queued","running") for j in jobs),
+                "paused":not self._permitted(horizon),"stage":"NOT_READY","actual_data":False}
     def league(self):
         from .runner import League
         return League(self.root/"league")
     def state(self):
-        return {"version":"2.7.0","mode":"OFFLINE_FIXTURE","real_data":False,"live_alerts":False,"controls":self.control(),
+        return {"version":"2.8.0-dev","mode":"OFFLINE_FIXTURE","real_data":False,"live_alerts":False,"controls":self.control(),
             "profiles":presets(),"jobs":self.list_jobs(),"actual":self.actual.snapshot(),"alerts":self.alerts(),
             "notice":"No market/broker connection. All strategy decisions NOT READY. Real manual fills remain on this device."}
 
@@ -214,6 +238,7 @@ class Handler(BaseHTTPRequestHandler):
             elif p.path=="/api/scoreboard":self.send_json(w.get_score(q.get("horizon",["short_term"])[0],int(q.get("fold",["2"])[0])))
             elif p.path=="/api/job":self.send_json(w.job(q["id"][0]))
             elif p.path=="/api/league":self.send_json(w.league().status())
+            elif p.path=="/api/strategy-lab":self.send_json(w.lab_status(q["profile"][0],q["horizon"][0]))
             elif p.path=="/api/league/history":self.send_json(w.league().history(q["profile"][0],int(q["cycle"][0])))
             elif p.path=="/api/events":self.stream(q["id"][0],int(q.get("after",["0"])[0]))
             elif p.path=="/api/paper":

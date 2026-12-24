@@ -22,7 +22,7 @@ function badge(value,kind="muted"){return el("span","badge "+kind,value);}
 function cell(tr,v){tr.append(el("td","",v??"—"));}
 function empty(container,txt){container.append(el("div","empty",txt));}
 function tableEmpty(t,n,txt){let tr=el("tr"),td=el("td","",txt);td.colSpan=n;tr.append(td);t.append(tr);}
-function show(page){document.querySelectorAll(".page").forEach(n=>n.classList.toggle("hidden",n.id!==page));document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("selected",n.dataset.page===page));if(page==="arena")drawChart();if(page==="workflow")renderGraph();if(page==="league")refreshLeague();}
+function show(page){document.querySelectorAll(".page").forEach(n=>n.classList.toggle("hidden",n.id!==page));document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("selected",n.dataset.page===page));if(page==="arena")drawChart();if(page==="workflow")renderGraph();if(page==="league")refreshLeague();if(page==="lab")refreshLab();}
 document.querySelectorAll(".nav").forEach(n=>n.addEventListener("click",()=>show(n.dataset.page)));
 async function refresh(){
   if(loading)return;loading=true;
@@ -70,7 +70,7 @@ window.addEventListener("resize",()=>requestAnimationFrame(()=>{drawChart();if(l
 function renderJobs(){
   if(!state)return;let select=$("run-history"),previous=selectedJob||select.value;clear(select);
   select.append(el("option","","Select archived run"));select.firstChild.value="";
-  for(let j of state.jobs){let o=el("option","",names[j.profile]+" · "+horizons[j.horizon]+" · "+j.kind+" · "+j.status+" · "+dt(j.created_at));o.value=j.id;select.append(o);}
+  for(let j of state.jobs.filter(j=>j.kind!=="strategy")){let o=el("option","",names[j.profile]+" · "+horizons[j.horizon]+" · "+j.kind+" · "+j.status+" · "+dt(j.created_at));o.value=j.id;select.append(o);}
   if(previous&&state.jobs.some(j=>j.id===previous))select.value=previous;
   const busy=state.jobs.some(j=>["queued","running"].includes(j.status));let h=$("run-horizon").value;let blocked=state.controls.demo_paused||!state.controls.demo_horizons.includes(h);
   $("run").disabled=busy||blocked;$("replay").disabled=busy||blocked;
@@ -120,7 +120,7 @@ function renderControls(){let c=state.controls;$("pause").textContent=c.demo_pau
  for(let [h,name] of Object.entries(horizons)){let n=el("div","control"),d=el("div");d.append(el("strong","",name),el("p","","Fixture research only; real signals disabled."));let b=el("button","secondary",c.demo_horizons.includes(h)?"Disable demo":"Enable demo");b.addEventListener("click",async()=>{try{ok();await api("/api/control",{horizon:h,enabled:!c.demo_horizons.includes(h)});await refresh();}catch(e){err(e)}});n.append(d,b);root.append(n);}
 }
 $("pause").addEventListener("click",async()=>{try{ok();await api("/api/control",{paused:!state.controls.demo_paused});await refresh();}catch(e){err(e)}});
-(async()=>{renderGraph();await refresh();await loadBoard();if(state?.jobs.length){let recent=state.jobs[0];await chooseJob(recent.id);$("run-history").value=recent.id;}setInterval(refresh,2500);})();
+(async()=>{renderGraph();await refresh();await loadBoard();if(state?.jobs.some(j=>j.kind!=="strategy")){let recent=state.jobs.find(j=>j.kind!=="strategy");await chooseJob(recent.id);$("run-history").value=recent.id;}setInterval(refresh,2500);})();
 
 let league=null,leagueBusy=false;
 async function refreshLeague(){
@@ -159,3 +159,62 @@ $("league-audit").addEventListener("click",async()=>{try{ok();const profile=$("l
   for(let s of r.scans){let d=el("details","validation-entry");d.append(el("summary","",horizons[s.horizon]+" · "+s.symbol+" · "+(s.result?.disposition||"REJECTED")));for(let e of s.events)d.append(el("p","fine",e.seq+" · "+e.agent+" · "+e.status+" · "+e.reason+" · "+dt(e.processed_at)));root.append(d);}
  }catch(e){err(e)}});
 setInterval(()=>{if(!$("league").classList.contains("hidden"))refreshLeague()},3000);
+
+let labRequested=false,labLoading=false;
+async function refreshLab(){
+  if(labLoading)return;labLoading=true;
+  const profile=$("lab-profile").value,horizon=$("lab-horizon").value;
+  try{
+    const l=await api("/api/strategy-lab?profile="+encodeURIComponent(profile)+"&horizon="+encodeURIComponent(horizon));
+    if(profile===$("lab-profile").value&&horizon===$("lab-horizon").value)renderLab(l);
+  }catch(e){err(e)}finally{labLoading=false;}
+}
+function renderLab(l){
+  const status=l.job?.status||"not_started";
+  $("lab-job-status").textContent=status.toUpperCase();
+  $("lab-job-status").className="badge "+(status==="complete"?"ok":status==="error"||status==="interrupted"?"locked":status==="running"?"warn":"muted");
+  $("lab-run").disabled=labRequested||l.busy||l.paused||l.next_generation>5;
+  $("lab-run").textContent=l.next_generation>5?"Fictional generations exhausted":"Run fictional generation "+l.next_generation;
+  let meta=clear($("lab-meta"));
+  for(let [label,v] of [["Completed batches",l.completed.length],["Reserved / incomplete",l.pending],["Archived failures",l.graveyard.length],["Operational promotion","BLOCKED"],["Recent receipt (IST)",dt(l.job?.finished_at)]]){
+    let n=el("span");n.append(document.createTextNode(label+"  "),el("strong","",v));meta.append(n);
+  }
+  if(l.job?.error)meta.append(el("span","fine",l.job.error));
+  let root=clear($("lab-results")),grave=clear($("lab-graveyard"));
+  if(!l.completed.length)empty(root,"No completed strategy trial for this competitor and horizon. Run a fictional generation to begin.");
+  for(let batch of l.completed.slice().reverse()){
+    const block=el("article","validation-entry");
+    block.append(el("h3","", "Generation "+(batch.trial_plan.fixture_generation??"custom")+" · "+dt(batch.completed_at)),
+      el("p","fine","Batch "+batch.batch_id.slice(0,16)+" · dataset "+batch.trial_plan.dataset_hash.slice(0,16)+" · capital "+money(batch.trial_plan.capital)+" · fresh confirmation required"));
+    for(let result of batch.results){
+      const c=result.card,decision=batch.selection.decisions.find(d=>d.card_id===c.card_id);
+      let d=el("details","validation-entry");
+      d.append(el("summary","",c.title+" · "+decision.status+(batch.selection.research_leader===c.card_id?" · research reference":"")),
+        el("p","fine","Version "+c.version+" · "+c.card_id.slice(0,16)+(c.parent?" · parent "+c.parent.slice(0,16):"")+" · "+c.hypothesis),
+        el("p","fine",c.data_source+" · "+c.limitations),
+        el("p","fine",c.entry_rule+" · threshold "+percent(c.threshold)+" · stop ATR "+c.stop_atr+" · reward/risk "+c.target_reward_risk+" · max "+c.max_duration_bars+" bars"),
+        el("p","fine","Base weights: "+Object.entries(c.features).map(([k,v])=>k+"="+v).join(" · ")),
+        el("p","fine","Regimes: "+c.regimes.join(", ")+" · overrides "+(Object.keys(c.regime_overrides).length?JSON.stringify(c.regime_overrides):"none")),
+        el("p","fine","Risk/trade "+percent(c.risk_limits.risk_trade)+" · max fall "+percent(c.risk_limits.drawdown)+" · stock cap "+percent(c.risk_limits.stock_cap)+" · "+c.exit_rule));
+      for(let f of result.folds){
+        const m=f.result,n=f.calibration;
+        d.append(el("p","fine","Test "+dt(f.fold.test_start)+" to "+dt(f.fold.test_end)+" · trained labels "+f.training_samples+" · net "+percent(m.net_return)+" · benchmark "+percent(m.benchmark_net_return)+" · drawdown "+percent(m.max_drawdown)+" · stressed "+percent(f.stress_net_return)+" · trades "+m.trades+" · costs "+money(m.cost,1)+" · taxes "+money(m.tax,1)+" · calibrated "+n.count+" · Brier "+(n.brier==null?"unavailable":Number(n.brier).toFixed(4))+" · calibration error "+percent(n.ece)));
+        for(let [reg,v] of Object.entries(f.regime_results))d.append(el("p","fine",reg+": "+v.feature_observations+" observed, "+v.resolved+" resolved trades, "+money(v.net_trade_pnl,1)+" net trade P&L (entry regime)"));
+      }
+      let list=el("ul");for(let reason of decision.reasons)list.append(el("li","",reason));d.append(list);block.append(d);
+    }
+    root.append(block);
+  }
+  if(!l.graveyard.length)empty(grave,"No archived failures in this selection.");
+  for(let g of l.graveyard.slice().reverse()){
+    let card=l.completed.find(b=>b.batch_id===g.batch_id)?.results.find(r=>r.card_id===g.card_id)?.card;
+    let d=el("details","validation-entry");d.append(el("summary","", (card?.title||g.card_id.slice(0,16))+" · "+g.status),el("p","fine","Batch "+g.batch_id.slice(0,16)));
+    let ul=el("ul");for(let reason of g.reasons)ul.append(el("li","",reason));d.append(ul);grave.append(d);
+  }
+}
+$("lab-profile").addEventListener("change",refreshLab);$("lab-horizon").addEventListener("change",refreshLab);$("lab-refresh").addEventListener("click",refreshLab);
+$("lab-run").addEventListener("click",async()=>{if(labRequested)return;labRequested=true;$("lab-run").disabled=true;
+ try{ok();await api("/api/run",{profile:$("lab-profile").value,horizon:$("lab-horizon").value,kind:"strategy"});}
+ catch(e){err(e)}finally{labRequested=false;await refreshLab();}
+});
+setInterval(()=>{if(!$("lab").classList.contains("hidden"))refreshLab()},2500);

@@ -16,3 +16,9 @@ This is the plain-language team record. Source commit history is authoritative f
 **Changed:** Paper scoreboard displays net profit, active profit rank, and drawdown eligibility alongside risk-adjusted rank; passive Vidura is a comparison, not an active winner. Historical fixtures and risk constraints remain intact.
 **Tests:** 332 unit tests, archived 60-session journal verification and new 12-session recovery/accounting audit. [QA report](docs/MILESTONE_01_LEAGUE_QA.md). General software QA only; no real price history or new strategy profitability established.
 **Next:** isolated strategy-card registry, candidate comparison and rejection archive.
+
+## Next-generation milestone 2 — strategy research lab (proposal)
+**Added:** independent, versioned strategy cards and regime blends, bounded proposal/refinement grammar, price-only chronological replays, stressed costs, probability calibration, immutable failures, disjoint holdout reservations and recoverable batches. New local strategy lab tab displays actual test jobs, detailed cards, fold results and graveyard; bounded background CLI cycles advance each profile independently.
+**Changed:** dashboard development version 2.8.0-dev. No change to deployed profile decisions or active risk limits. No synthetic candidate can replace a portfolio model.
+**Verified:** 347 offline tests and 20 fictional lab batches; 60 candidate evaluations, 120 ordinary and 120 stressed replay folds. All 40 challengers rejected on test gates; zero operational promotions. [Lab documentation and QA](docs/STRATEGY_LAB.md).
+**Next:** deeper stock-funnel and MIS reporting, private cloud job deployment/viewer, data coverage and licensing audit, installer/updater tests. This is proposed on a review branch; not installed or real-market validated.
