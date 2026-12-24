@@ -30,3 +30,9 @@ This is the plain-language team record. Source commit history is authoritative f
 
 ## Expanded Lab + Trader design (proposal, 2026-12-24)
 **Proposed requirements:** [Separate Research Lab and local Trader specification](docs/LAB_TRADER_SPEC.md), including catalog and explicit approval, risk profiles, allocation, scaling, crisis protection, feedback, delayed reconciliation and separate future compliance gates. No new implementation, real market testing, or order functionality. Existing Lab work remains intact; private personal settings are excluded.
+
+## Next-generation milestone 4 — private Lab worker / read-only viewer proof (proposal)
+**Added:** Bounded fictional paper and independent strategy research worker, portable exclusive lease, durable job state/recovery, atomic allow-listed snapshots of committed fictional outcomes and workflow counts, bearer-authenticated loopback read-only HTTP transport, independent local viewer with session, stale/offline labels and no broker/actual ledger access. [Instructions](docs/PRIVATE_WORKER_VIEWER.md).
+**Verified:** 370 offline automated tests, real CLI runs for fictional paper and research batches, authenticated Chromium viewer on desktop/mobile, and offline fail-closed behavior.
+**Limitations:** No deployed cloud service, no real market data, no external worker commands over HTTP, no Windows installer verification, no real orders. Existing rich local dashboard remains unchanged; fixture output is not investment performance.
+**Next:** review and harden deployment/transport, verify Windows packaging and authorized market-data rights.

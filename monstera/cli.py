@@ -19,6 +19,9 @@ def main():
     ls=s.add_parser("strategy-status");ls.add_argument("--state-dir",default="runtime/dashboard/strategy-lab");ls.add_argument("--profile",choices=("bheema","arjuna","bhisma","yudhishtir"),required=True)
     fun=s.add_parser("funnel-status");fun.add_argument("--state-dir",default="runtime/dashboard/league");fun.add_argument("--profile",choices=("bheema","arjuna","bhisma","yudhishtir"),required=True);fun.add_argument("--cycle",default="latest")
     mis=s.add_parser("mis");mis.add_argument("--state-dir",default="runtime/dashboard/league");mis.add_argument("--profile",choices=("bheema","arjuna","bhisma","yudhishtir","vidura"),required=True);mis.add_argument("--start",type=int,default=1);mis.add_argument("--end",type=int);mis.add_argument("--horizon",default="all");mis.add_argument("--sector",default="all");mis.add_argument("--model",default="all");mis.add_argument("--from-date");mis.add_argument("--to-date");mis.add_argument("--csv",choices=("daily","trades","breakdown","positions"))
+    worker=s.add_parser("private-worker");worker.add_argument("--state-dir",default="runtime/private-lab");worker.add_argument("--cycles",type=int,default=1);worker.add_argument("--capital");worker.add_argument("--kind",choices=("paper","research"),default="paper")
+    snap=s.add_parser("private-snapshot");snap.add_argument("--state-dir",default="runtime/private-lab");snap.add_argument("--port",type=int,default=8766)
+    viewer=s.add_parser("private-viewer");viewer.add_argument("--origin",default="http://127.0.0.1:8766");viewer.add_argument("--port",type=int,default=8767);viewer.add_argument("--open",action="store_true")
     s.add_parser("doctor")
     dash=s.add_parser("dashboard");dash.add_argument("--state-dir",default="runtime/dashboard");dash.add_argument("--port",type=int,default=8765);dash.add_argument("--open",action="store_true")
     e=s.add_parser("evidence-demo");e.add_argument("--manifest",default="fixtures/point_in_time.json")
@@ -64,6 +67,15 @@ def main():
         from .reporting import mis_report,mis_csv
         report=mis_report(League(a.state_dir),a.profile,a.start,a.end,a.horizon,a.sector,a.model,a.from_date,a.to_date)
         print(mis_csv(report,a.csv) if a.csv else json.dumps(json.loads(canonical(report)),indent=2))
+    elif a.command=="private-worker":
+        from .private_worker import Worker
+        print(canonical(Worker(a.state_dir).run(a.cycles,a.capital,kind=a.kind)))
+    elif a.command=="private-snapshot":
+        from .private_worker import serve_snapshot
+        serve_snapshot(a.state_dir,a.port)
+    elif a.command=="private-viewer":
+        from .private_worker import serve_viewer
+        serve_viewer(a.origin,a.port,a.open)
     elif a.command=="doctor":
         from .provider import integration_readiness
         from pathlib import Path
