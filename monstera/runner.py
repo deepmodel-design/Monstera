@@ -194,24 +194,28 @@ class Book:
             elif b.high>=dec(p["target"]):self.close(i,at,dec(p["target"]),"target")
             elif p["bars"]>=SPECS[h].bars or h==Horizon.INTRADAY and at.astimezone(IST).time()>=dt_time(15,30):self.close(i,at,b.close,"duration")
         self.mark(at,((i,b.close),));self.expire(at)
-    def scan(self,inp,enabled):
+    def scan(self,inp,enabled,observer=None):
         h=inp.horizon;i=inp.instrument.isin;at=inp.cutoff
         if h.value not in enabled:
-            self.event("scan_disabled",at,isin=i,horizon=h);return
+            self.event("scan_disabled",at,isin=i,horizon=h)
+            if observer is not None:observer(h,"disabled",None)
+            return
+        if observer is not None:observer(h,"start",None)
         # Independent per-profile agent state, derived from the persistent paper book.
         with TemporaryDirectory() as directory:
             st=ProfileState(directory,config(self._capital),self.profile)
             try:
                 st.record(self.snapshot(at))
                 if self.locked:st.halt("persistent paper book loss lock")
-                run=run_profile(st,inp)
+                run=run_profile(st,inp,event_sink=(lambda e:observer(h,"event",canon(e))) if observer is not None else None)
             finally:st.close()
         self.scans.append(canon({"profile":self.profile,"horizon":h,"run_id":run.run_id,"cutoff":at,
             "symbol":inp.instrument.symbol,"model":run.model,"forecast":run.forecast_return,"idea":run.idea,"result":run.result,"events":run.events}))
         a=from_run(run)
         if a and i not in self.positions and i not in self.pending and not self.locked:
             self.pending[i]=canon(a);self.event("research_idea",at,isin=i,horizon=h,idea_id=a.idea_id,source="fixture agents",stage="NOT_READY")
-    def cycle(self,f,scan_inputs,enabled):
+        if observer is not None:observer(h,"finished",None)
+    def cycle(self,f,scan_inputs,enabled,observer=None):
         self.events=[];self.scans=[]
         for i,a in list(self.pending.items()):
             if a["horizon"] not in enabled:
@@ -222,10 +226,10 @@ class Book:
         for h,b in daily.items():self.open_bar(h,b)
         for b in f.bars(Horizon.INTRADAY):
             self.open_bar(Horizon.INTRADAY,b);self.close_bar(Horizon.INTRADAY,b)
-            if b.evidence.available_at.astimezone(IST).time()==dt_time(10,30):self.scan(scan_inputs[Horizon.INTRADAY],enabled)
+            if b.evidence.available_at.astimezone(IST).time()==dt_time(10,30):self.scan(scan_inputs[Horizon.INTRADAY],enabled,observer)
         # All daily closes at the same fixture instant; no cross-horizon look-ahead.
         for h,b in daily.items():self.close_bar(h,b)
-        for h in daily:self.scan(scan_inputs[h],enabled)
+        for h in daily:self.scan(scan_inputs[h],enabled,observer)
         if ISINS[Horizon.INTRADAY] in self.positions:raise ValueError("intraday carry invariant")
         self.expire(f.close);self.seen+=1
         return {"state":self.to_json(),"events":self.events,"scans":self.scans,
@@ -346,6 +350,7 @@ class League:
         self._verify_committed(done)
         if not self._log(self.coord):self._save(self.coord,"initialized",{"fingerprint":self.fingerprint,"start":ORIGIN,"capital":self.capital,"created_at":wall()})
         n=done+1;self._health("processing",cycle=n,completed=done)
+        tracker=None
         try:
             f=frame(n)
             # Freeze enabled horizons for a partial cycle; if user pauses, stop before next profile.
@@ -356,14 +361,16 @@ class League:
                 enabled=tuple(sorted(c["horizons"]))
                 self._save(self.coord,"cycle_started",{"cycle":n,"raw_hash":f.raw_hash,"fixture_day":f.day,"horizons":enabled,"started_at":wall()})
             scans={h:f.at(h,f.open+timedelta(minutes=75) if h==Horizon.INTRADAY else f.close) for h in Horizon}
+            from .reporting import LiveFunnel,fixture_manifest
+            tracker=LiveFunnel(self.root/"workflow_live.json",fixture_manifest(f,enabled),n,f.raw_hash)
             new_count=0
             for p in PROFILES:
                 if self.control()["paused"]:
-                    self._health("paused",cycle=n,completed=done);return {"status":"paused","completed":done,"partial_cycle":n}
+                    tracker.finish("paused");self._health("paused",cycle=n,completed=done);return {"status":"paused","completed":done,"partial_cycle":n}
                 rec,reviewed=self._profile_records(p)
                 if len(rec)==n:
                     if rec[-1]["raw_hash"]!=f.raw_hash:raise ValueError("partial profile frame mismatch")
-                    continue
+                    tracker.archive(rec[-1]);continue
                 if len(rec)!=done:raise ValueError("profile cycle missing or unexpected advance")
                 if p=="vidura":
                     b=dict(f.market)[Horizon.LONG][-1];first=rec[0]["result"]["initial_proxy_open"] if rec else str(b.open)
@@ -380,13 +387,17 @@ class League:
                 else:
                     bk=Book.load(p,rec[-1]["result"]["state"] if rec else None,self.capital)
                     if reviewed:bk.drawdown_locked=False
-                    result=bk.cycle(f,scans,enabled)
-                self._save(self._profile_path(p),"cycle",{"profile":p,"cycle":n,"fingerprint":self.fingerprint,"raw_hash":f.raw_hash,"recorded_at":wall(),"result":result})
+                    result=bk.cycle(f,scans,enabled,lambda h,k,v:tracker.observe(p,h,k,v))
+                record={"profile":p,"cycle":n,"fingerprint":self.fingerprint,"raw_hash":f.raw_hash,"recorded_at":wall(),"result":result}
+                self._save(self._profile_path(p),"cycle",record);tracker.archive(record)
                 new_count+=1;self._health("processing",cycle=n,completed=done,profile=p)
                 if fail_after is not None and new_count>=fail_after:raise RuntimeError("QA interruption after durable profile commit")
             self._save(self.coord,"cycle_committed",{"cycle":n,"raw_hash":f.raw_hash,"fixture_day":f.day,"recorded_at":wall()})
-            self._health("idle",completed=n);return {"status":"complete","completed":n,"fixture_day":f.day,"raw_hash":f.raw_hash}
+            tracker.finish("committed");self._health("idle",completed=n);return {"status":"complete","completed":n,"fixture_day":f.day,"raw_hash":f.raw_hash}
         except Exception as e:
+            if tracker is not None:
+                try:tracker.finish("interrupted")
+                except OSError:pass
             self._health("error",completed=done,cycle=n,error=type(e).__name__+": "+str(e)[:200]);raise
     def review(self,p,reference):
         if p not in ACTIVE or not isinstance(reference,str) or not reference.strip() or len(reference)>200:raise ValueError("explicit synthetic review reference required")

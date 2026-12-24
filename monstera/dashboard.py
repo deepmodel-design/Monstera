@@ -238,6 +238,18 @@ class Handler(BaseHTTPRequestHandler):
             elif p.path=="/api/scoreboard":self.send_json(w.get_score(q.get("horizon",["short_term"])[0],int(q.get("fold",["2"])[0])))
             elif p.path=="/api/job":self.send_json(w.job(q["id"][0]))
             elif p.path=="/api/league":self.send_json(w.league().status())
+            elif p.path=="/api/funnel":
+                from .reporting import get_funnel
+                cycle=q.get("cycle",["latest"])[0]
+                self.send_json(get_funnel(w.league(),q["profile"][0],cycle if cycle in ("latest","live") else int(cycle)))
+            elif p.path=="/api/mis":
+                from .reporting import mis_report,mis_csv
+                profile=q["profile"][0];start=int(q.get("start",["1"])[0]);end=q.get("end",[None])[0]
+                report=mis_report(w.league(),profile,start,int(end) if end is not None else None,q.get("horizon",["all"])[0],q.get("sector",["all"])[0],q.get("model",["all"])[0],q.get("from_date",[None])[0],q.get("to_date",[None])[0])
+                if q.get("format",["json"])[0]=="csv":
+                    kind=q.get("report",["daily"])[0];encoded=mis_csv(report,kind).encode("utf-8")
+                    self.respond(200,"text/csv; charset=utf-8",encoded,{"Content-Disposition":'attachment; filename="monstera-fictional-'+kind+'.csv"'})
+                else:self.send_json(report)
             elif p.path=="/api/strategy-lab":self.send_json(w.lab_status(q["profile"][0],q["horizon"][0]))
             elif p.path=="/api/league/history":self.send_json(w.league().history(q["profile"][0],int(q["cycle"][0])))
             elif p.path=="/api/events":self.stream(q["id"][0],int(q.get("after",["0"])[0]))

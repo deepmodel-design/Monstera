@@ -22,3 +22,8 @@ This is the plain-language team record. Source commit history is authoritative f
 **Changed:** dashboard development version 2.8.0-dev. No change to deployed profile decisions or active risk limits. No synthetic candidate can replace a portfolio model.
 **Verified:** 347 offline tests and 20 fictional lab batches; 60 candidate evaluations, 120 ordinary and 120 stressed replay folds. All 40 challengers rejected on test gates; zero operational promotions. [Lab documentation and QA](docs/STRATEGY_LAB.md).
 **Next:** deeper stock-funnel and MIS reporting, private cloud job deployment/viewer, data coverage and licensing audit, installer/updater tests. This is proposed on a review branch; not installed or real-market validated.
+
+## Next-generation milestone 3 — live workflow funnels and MIS (proposal)
+**Added:** per-competitor event-driven stock funnels with actual candidate counts, status and drill-down; daily and filtered paper-portfolio MIS, trade blotter, positions and CSV export. The local dashboard reports committed data and labels in-progress/interrupted work separately.
+**Verified:** 359 offline tests, Chromium reporting QA, CLI smoke, 300 existing fictional daily rows and 15 fills reconciled without changing old journals. [Workflow/MIS QA](docs/WORKFLOW_MIS.md). Four fictional securities only; no actual market scan or profitability claim.
+**Next:** private cloud job transport and viewer, data audit, Windows packaging. This branch is a proposal, not a production deployment.

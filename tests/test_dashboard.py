@@ -233,3 +233,23 @@ class HttpTests(unittest.TestCase):
         with self.post("/api/control",{"paused":True}):pass
         with self.assertRaises(HTTPError) as ctx:self.post("/api/run",body)
         self.assertEqual(ctx.exception.code,403)
+
+    def test_funnel_and_mis_http_verified_and_private(self):
+        for path in ("/api/funnel?profile=bheema","/api/mis?profile=bheema","/api/mis?profile=bheema&format=csv"):
+            with self.assertRaises(HTTPError) as ctx:self.op.open(self.base+path)
+            self.assertEqual(ctx.exception.code,403)
+        self.login()
+        path="/api/mis?profile=bheema"
+        empty=json.load(self.op.open(self.base+path));self.assertFalse(empty["reconciled"])
+        for _ in range(2):
+            with self.post("/api/league/tick",{}) as r:self.assertEqual(r.status,200)
+        f=json.load(self.op.open(self.base+"/api/funnel?profile=bheema&cycle=2"))
+        self.assertTrue(f["committed"]);self.assertEqual(f["gates"][0]["unique_stock_count"],4)
+        m=json.load(self.op.open(self.base+path));self.assertTrue(m["reconciled"]);self.assertFalse(m["actual_market"])
+        self.assertEqual(len(m["daily"]),2);self.assertTrue(m["trades"])
+        with self.op.open(self.base+path+"&format=csv&report=trades") as r:
+            self.assertIn("attachment",r.headers["Content-Disposition"]);self.assertIn(b"FICTIONAL_NOT_READY",r.read())
+        with self.assertRaises(HTTPError) as ctx:self.op.open(self.base+path+"&end=3")
+        self.assertEqual(ctx.exception.code,404)
+        with self.assertRaises(HTTPError) as ctx:self.op.open(self.base+"/api/funnel?profile=vidura")
+        self.assertEqual(ctx.exception.code,400)
