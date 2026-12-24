@@ -107,3 +107,35 @@ Python/temp deletion is not guaranteed secure erasure. The event history
 is tamper-evident, not a signed data-provenance or owner-authentication
 boundary. No real data or backup transfer is approved. No financial
 performance or real trading readiness is implied.
+
+## Daily local fixture catch-up (proposal)
+
+The explicit daily command uses the same authenticated writer and lock:
+
+```text
+python -m monstera.cli fixture-backup-daily --state-dir <fixture-root> --destination <separate-local-folder> --fixture-id FIXTURE_EXAMPLE
+```
+
+The encrypted archive's authenticated creation timestamp (India time day
+boundary, UTC+05:30) and full verified journal history are the only source
+of completion. On the first run or after days offline, it writes exactly
+one current snapshot, not one file per missed date. A verified same-day
+archive with identical history is left byte-for-byte untouched. If history
+has advanced during the day, report that the snapshot is stale against
+the captured head; use the explicit `--refresh-changed` flag to replace it.
+Corrupt archives, wrong fixture identity/secret, rewritten history,
+clock rollback before the archive and held writer locks fail closed.
+The same single encrypted archive preserves all earlier history.
+
+An optional explicit foreground `--watch` session checks on startup and
+at the next local calendar day while running, retrying failed attempts
+every 60 seconds. Identical failures are reported once per day per
+session; no false success marker exists. Exit using Ctrl-C. The process
+holds the interactive fixture secret in memory only. Watch does not
+automatically refresh intra-day changes; the explicit one-shot refresh
+is separate. It does not install a scheduled OS task, launch on login,
+upload to Drive, acquire actual owner secrets, or require connectivity.
+Viewer health reports the verified archive time, matching current heads
+and IST freshness; a changed archive requires a new explicit verification.
+These are fixture-only building blocks, not an unattended production
+backup or Windows recovery validation.

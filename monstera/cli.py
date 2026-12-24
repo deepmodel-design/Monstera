@@ -42,6 +42,7 @@ def main():
     ri=s.add_parser("integrated-fixture");ri.add_argument("--state-dir",required=True)
     bd=s.add_parser("fixture-backup-demo");bd.add_argument("--state-dir",required=True)
     bc=s.add_parser("fixture-backup-create");bc.add_argument("--state-dir",required=True);bc.add_argument("--destination",required=True);bc.add_argument("--fixture-id",required=True)
+    dy=s.add_parser("fixture-backup-daily");dy.add_argument("--state-dir",required=True);dy.add_argument("--destination",required=True);dy.add_argument("--fixture-id",required=True);dy.add_argument("--refresh-changed",action="store_true");dy.add_argument("--watch",action="store_true",help="foreground fictional daily session; stop with Ctrl-C")
     bp=s.add_parser("fixture-backup-preview");bp.add_argument("--backup",required=True);bp.add_argument("--fixture-id",required=True)
     br=s.add_parser("fixture-backup-restore");br.add_argument("--backup",required=True);br.add_argument("--destination",required=True);br.add_argument("--fixture-id",required=True)
     tv=s.add_parser("trader-viewer");tv.add_argument("--state-dir",required=True);tv.add_argument("--port",type=int,default=8790);tv.add_argument("--open",action="store_true");tv.add_argument("--backup");tv.add_argument("--fixture-id")
@@ -154,18 +155,24 @@ def main():
     elif a.command=="fixture-backup-demo":
         from .fixture_backup import run_fixture
         print(canonical(run_fixture(a.state_dir)))
-    elif a.command in ("fixture-backup-create","fixture-backup-preview","fixture-backup-restore"):
+    elif a.command in ("fixture-backup-create","fixture-backup-daily","fixture-backup-preview","fixture-backup-restore"):
         import sys,getpass,warnings
-        from .fixture_backup import backup,preview_backup,restore
+        from .fixture_backup import backup,preview_backup,restore,watch_daily
+        if a.command=="fixture-backup-daily" and a.watch and a.refresh_changed:raise SystemExit("Use --refresh-changed for an explicit one-shot refresh, not --watch")
         if not sys.stdin.isatty():raise SystemExit("Interactive private recovery secret required; no piped secret or command-line password")
         def recovery_prompt(prompt):
             with warnings.catch_warnings():
                 warnings.simplefilter("error",getpass.GetPassWarning)
                 return getpass.getpass(prompt).encode()
         secret=recovery_prompt("Fixture recovery secret (at least 16 bytes): ")
-        if a.command=="fixture-backup-create":
+        if a.command in ("fixture-backup-create","fixture-backup-daily"):
             if secret!=recovery_prompt("Confirm recovery secret: "):raise SystemExit("Recovery secrets differ")
-            result=backup(a.state_dir,a.destination,secret,a.fixture_id)
+            if a.command=="fixture-backup-daily" and a.watch:
+                try:watch_daily(a.state_dir,a.destination,secret,a.fixture_id,lambda r:print(canonical(r),flush=True))
+                except KeyboardInterrupt:pass
+                finally:del secret
+                return
+            result=backup(a.state_dir,a.destination,secret,a.fixture_id,daily=a.command=="fixture-backup-daily",refresh_changed=getattr(a,"refresh_changed",False))
         elif a.command=="fixture-backup-preview":result=preview_backup(a.backup,secret,a.fixture_id)
         else:result=restore(a.backup,a.destination,secret,a.fixture_id)
         print(canonical(result))

@@ -5,8 +5,8 @@ The optional cryptography dependency is mandatory for this feature; no fallback.
 """
 from pathlib import Path
 from contextlib import contextmanager
-from datetime import datetime,timezone
-import hashlib,json,os,re,secrets,sqlite3,tempfile
+from datetime import datetime,timezone,timedelta
+import hashlib,json,os,re,secrets,sqlite3,tempfile,time
 from .contracts import canonical,digest
 from . import __version__
 from .journal import Journal,GENESIS
@@ -19,6 +19,7 @@ NAME="monstera-fixture-latest.mfb"
 MAGIC=b"MONSTERA-FIXTURE-BACKUP\x01"
 SCHEMA=1
 CONTRACT="monstera-fixture-recovery-v1"
+INDIA_TZ=timezone(timedelta(hours=5,minutes=30),"IST")
 MAX_BYTES=64*1024*1024
 MAX_EVENTS=100000
 MAX_PAYLOAD=1024*1024
@@ -102,6 +103,7 @@ def bounded_fixture_tree(x,depth=0):
 
 def no_symlink(path):
     path=Path(path).absolute()
+    if '..' in path.parts:raise ValueError('parent traversal not permitted')
     for p in (path,*path.parents):
         if p.is_symlink():raise ValueError("symlink path not permitted")
     return path
@@ -294,17 +296,52 @@ def ensure_successor(old,new):
         prev=old["journals"][rel]["events"];cur=new["journals"][rel]["events"]
         if len(cur)<len(prev) or cur[:len(prev)]!=prev:raise ValueError("backup replacement would lose or rewrite history")
 
-def backup(root,destination,secret,fixture_id):
+def local_day(utc):
+    """The configured daily boundary is India time, not the host timezone."""
+    utc_stamp(utc)
+    return datetime.fromisoformat(utc).astimezone(INDIA_TZ).date()
+
+def freshness(created_at,now,heads_match):
+    utc_stamp(created_at);utc_stamp(now)
+    if datetime.fromisoformat(created_at)>datetime.fromisoformat(now):
+        return "clock_before_archive"
+    if local_day(created_at)!=local_day(now):return "daily_due"
+    return "today_current" if heads_match else "today_journals_changed"
+
+def backup(root,destination,secret,fixture_id,*,daily=False,refresh_changed=False):
+    if type(daily) is not bool or type(refresh_changed) is not bool or (refresh_changed and not daily):
+        raise ValueError("explicit daily refresh requires daily mode")
     root=no_symlink(root);dest=no_symlink(destination);ensure_disjoint(root,dest)
     crypto()  # fail before creating or altering destination
     if type(secret) is not bytes or not 16<=len(secret)<=1024:raise ValueError("invalid recovery secret")
+    # Validate the source before creating the destination.
     bundle=capture(root,fixture_id)
     dest.mkdir(parents=True,exist_ok=True,mode=0o700)
     target=no_symlink(dest/NAME)
     with lock(dest,".monstera-fixture-backup.lock"):
+        # Capture again under the same writer lock for a fresh decision.
+        # No separate scheduling metadata can falsely mark a day complete.
+        bundle=capture(root,fixture_id)
+        previous_day=None
+        decision="manual"
         if target.exists():
-            old,_=decrypt(read_blob(target),secret,fixture_id)
+            old_blob=read_blob(target)
+            old,old_summary=decrypt(old_blob,secret,fixture_id)
             ensure_successor(old,bundle)
+            previous_day=local_day(old["created_at"])
+            same_heads=all(old["journals"][k]["head"]==bundle["journals"][k]["head"] for k in ALLOWLIST)
+            age=freshness(old["created_at"],bundle["created_at"],same_heads)
+            if age=="clock_before_archive":raise ValueError("clock before verified archive; no replacement")
+            if daily:
+                if age=="today_current" or (age=="today_journals_changed" and not refresh_changed):
+                    return {"mode":MODE,"actual_data":False,"verified":True,"decision":"already_current" if same_heads else "same_day_refresh_available",
+                            "freshness":age,"created_at":old["created_at"],"verified_at":datetime.now(timezone.utc).isoformat(),
+                            "local_day":str(previous_day),"journal_heads_match_at_capture":same_heads,"journal_heads_match":same_heads,"replaced":False,
+                            "ciphertext_sha256":hashlib.sha256(old_blob).hexdigest(),"bytes":len(old_blob),
+                            "journal_counts":{k:v["event_count"] for k,v in old["journals"].items()},
+                            "summary":old_summary,"external_upload":False,"actual_trading_enabled":False}
+                decision="daily_catch_up" if age=="daily_due" else "same_day_refresh"
+        elif daily:decision="first_daily_backup"
         blob=encrypt(bundle,secret)
         checked,summary=decrypt(blob,secret,fixture_id)
         with tempfile.TemporaryDirectory(prefix="monstera-private-restore-check-") as tmp:
@@ -320,9 +357,52 @@ def backup(root,destination,secret,fixture_id):
         finally:
             if os.path.exists(name):os.unlink(name)
     return {"mode":MODE,"actual_data":False,"created_at":bundle["created_at"],"verified":True,
+            "decision":decision,"replaced":True,"snapshot_freshness":"today_current_at_capture","verified_at":datetime.now(timezone.utc).isoformat(),
+            "local_day":str(local_day(bundle["created_at"])),"journal_heads_match_at_capture":True,
             "ciphertext_sha256":hashlib.sha256(blob).hexdigest(),"bytes":len(blob),
             "journal_counts":{k:v["event_count"] for k,v in bundle["journals"].items()},
             "summary":summary,"external_upload":False,"actual_trading_enabled":False}
+
+class DailySession:
+    """A caller-owned foreground session, startup catch-up plus daily checks.
+
+    The recovery secret is passed on each tick by the process, never stored
+    in this state machine or in a scheduler file. No state is fabricated.
+    A failure is retried on the next tick; repeated identical failure reports
+    are suppressed within this session, not persisted as proof of success.
+    """
+    def __init__(self,root,destination,fixture_id):
+        self.root=root;self.destination=destination;self.fixture_id=fixture_id
+        self.checked_day=None;self.last_notice=None
+
+    def tick(self,secret,now=None):
+        now=now if now is not None else datetime.now(timezone.utc).isoformat()
+        day=local_day(now)
+        if day==self.checked_day:return None
+        # Date rollback must never create an older archive. The writer checks
+        # the actual authenticated snapshot timestamp independently under lock.
+        try:
+            result=backup(self.root,self.destination,secret,self.fixture_id,daily=True)
+            self.checked_day=local_day(result["created_at"])
+            self.last_notice=None
+            return result
+        except (OSError,ValueError,RuntimeError,sqlite3.Error) as exc:
+            # No filesystem paths, payloads or recovery secrets in notifications.
+            notice={"mode":MODE,"actual_data":False,"decision":"daily_backup_failed",
+                    "error_type":type(exc).__name__,"verified":False,
+                    "retry_pending":True,"external_upload":False,"actual_trading_enabled":False}
+            signature=(day,type(exc).__name__)
+            if signature==self.last_notice:return None
+            self.last_notice=signature
+            return notice
+
+def watch_daily(root,destination,secret,fixture_id,emit):
+    """Explicit manual foreground watcher; stop with Ctrl-C. No auto-start."""
+    session=DailySession(root,destination,fixture_id)
+    while True:
+        notice=session.tick(secret)
+        if notice is not None:emit(notice)
+        time.sleep(60)
 
 def preview_backup(path,secret,fixture_id):
     bundle,summary=decrypt(read_blob(path),secret,fixture_id)
