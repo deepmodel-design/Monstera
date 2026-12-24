@@ -124,3 +124,9 @@ limits, and rehearses explicit partial confirmation without creating trades.
 [Separate reconciliation ledger](docs/FIXTURE_RECONCILIATION.md) rehearses
 explicit fill confirmation, delayed imports, conflicts, accounting,
 corrections and restart recovery, without touching real accounts.
+
+## Durable allocation and scaling integration (offline proposal)
+
+[Integrated fictional plan and fill reconciliation](docs/DURABLE_SCALE_ALLOCATION.md)
+binds allocation and tranche decisions to the single durable ledger and
+explicit unique synthetic fill evidence.

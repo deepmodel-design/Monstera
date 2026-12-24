@@ -156,7 +156,7 @@ def allocation(registry,pool,obs,now,previous,candidates,reductions,policy,polic
         "gross_increase":gross,"gross_reduction_requested":sum((i.value for i in reductions),D(0)),
         "conservative_fee_reserve":gross*policy.fee_rate+sell_fees,
         "available_purchase_budget":budget,"scale_millionths":lo,"candidates":details,
-        "central":report,"actual_allocation_created":False}
+        "central":report,"central_inputs":tuple(sorted(tuple(selected)+excluded+reductions,key=lambda i:i.ref)),"actual_allocation_created":False}
 
 
 def run_fixture(root):

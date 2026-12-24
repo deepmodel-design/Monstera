@@ -39,6 +39,7 @@ def main():
     sc=s.add_parser("scaling-fixture");sc.add_argument("--state-dir",required=True)
     rr=s.add_parser("reconciliation-fixture");rr.add_argument("--state-dir",required=True)
     rrstatus=s.add_parser("reconciliation-status");rrstatus.add_argument("--state-dir",required=True)
+    ri=s.add_parser("integrated-fixture");ri.add_argument("--state-dir",required=True)
     s.add_parser("doctor")
     dash=s.add_parser("dashboard");dash.add_argument("--state-dir",default="runtime/dashboard");dash.add_argument("--port",type=int,default=8765);dash.add_argument("--open",action="store_true")
     e=s.add_parser("evidence-demo");e.add_argument("--manifest",default="fixtures/point_in_time.json")
@@ -142,6 +143,9 @@ def main():
     elif a.command=="reconciliation-status":
         from .reconciliation import Ledger
         print(canonical(Ledger(a.state_dir).status()))
+    elif a.command=="integrated-fixture":
+        from .reconciliation import integrated_fixture
+        print(canonical(integrated_fixture(a.state_dir)))
     elif a.command=="doctor":
         from .provider import integration_readiness
         from pathlib import Path
