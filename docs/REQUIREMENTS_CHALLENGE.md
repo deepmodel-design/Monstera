@@ -1,0 +1,130 @@
+# Fresh-eyes requirements and release challenge — 25 December 2026
+
+**Decision: NOT READY for real-market operation, real strategy approval or
+production cost commitment.** Reviewed exact stacked proposal 21
+(`12947a0e8a20397eb69d662bc53b5c97c4cdcb37`), not accepted main.
+566 automated offline tests passed on that proposal. Test count is not
+implementation percentage, nor evidence of attainable returns.
+
+Scope precedence: [FORECAST_BOUNDARY](FORECAST_BOUNDARY.md) and the latest
+[CLOUD_AI_DATA_COSTS](CLOUD_AI_DATA_COSTS.md) amend the older
+[NEXT_GENERATION_SPEC](NEXT_GENERATION_SPEC.md),
+[LAB_TRADER_SPEC](LAB_TRADER_SPEC.md) and [GUI_ROADMAP](GUI_ROADMAP.md).
+The private cost workbook's Requirements, Review, Checks, Inputs, AI Workload,
+Candle Load, Schedule Options, Monthly Cost and Runway sheets were cross-read.
+The workbook is not a license or a purchase authorization. Legacy simulated
+portfolios are historical and synthetic-only; a prospective frozen price
+forecast is not an executed strategy, simulated portfolio, profit or tax result.
+No alternative trading-data source, derivative sleeve, order API or automatic
+promotion. One private user, separate local Trader and cloud-first Lab;
+collaborators contribute public code and fictional fixtures only.
+
+## Evidence matrix
+
+Status codes: **F** verified fixture or local implementation, **P** partial
+prototype (not sufficient to satisfy requirement), **M** missing executable
+workflow, **B** externally blocked. All F statuses are offline unless stated.
+Multiple codes are deliberate: e.g., verified arithmetic and an unresolved
+data input are different requirements. Test names below are evidence, not
+promises. “Next” is the specific acceptance condition.
+
+| Requirement (spec section / workbook) | Status and actual evidence | Challenge / required acceptance |
+|---|---|---|
+| Data boundary, cash equities, no orders or real paper trading (Forecast Boundary) | F: `access.Rights.allows`, `provider.KiteRawHTTP` hard-deny even claimed permission; `test_forecast.test_scope_denies_claimed_kite_permissions`, `test_runner_execution.test_real_candle_rejected_before_paper_mutation` | Maintain deny by default; no flag alone may enable real data. Verify scope-specific legitimate rights and independent real deployment review before relaxing any gate. |
+| One private owner, approved Zerodha only prices; public code/fixtures only | P/B: `provider.KiteReadAdapter` fixture GET whitelist; no actual access. | Instrument source rights, personal automated use, cloud processing, permitted retained derived forecasts and outcomes, no raw external AI/storage, account rights. No unapproved source/provider substitution. |
+| ~4,000 eligible shares, six calendar months median turnover, liquidity and order cap, historical membership/delistings and surveillance | F/P: `universe.screen`, `feed.reconcile_dump`, `test_universe` six-month, missing old session, historical rename/delisting, cross-venue and restriction tests. `forecast_research.run_fixture` uses different 1–20 toy targets and does not consume the universe output. | Real point-in-time calendar, master, ASM/GSM/other restrictions, identifiers, corporate actions, delisting coverage and eligible denominator; integrate accepted universe into research screening, reconcile every missing/ineligible symbol. No dynamic shortlist cap. |
+| Full candle matrix (intraday 1/5/15/60m; swing 15/60m/day/week; short 60m/day/week; long day/week/month) | F/P: `forecast_research.INTERVALS`, Snapshot exact set/order, `test_forecast_research.test_four_horizon_matrix`; `candle_quality.aggregate_session` / calendar arithmetic, `test_candle_quality`. | **Concrete mismatch:** baseline `provider.history` only 5m/day, not planned native 1m/15m; `parse_candles` accepts off-grid intraday starts and rejects the valid 15-minute last hourly bar; full-session aggregator cannot emit any closed candles before session end. First offline correction below. Complete real reference and live packet coverage still blocked. |
+| Full history/quality (20 sessions 1m, 125 sessions 15m, 10y daily shared candidate), intraday exact full-window correctness | P/B: closure/gap/future timestamp arithmetic, synthetic 21-close independent interval windows, not source windows. | Replace toy windows with typed, per-symbol session-aware candles and lookback sufficiency; no truncating to 21 closes to claim coverage. Verify historical request caps, native history and corporate-action basis, compare live aggregate to independently permitted finalized reference. Stream packets are not complete ticks. |
+| Fundamentals, filings, corporate/macro/news vintages, dedup | F/P/B: `evidence.EvidenceStore`, `ingest.load_manifest`, `tests/test_evidence.py`; current fitted forecast uses three synthetic scalar inputs, not those records. | Verify rights and coverage of permitted context, exact original publication clocks and revision policy; dedup by event/source, explicit unavailable rather than zero. No real news crawler or AI summarizer yet. Integrate typed compact context before claiming all departments researched each share. |
+| Four independent research profiles plus passive Vidura | F/P: separate `ForecastJournal`, deterministic profile scores/fits, exact five-way matched cohorts `forecast_worker.comparison`; `test_forecast.test_independent_profile`, `test_forecast_worker.test_only_matched_cohorts`. | Small shared toy dataset with same ridge family/different weights is not four validated independent strategy programs. OS/service isolation, independently sealed experiment identities, actual authorized Nifty benchmark and horizon-appropriate comparators pending. |
+| Full-stock genuine funnel/drilldown and no fixed top-N | F/P: legacy `runner`/reporting actual synthetic event chain, `forecast_research.run_fixture` screens every toy case, `research_viewer` validates sealed report against journals. | Separate fitted workflow lacks integrated universe coverage, departmental event history and per-cycle candidate lineage; 20 fixture max is not production truncation permission. At full scale reconcile counts for unique stock/profile/horizon, all failures and source time. |
+| Three scenarios, multiple strategy plans and legs, regime/stress | P/M: `forecast.Scenario` strict, `forecast_research._distribution` empirical 3 groups, `strategy_lab` synthetic rule/blend/regime replay; Trader `scaling` separate synthetic. | Actual forecast path only one ridge prediction per target/horizon, no independent bull/base/bear condition model or stress regime context; no candidate-plan/leg workload and combined-risk review links in production Lab. No paper fills on real data; plan/leg risk tests only hypothetical or authorized private Trader. |
+| Independent Luna primary, Sol final/uncertain/potential false-fail, 10% routine success sample, corrections max two | M: `agents.run_profile` deterministic legacy workflow and prior separate known-answer model benchmark do not implement auditable review in fitted pipeline. `fit_and_forecast` qualifies from MAE/Brier and expected sign only. | Implement complete digest-bound case roster, deterministic objective veto and independently derived mandatory reasons, precommitted reproducible per-pool sample, exact review/result matching, correction and re-review, two attempts then unresolved fail closed; no false pass due to missing review or cost cap. Fixture-only until legitimate inputs and real model access established. |
+| Full experiment registry, independent hidden holdout, champion/challenger, strategy cards/graveyard and ablation | F/P: `strategy_lab.ProfileLab` immutable retained cards/failed trials; `test_strategy_lab.test_reused_holdout_blocked`, `test_second_generation_is_new_and_keeps_archive`; `validation.ablation` utility. New fitted research freezes all completed screens, but exception interrupts run and registry lacks every attempted case and cross-run control. | Forecast-only independent attempt registry, failed attempts and rejected forecasts, separate evaluator and untouched chronological holdout, multiple-testing control, ablation and challenger comparison with exact matched forecasts; no reused holdout or forced champion. |
+| Forecast calibration, mature prospective observations, benchmark, performance target | F/P/B: `ForecastJournal.freeze/observe` immutable timing and exact cohort; `forecast_research` 18 train/12 calibration/12 holdout nonoverlapping toy labels and MAE/Brier. `test_forecast_research.test_holdout_does_not_change_model_or_scenarios`; `test_forecast_worker.test_conflicting_reference`. | Score whole distributions and calibration uncertainty per horizon/regime, suitable baselines, sufficient independent matured samples; 3 months minimum not sufficient for all horizons. Legacy profit/tax/inflation metrics are fictional only. Target real net annual return is aspiration, not established or inferable from forecast loss. |
+| Separate strategy selection committee, package version, approval, expiry, successor and rollback | F/P/B: `strategy_catalog.validate/evaluate/Catalog` fixture digests, chronology and deny even good-looking evidence, `test_strategy_catalog` tamper, version, owner approval forgery; no allowed release. | Actual independent selection evidence, verified package source/code/model/validation and explicit release-specific owner permission; no real readiness or portfolio execution claim based on forecast-only cohorts. No silent replacement; existing lot transition not implemented. |
+| Schedule, full coverage and deadlines (10m intraday, 2h others; 45m protected discovery) | P/B: offline profiled array arithmetic, legacy bounded worker, cost-model plan. No full-source/agent/review cycle SLA, no runtime scheduler. | Timed full workflow **per horizon** including exact fetch, aggregation, evidence, AI review, retry, committee, writing and stale expiry. Measure peak p95, queue and resource contention. If peak/delayed source cannot meet deadline or lead to quality compromise, stop or explicitly redesign with owner. |
+| Cost/quality control and telemetry | P/M/B: private workbook formula reconciles total and exact candle/case/leg/review budgets, no measured bill or code-level budget monitor. | Meter input/output/reasoning, actual review coverage, compute, retries/duplicates, unpriced services; 80% warning and hard stop before unapproved spend, never omit mandatory cases to satisfy cap. |
+| Separate private cloud Lab and local Trader, access/health/restart | F/P/B: loopback authenticated forecast/research and Trader HTTP, stale/incomplete data refused; Lab fixture worker recoverable static forecasts; separate archives/install registries. | No actual India cloud service, TLS/auth/revocation/owner setup, real session health/reconnect or secure data sharing implemented. Research only while authorized capacity available. No claim continuous service. |
+| Seven profiles/suitability financial capacity vs appetite, real version approval | F/P/B: `trader_risk.ProfileRegistry`, seven options, eight schema questionnaire, fixture selection; `test_trader_risk`. | Local owner inputs, no storage of personal identity in public fixture, authorized approval and compatibility, profile switch holdings impact UI/review; no real activation. |
+| Common designated pool, unrelated positions, aggregation/correlated concentration, risk, no sell credit | F/P: `trader_risk.exposure`, `central_risk.evaluate`, `allocation`; `test_central_risk` gross cash/concentration, protective netting and attribution. | Actual reconciled holdings, market prices, bid/ask, fees, sector/group mapping and owner constraints; no real exposure values or unapproved rebalance. |
+| Allocation equal/risk/opportunity/regime, scaling, partial profit, no loss recovery/averaging down | F/P: `allocation.allocation` / `scaling` / `scale_book` deterministic fixture policies and exact durable linked quantities; `test_allocation_scaling`, `test_durable_scale_allocation` split/void/crisis. | Four illustrative policies are not validated optimal models, conditional scaling not live; no averaging down until independently proven and approved, no forced liquidation. Actual strategy-specific multi-leg/fee and different execution price evidence required. |
+| Actual confirmed fills vs intended actions, accept/skip/expiry/late partial and reconciliation | F/P/B: `reconciliation.Ledger/State/accounting` fixture explicit fills and immutable actions, void/review, split/delayed idempotence, per-lot attributed cash/fees/NAV; `test_reconciliation`. | Actual secure tradebook/holdings import, read-only broker identity, actual fills incl different price/slippage/charges and corrections, no user-facing write/approval/reconciliation controls yet. Do not infer a real trade from model data. |
+| Crisis protection, deterioration, failure-review agent, version isolation | F/P/M: `central_risk.advance_crisis` independent fictional stress, calm observation/review/restricted tranche, drawdown veto. `strategy_lab` archived research failures. | Distinct persistent strategy deterioration policy with preregistered expectancy/risk/calibration thresholds, enough samples, immutable failure review and successor proposals; validate stress/real quote gap and crisis scenarios. Trade loss alone not strategy failure. |
+| Trader alerts/expiry and mobile only while local app on; missed-alert summary/reconnect | M/B: `delivery.authorize_private_delivery` hard-disabled, legacy outbox preview, local viewer action history only. `test_runner` delivery gates and reconciliation expiry. | Implement bounded fixture restart/outage summary from recorded events (mark gaps, no old actionable instructions or inferred fills), idempotent delivery, material changes only, explicit online/session freshness and post-restart reconciliation veto. Real mobile approval and authorized transport remain off. |
+| Trader tabs/MIS/approval, accurate attribution, filters, exports | F/P: `trader_viewer.TraderServer` 10 read-only sections, verified coherent replay, no fabricated values; `test_trader_viewer` data filters/auth/source hashes. | Missing actual owner interactive risk/review/import, broker wizard, failure-review, all requested date/sector/actual/model filtering/export and graphical UAT. No mutating endpoint from unverified prototype. |
+| Daily backup, 5y+ history, clean restore, private local + Drive | F/P/B: `fixture_backup` three exact streams, AES-GCM + scrypt, prefix-safe single archive atomic write, restore/preview, `DailySession` startup/daily catch-up, tests for wrong key/corruption/rollback/interruption; fixture history date preserved. | Real secure owner key handling, approved additional state types, durable OS/app scheduling, private authorized Drive encrypted rolling replacement and clean replacement-device Windows restore, migration and true 5y volume. Existing fixed bounds fail closed, not proven unlimited. |
+| Separate portable viewers and one-click Windows installation, updates/uninstall | F/P/B: `packaging/viewer_package.py`, `trader_package.py`, deterministic separate .pyz and exact manifests, safe version activation/rollback/deactivation, actual Linux HTTP. `test_trader_package`, `test_viewer_package`. | Native Setup.exe bundled runtime, signed releases, Windows clean/no-admin install/launch/update/uninstall and DPI/GUI; no tested Windows connection. Deactivation is not uninstall. Isolated package crypto verification fails closed, source verification available. |
+
+## Cost and quality challenge
+
+The latest **conditional** 8.25-hour schedule is coherent as arithmetic:
+181.5 modeled compute hours/month, 75 min premarket + 375 min market + 45 min
+protected discovery. 8,000 requests / 2.4 per second = 55.56 min, leaving
+only 19.44 min before open. The remaining 8,000 daily requests during session
+have the same theoretical request floor, leaving 64.44 min of a 120-min
+other-horizon window if they start immediately. This is neither an observed
+wall-clock nor a full workflow timing guarantee. Request serialization,
+provider delay/retries, daily authentication, corporate actions, calendar
+closures, reference freshness, data decoding, live stream loss and AI/review
+queues may consume that buffer. A single stream quote is not a complete
+minute's trades. Verify the permitted historical requests, exact coverage and
+calendar rather than expecting a faster server to eliminate provider limits.
+No truncation of lookback, per-interval indicators, mandatory review
+or universe coverage.
+
+Workbook's modeled 52.5M raw rows (~6.3GB/day wire), 12.65GiB working-memory
+estimate and 4vCPU/16GiB instance do not establish actual memory/IO headroom.
+A simple clean-array aggregation benchmark is not 4,000-symbol live research.
+The plan's 163,609,920 billed tokens/month and first-pass + reviewer TPM
+floor of ~92,088 for intraday exclude real concurrent retries and varying
+context. Average 20 shortlisted cases per competitor is a cost assumption,
+not a cap. Dynamic worst-case bursts must be tested; measure actual tokens,
+reasoning, dedup and mandatory Sol coverage without reducing quality.
+The earlier 5-minute polling assumption is not 1-minute history completeness.
+
+Conditional monthly plan ₹17,777.55 (AI ₹12,352.78; compute/storage/network
+₹4,924.77; candidate Kite ₹500), three-month initial forecast period
+₹53,332.65, seven-month conditional initial runway ₹109,697.83: workbook
+cached results reconcile to the formulas. Not an operating quote, limit,
+authorization or proof of sustainable accuracy. The previously proposed
+₹8,000 ceiling is exceeded. Do not commit money; verify real prices and
+scope-dependent unquoted fees, including security/signing, data rights,
+private connection, mobile/backup, logging and any tool usage. Real vendor
+charges, calendar days, FX/tax and selected region/sizing need verification
+before any approval. **No cost compromise in quality**: select least-cost
+measured compliant configuration; if unavailable, do not activate.
+
+## Ranked remedies and launch decision
+
+1. **P0 offline now:** align typed native 1m/15m fixture requests and session
+   parser/closed-prefix aggregation to the actual candle contract. Test
+   unfinished/incomplete/off-grid/gapped/reconnected and final partial hour;
+   no claim of source completeness. Keep original full-session tests.
+2. **P0 offline next:** independent review protocol, complete case roster and
+   evidence coverage (primary + Sol review, exact deterministic gate and
+   mandatory/sampled case selection; bounded correction/re-review; journal
+   rejects and unresolved failures; verify version and horizon/deadline).
+   No paid model use or model-simulated success represented as real.
+3. **P0/P1:** integrate validated universe/candle/context inputs with a
+   complete per-cycle forecast experiment registry and objective coverage,
+   scenario/regime and plan-risk evidence. Predeclare calibration/benchmark/
+   challenger criteria, preserve all attempts, no blind holdout reuse.
+4. **P1 local:** separate restart/missed-alert summary/reconciliation gate
+   and durable strategy-deterioration review; action UI only for safe
+   fixture cases, exact provenance, never stale actionable or simulated
+   real trade. Further offline testing of full authorized-state backup
+   completeness, scale, and report exports.
+5. **External gates:** permitted source and derived-output use plus exact
+   reference validation first; no purchase, account connection, data
+   upload or real API activation authorized. Once separately cleared,
+   measured full workflow cost/latency and sufficiently long prospective
+   forecast validation, actual benchmark, Windows setup/recovery/GUI,
+   private security/alerting and explicit version-specific owner approval.
+   A strategy requiring input disallowed by provider remains ineligible.
+
+No code change in this audit is a real source license. The offline steps
+are useful even if the real deployment remains blocked. Test and publish
+each corrective proposal separately; do not mark main accepted, approve
+strategies or publish private artifacts. Update this matrix after corrections
+using exact observed tests and limitations.
