@@ -27,6 +27,8 @@ def main():
     fw=s.add_parser("forecast-worker");fw.add_argument("--state-dir",required=True);fw.add_argument("--phase",choices=("freeze","mature"),required=True)
     fp=s.add_parser("forecast-snapshot");fp.add_argument("--state-dir",required=True);fp.add_argument("--port",type=int,default=8776)
     fv=s.add_parser("forecast-viewer");fv.add_argument("--origin",default="http://127.0.0.1:8776");fv.add_argument("--port",type=int,default=8777);fv.add_argument("--open",action="store_true")
+    rs=s.add_parser("research-snapshot");rs.add_argument("--state-dir",required=True);rs.add_argument("--port",type=int,default=8786)
+    rv=s.add_parser("research-viewer");rv.add_argument("--origin",default="http://127.0.0.1:8786");rv.add_argument("--port",type=int,default=8787);rv.add_argument("--open",action="store_true")
     fr=s.add_parser("forecast-research");fr.add_argument("--state-dir",required=True);fr.add_argument("--targets",type=int,default=3)
     s.add_parser("doctor")
     dash=s.add_parser("dashboard");dash.add_argument("--state-dir",default="runtime/dashboard");dash.add_argument("--port",type=int,default=8765);dash.add_argument("--open",action="store_true")
@@ -94,6 +96,12 @@ def main():
         serve_snapshot(a.state_dir,a.port)
     elif a.command=="forecast-viewer":
         from .forecast_worker import serve_viewer
+        serve_viewer(a.origin,a.port,a.open)
+    elif a.command=="research-snapshot":
+        from .research_viewer import serve_snapshot
+        serve_snapshot(a.state_dir,a.port)
+    elif a.command=="research-viewer":
+        from .research_viewer import serve_viewer
         serve_viewer(a.origin,a.port,a.open)
     elif a.command=="forecast-research":
         from .forecast_research import run_fixture

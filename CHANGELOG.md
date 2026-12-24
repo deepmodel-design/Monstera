@@ -55,3 +55,10 @@ This is the plain-language team record. Source commit history is authoritative f
 - Added independent ridge calculation with separate training, calibration and untouched validation; explicit multi-interval fictional numerical inputs and fundamental/macro/news context.
 - Added dynamic screening against a fixed fictional passive reference; preserve every prediction including rejects, freeze before outcome generation, and prohibit strategy promotion.
 - Added CLI entry point and model/chronology/coverage/provenance regressions. Synthetic screen only; no full-market SLA or economically valid forecast-performance claim.
+
+## Proposed private fitted-model research viewer
+- Added a distinct authenticated read-only local research viewer and snapshot path; actual fictional screening, shortlist/rejection counts and per-case holdout/passive metrics, alongside matured matched-cohort losses.
+- Sealed every active screening report's digest into its forecast journal before fictional outcomes. Read-only publication checks all rows, matching journal counts, fold chronology, evidence fingerprints, and fixed passive reference; malformed, partial or foreign experiments fail closed. No raw data or order routes.
+- Existing static fixture viewer stays separate. New transport is loopback-only; offline/invalid results are visibly unavailable and old results stale. No actual market accuracy, production deployment, graphical browser or Windows acceptance claim.
+
+**Verified locally:** 414 offline tests, CLI research/snapshot/viewer with authenticated HTTP, and maximum bounded 20-symbol fixture (320 active screens, 73 shortlisted, 80 matched matured cohorts). These timings and results are synthetic only.
