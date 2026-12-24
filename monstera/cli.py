@@ -24,6 +24,9 @@ def main():
     viewer=s.add_parser("private-viewer");viewer.add_argument("--origin",default="http://127.0.0.1:8766");viewer.add_argument("--port",type=int,default=8767);viewer.add_argument("--open",action="store_true")
     f=s.add_parser("forecast-fixture");f.add_argument("--state-dir",required=True)
     fs=s.add_parser("forecast-status");fs.add_argument("--state-dir",required=True);fs.add_argument("--profile",choices=("bheema","arjuna","bhisma","yudhishtir","vidura"),required=True)
+    fw=s.add_parser("forecast-worker");fw.add_argument("--state-dir",required=True);fw.add_argument("--phase",choices=("freeze","mature"),required=True)
+    fp=s.add_parser("forecast-snapshot");fp.add_argument("--state-dir",required=True);fp.add_argument("--port",type=int,default=8776)
+    fv=s.add_parser("forecast-viewer");fv.add_argument("--origin",default="http://127.0.0.1:8776");fv.add_argument("--port",type=int,default=8777);fv.add_argument("--open",action="store_true")
     s.add_parser("doctor")
     dash=s.add_parser("dashboard");dash.add_argument("--state-dir",default="runtime/dashboard");dash.add_argument("--port",type=int,default=8765);dash.add_argument("--open",action="store_true")
     e=s.add_parser("evidence-demo");e.add_argument("--manifest",default="fixtures/point_in_time.json")
@@ -82,6 +85,15 @@ def main():
         from .forecast import fixture_demo,fixture_rights,ForecastJournal
         result=fixture_demo(a.state_dir) if a.command=="forecast-fixture" else ForecastJournal(a.state_dir,a.profile,fixture_rights()).summary()
         print(json.dumps(json.loads(canonical(result)),indent=2))
+    elif a.command=="forecast-worker":
+        from .forecast_worker import Worker
+        print(canonical(Worker(a.state_dir).run(a.phase)))
+    elif a.command=="forecast-snapshot":
+        from .forecast_worker import serve_snapshot
+        serve_snapshot(a.state_dir,a.port)
+    elif a.command=="forecast-viewer":
+        from .forecast_worker import serve_viewer
+        serve_viewer(a.origin,a.port,a.open)
     elif a.command=="doctor":
         from .provider import integration_readiness
         from pathlib import Path
