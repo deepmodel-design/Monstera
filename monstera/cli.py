@@ -4,11 +4,12 @@ from .profiles import load_config
 from .demo import run
 from .journal import Journal
 def main():
-    p=argparse.ArgumentParser(description="Monstera v2 Module 1: offline competitor foundation")
+    p=argparse.ArgumentParser(description="Monstera v2 Modules 1–3: offline research foundation")
     s=p.add_subparsers(dest="command",required=True)
     c=s.add_parser("check-config");c.add_argument("path")
     d=s.add_parser("demo");d.add_argument("--state-dir")
     s.add_parser("universe-demo")
+    e=s.add_parser("evidence-demo");e.add_argument("--manifest",default="fixtures/point_in_time.json")
     v=s.add_parser("verify-journal");v.add_argument("path")
     a=p.parse_args()
     if a.command=="check-config":
@@ -18,6 +19,9 @@ def main():
     elif a.command=="universe-demo":
         from .universe_demo import run as universe_run
         print(json.dumps(json.loads(canonical(universe_run())),indent=2))
+    elif a.command=="evidence-demo":
+        from .evidence_demo import run as evidence_run
+        print(json.dumps(json.loads(canonical(evidence_run(a.manifest))),indent=2))
     elif a.command=="verify-journal":
         from pathlib import Path
         if not Path(a.path).is_file(): print("MISSING");return 1

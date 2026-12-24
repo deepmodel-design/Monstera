@@ -1,3 +1,61 @@
+test_archive_unverified_uses_receipt (test_evidence.EvidenceTests.test_archive_unverified_uses_receipt) ... ok
+test_archive_verified_original_release (test_evidence.EvidenceTests.test_archive_verified_original_release) ... ok
+test_bad_capex (test_evidence.EvidenceTests.test_bad_capex) ... ok
+test_bad_period (test_evidence.EvidenceTests.test_bad_period) ... ok
+test_body_hash_mismatch (test_evidence.EvidenceTests.test_body_hash_mismatch) ... ok
+test_broken_revision (test_evidence.EvidenceTests.test_broken_revision) ... ok
+test_cash_conversion (test_evidence.EvidenceTests.test_cash_conversion) ... ok
+test_cash_conversion_negative_profit (test_evidence.EvidenceTests.test_cash_conversion_negative_profit) ... ok
+test_cli (test_evidence.EvidenceTests.test_cli) ... ok
+test_conflict_revision_same_number (test_evidence.EvidenceTests.test_conflict_revision_same_number) ... ok
+test_cross_source_conflict (test_evidence.EvidenceTests.test_cross_source_conflict) ... ok
+test_event_receipt_clock (test_evidence.EvidenceTests.test_event_receipt_clock) ... ok
+test_exact_boundary (test_evidence.EvidenceTests.test_exact_boundary) ... ok
+test_exact_duplicate_idempotent (test_evidence.EvidenceTests.test_exact_duplicate_idempotent) ... ok
+test_fcf (test_evidence.EvidenceTests.test_fcf) ... ok
+test_financial_original (test_evidence.EvidenceTests.test_financial_original) ... ok
+test_financial_revision (test_evidence.EvidenceTests.test_financial_revision) ... ok
+test_financial_revision_missing_metric (test_evidence.EvidenceTests.test_financial_revision_missing_metric) ... ok
+test_fixture_roundtrip (test_evidence.EvidenceTests.test_fixture_roundtrip) ... ok
+test_float_not_dec_string (test_evidence.EvidenceTests.test_float_not_dec_string) ... ok
+test_future_period (test_evidence.EvidenceTests.test_future_period) ... ok
+test_immutability (test_evidence.EvidenceTests.test_immutability) ... ok
+test_live_receipt_delay (test_evidence.EvidenceTests.test_live_receipt_delay) ... ok
+test_macro_exchange_rates_units (test_evidence.EvidenceTests.test_macro_exchange_rates_units) ... ok
+test_macro_global (test_evidence.EvidenceTests.test_macro_global) ... ok
+test_macro_period_mismatch (test_evidence.EvidenceTests.test_macro_period_mismatch) ... ok
+test_macro_unit_and_season (test_evidence.EvidenceTests.test_macro_unit_and_season) ... ok
+test_macro_vintage (test_evidence.EvidenceTests.test_macro_vintage) ... ok
+test_manifest_no_false_flags (test_evidence.EvidenceTests.test_manifest_no_false_flags) ... ok
+test_missing_is_none (test_evidence.EvidenceTests.test_missing_is_none) ... ok
+test_missing_prior_year (test_evidence.EvidenceTests.test_missing_prior_year) ... ok
+test_missing_source (test_evidence.EvidenceTests.test_missing_source) ... ok
+test_naive_timestamp (test_evidence.EvidenceTests.test_naive_timestamp) ... ok
+test_nan (test_evidence.EvidenceTests.test_nan) ... ok
+test_news_before_release (test_evidence.EvidenceTests.test_news_before_release) ... ok
+test_news_grouped_sources (test_evidence.EvidenceTests.test_news_grouped_sources) ... ok
+test_news_inert (test_evidence.EvidenceTests.test_news_inert) ... ok
+test_news_revision_withdrawal (test_evidence.EvidenceTests.test_news_revision_withdrawal) ... ok
+test_news_since (test_evidence.EvidenceTests.test_news_since) ... ok
+test_no_half_mix (test_evidence.EvidenceTests.test_no_half_mix) ... ok
+test_no_prepublication (test_evidence.EvidenceTests.test_no_prepublication) ... ok
+test_no_standalone_mix (test_evidence.EvidenceTests.test_no_standalone_mix) ... ok
+test_nonpositive_base (test_evidence.EvidenceTests.test_nonpositive_base) ... ok
+test_nonpositive_share (test_evidence.EvidenceTests.test_nonpositive_share) ... ok
+test_raw_record_ids_bind_values (test_evidence.EvidenceTests.test_raw_record_ids_bind_values) ... ok
+test_real_source_blocked (test_evidence.EvidenceTests.test_real_source_blocked) ... ok
+test_real_url_blocked (test_evidence.EvidenceTests.test_real_url_blocked) ... ok
+test_revision_identity_cannot_change (test_evidence.EvidenceTests.test_revision_identity_cannot_change) ... ok
+test_rights_missing (test_evidence.EvidenceTests.test_rights_missing) ... ok
+test_rights_no_storage (test_evidence.EvidenceTests.test_rights_no_storage) ... ok
+test_same_source_cannot_bypass_revision_chain (test_evidence.EvidenceTests.test_same_source_cannot_bypass_revision_chain) ... ok
+test_stock_flow_separate (test_evidence.EvidenceTests.test_stock_flow_separate) ... ok
+test_unit_mismatch (test_evidence.EvidenceTests.test_unit_mismatch) ... ok
+test_unit_normalization (test_evidence.EvidenceTests.test_unit_normalization) ... ok
+test_unknown_field (test_evidence.EvidenceTests.test_unknown_field) ... ok
+test_withdrawn_financial (test_evidence.EvidenceTests.test_withdrawn_financial) ... ok
+test_yoy_after (test_evidence.EvidenceTests.test_yoy_after) ... ok
+test_yoy_before (test_evidence.EvidenceTests.test_yoy_before) ... ok
 test_bad_ohlc (test_universe.UniverseTests.test_bad_ohlc) ... ok
 test_calendar_gap (test_universe.UniverseTests.test_calendar_gap) ... ok
 test_closed_date (test_universe.UniverseTests.test_closed_date) ... ok
@@ -105,6 +163,6 @@ test_unverified_snapshot (test_v2.LeagueTests.test_unverified_snapshot) ... ok
 test_vidura_reject (test_v2.LeagueTests.test_vidura_reject) ... ok
 
 ----------------------------------------------------------------------
-Ran 105 tests in 3.031s
+Ran 163 tests in 2.969s
 
 OK
