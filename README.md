@@ -84,3 +84,7 @@ Rights gate: [Kite WebSocket](https://kite.trade/docs/connect/v3/websocket/) doc
 New paper-runner leagues default to equal ₹5 crore virtual capital. To choose a different fictional amount use `python -m monstera.cli paper-runner --state-dir runtime/new-league --capital 1000000 --once`. Capital is sealed in the original journal; reopening auto-detects it and rejects a different value. Archived ₹10 lakh fixture evidence remains unchanged. The isolated one-shot demo above remains the old ₹10 lakh fixture. The paper scoreboard now also shows net marked profit and rank among active profiles that have not reached their max drawdown, with Vidura excluded from active ranking. No real capital is configured.
 
 See [Module 2](MODULE_02.md), [Module 3](MODULE_03.md), [Module 4](MODULE_04.md), [Module 5](MODULE_05.md), [Module 6](MODULE_06.md), [Module 7](MODULE_07.md) and [GUI roadmap](docs/GUI_ROADMAP.md). Public repository is code and synthetic fixtures only. Never commit real data, account files, passwords, API tokens or journal databases.
+
+### Private Lab worker / viewer (proposed offline proof)
+
+See [private worker and viewer setup](docs/PRIVATE_WORKER_VIEWER.md) for bounded fictional research/paper batches and authenticated read-only loopback transport. This does not deploy cloud infrastructure, access real market data or enable trading.
