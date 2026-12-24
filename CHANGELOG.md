@@ -72,3 +72,8 @@ This is the plain-language team record. Source commit history is authoritative f
 - Added digest-bound versioned model/config/evidence package contract, explicit predecessor lineage, fictional four-horizon coverage and benchmark/quality/expiry/compatibility checks.
 - Separate append-only catalog and version-specific denied approval rehearsal with immutable rejection history; default ready/approved lists empty. Positive-looking fictional metrics still cannot authorize a package.
 - Added CLI register/status fixture and regressions for tampering, unknown scope, stale versions, duplicate references and forged approvals. Real validation, trusted executable model signatures, authenticated owner approval, allocation/Trader integration and deployment remain gated.
+
+## Proposed fictional Trader risk profile and common-pool impact
+- Added separate suitability questionnaire contract distinguishing risk appetite and capacity, seven profile options, unavailable Default without trusted validation and constrained custom/personal fixtures.
+- Added digest-bound versioned local profile proposals and explicit fixture selection; no actual authorization or auto-switch. Aggregate designated-pool exposures by unique stock, sector/group, strategy/version and horizon, excluding unrelated holdings. Quantify concentration/liquidity/cash/open-risk/drawdown limit impacts without forced liquidation.
+- Added CLI rehearsal and regression tests. All profiles, threshold values, lots and balances are fictional; no recommendations or orders. Central risk/crisis veto, allocation and scaling, private UI/actual suitability and deployment remain pending.
