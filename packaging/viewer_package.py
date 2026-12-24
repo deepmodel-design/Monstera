@@ -31,6 +31,7 @@ MODULES = (
 )
 FILES = tuple(sorted(("__main__.py", *(f"monstera/{m}.py" for m in MODULES))))
 MANIFEST = "release-manifest.json"
+PRODUCT = "Monstera fictional read-only viewer"
 MAX_PACKAGE = 8 * 1024 * 1024
 DIGEST = re.compile(r"[0-9a-f]{64}")
 EMPTY = {"schema": 1, "active": None, "previous": None}
@@ -65,14 +66,14 @@ def file_bytes(path, limit=MAX_PACKAGE):
     return data
 
 
-def build(source):
+def build(source, *, files=FILES, entry="packaging/viewer_entry.py", product=PRODUCT):
     source = plain(source, True)
     plain(source / "packaging", True)
     plain(source / "monstera", True)
-    contents = {name: file_bytes(source / ("packaging/viewer_entry.py" if name == "__main__.py" else name))
-                for name in FILES}
+    contents = {name: file_bytes(source / (entry if name == "__main__.py" else name))
+                for name in files}
     # Identifier is calculated from the exact approved code and entrypoint.
-    manifest = {"schema": 1, "product": "Monstera fictional read-only viewer",
+    manifest = {"schema": 1, "product": product,
                 "files": {name: sha(data) for name, data in contents.items()}}
     contents[MANIFEST] = encoded(manifest)
     buffer = io.BytesIO()
@@ -83,7 +84,7 @@ def build(source):
             info.external_attr = (stat.S_IFREG | 0o644) << 16
             archive.writestr(info, data)
     result = buffer.getvalue()
-    validate(result, sha(result))
+    validate(result, sha(result), files=files, product=product)
     return result
 
 
@@ -91,14 +92,14 @@ def correct_digest(value):
     return isinstance(value, str) and DIGEST.fullmatch(value) is not None
 
 
-def validate(data, approved):
+def validate(data, approved, *, files=FILES, product=PRODUCT):
     if not correct_digest(approved) or len(data) > MAX_PACKAGE or sha(data) != approved:
         raise ValueError("package differs from explicitly approved SHA-256")
     # Never extract the archive. Exact names and sizes also exclude traversal,
     # duplicate/case-colliding names, links, nested archives and compression bombs.
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
         infos = archive.infolist()
-        expected = set(FILES) | {MANIFEST}
+        expected = set(files) | {MANIFEST}
         if len(infos) != len(expected) or {i.filename for i in infos} != expected:
             raise ValueError("unapproved or missing package file")
         for info in infos:
@@ -109,8 +110,8 @@ def validate(data, approved):
         if sum(i.file_size for i in infos) > MAX_PACKAGE:
             raise ValueError("oversized package contents")
         manifest = json.loads(archive.read(MANIFEST))
-        actual = {"schema": 1, "product": "Monstera fictional read-only viewer",
-                  "files": {name: sha(archive.read(name)) for name in FILES}}
+        actual = {"schema": 1, "product": product,
+                  "files": {name: sha(archive.read(name)) for name in files}}
         if manifest != actual:
             raise ValueError("manifest does not match package contents")
     return approved
@@ -132,16 +133,27 @@ def atomic(path, data):
 
 class Installation:
     """A dedicated program-only directory; state/credentials are never copied."""
+    version_dir = "versions"
+    pointer_name = "activation.json"
+    lock_name = "activation.lock"
+    other_product_paths = ("trader-versions", "trader-activation.json", "trader-activation.lock")
+    self_test_output = b"Monstera fictional viewer self-test OK"
+    validate_package = staticmethod(validate)
+
     def __init__(self, root):
         self.root = Path(root).absolute()
+        if ".." in self.root.parts:raise ValueError("parent traversal in installation root")
         # Existing user-selected parent may not be a link/junction either.
         for item in (*reversed(self.root.parents), self.root):
             plain(item, True)
-        self.versions = self.root / "versions"
-        self.pointer = self.root / "activation.json"
+        self.versions = self.root / self.version_dir
+        self.pointer = self.root / self.pointer_name
 
     def _layout(self, create=False):
         plain(self.root, True)
+        for rel in self.other_product_paths:
+            p=self.root/rel
+            if p.exists() or p.is_symlink():raise ValueError("installation root belongs to a different product")
         plain(self.versions, True)
         plain(self.pointer)
         if create:
@@ -163,7 +175,7 @@ class Installation:
     @contextmanager
     def _lock(self):
         self._layout(create=True)
-        lock = self.root / "activation.lock"
+        lock = self.root / self.lock_name
         # Exclusive directory creation is portable and fails closed after a crash.
         # Do not steal or automatically clear another process's lock.
         lock.mkdir()
@@ -177,7 +189,7 @@ class Installation:
             raise ValueError("invalid release digest")
         self._layout()
         path = self.versions / (approved + ".pyz")
-        validate(file_bytes(path), approved)
+        self.validate_package(file_bytes(path), approved)
         return path
 
     def _probe(self, path):
@@ -187,14 +199,14 @@ class Installation:
         result = subprocess.run([sys.executable, "-I", "-S", str(path), "--self-test"],
                                 cwd=self.root, env=env, capture_output=True,
                                 timeout=20, check=False)
-        if result.returncode != 0 or result.stdout.strip() != b"Monstera fictional viewer self-test OK":
+        if result.returncode != 0 or result.stdout.strip() != self.self_test_output:
             raise ValueError("approved viewer did not pass local self-test")
 
     def activate(self, package, approved):
         # Validate before any activation write. The approved hash must arrive
         # independently from maintainer review; never infer it from the file.
         data = file_bytes(package)
-        validate(data, approved)
+        self.validate_package(data, approved)
         with self._lock():
             current = self.status()
             target = plain(self.versions / (approved + ".pyz"))
@@ -245,8 +257,8 @@ class Installation:
             return subprocess.call([sys.executable, "-I", "-S", str(app), *args], cwd=self.root)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(*, build_package=build, installation=Installation, description=__doc__):
+    parser = argparse.ArgumentParser(description=description)
     subs = parser.add_subparsers(dest="action", required=True)
     builder = subs.add_parser("build")
     builder.add_argument("--source", required=True)
@@ -261,14 +273,14 @@ def main():
             sub.add_argument("viewer_args", nargs=argparse.REMAINDER)
     args = parser.parse_args()
     if args.action == "build":
-        data = build(args.source)
+        data = build_package(args.source)
         out = Path(args.output)
         # Refuse to overwrite arbitrary existing files.
         with out.open("xb") as stream:
             stream.write(data)
         print(sha(data))
         return
-    install = Installation(args.root)
+    install = installation(args.root)
     if args.action == "launch":
         child = args.viewer_args
         if child[:1] == ["--"]:
