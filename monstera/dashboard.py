@@ -158,8 +158,11 @@ class Workspace:
         except Exception as e:
             # No sensitive traceback or OS path in the public UI; local journal remains auditable.
             update(status="error",finished_at=now(),error=str(e)[:240])
+    def league(self):
+        from .runner import League
+        return League(self.root/"league")
     def state(self):
-        return {"version":"2.6.0","mode":"OFFLINE_FIXTURE","real_data":False,"live_alerts":False,"controls":self.control(),
+        return {"version":"2.7.0","mode":"OFFLINE_FIXTURE","real_data":False,"live_alerts":False,"controls":self.control(),
             "profiles":presets(),"jobs":self.list_jobs(),"actual":self.actual.snapshot(),"alerts":self.alerts(),
             "notice":"No market/broker connection. All strategy decisions NOT READY. Real manual fills remain on this device."}
 
@@ -210,6 +213,8 @@ class Handler(BaseHTTPRequestHandler):
             elif p.path=="/api/state":self.send_json({**w.state(),"csrf":self.server.csrf})
             elif p.path=="/api/scoreboard":self.send_json(w.get_score(q.get("horizon",["short_term"])[0],int(q.get("fold",["2"])[0])))
             elif p.path=="/api/job":self.send_json(w.job(q["id"][0]))
+            elif p.path=="/api/league":self.send_json(w.league().status())
+            elif p.path=="/api/league/history":self.send_json(w.league().history(q["profile"][0],int(q["cycle"][0])))
             elif p.path=="/api/events":self.stream(q["id"][0],int(q.get("after",["0"])[0]))
             elif p.path=="/api/paper":
                 name=q["profile"][0]
@@ -246,6 +251,8 @@ class Handler(BaseHTTPRequestHandler):
             p=urlsplit(self.path).path;w=self.server.workspace
             if p=="/api/run" and set(body)=={"profile","horizon","kind"}:self.send_json(w.start(**body),202)
             elif p=="/api/control":self.send_json(w.change_control(body))
+            elif p=="/api/league/tick" and not body:self.send_json(w.league().tick())
+            elif p=="/api/league/control":self.send_json(w.league().set_control(body))
             elif p=="/api/actual/record":w.actual.record(ManualFill.parse(body));self.send_json(w.actual.snapshot(),201)
             elif p=="/api/actual/void" and set(body)=={"reference","reason"}:w.actual.void(**body);self.send_json(w.actual.snapshot())
             else:raise LookupError("not found")

@@ -22,7 +22,7 @@ function badge(value,kind="muted"){return el("span","badge "+kind,value);}
 function cell(tr,v){tr.append(el("td","",v??"—"));}
 function empty(container,txt){container.append(el("div","empty",txt));}
 function tableEmpty(t,n,txt){let tr=el("tr"),td=el("td","",txt);td.colSpan=n;tr.append(td);t.append(tr);}
-function show(page){document.querySelectorAll(".page").forEach(n=>n.classList.toggle("hidden",n.id!==page));document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("selected",n.dataset.page===page));if(page==="arena")drawChart();if(page==="workflow")renderGraph();}
+function show(page){document.querySelectorAll(".page").forEach(n=>n.classList.toggle("hidden",n.id!==page));document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("selected",n.dataset.page===page));if(page==="arena")drawChart();if(page==="workflow")renderGraph();if(page==="league")refreshLeague();}
 document.querySelectorAll(".nav").forEach(n=>n.addEventListener("click",()=>show(n.dataset.page)));
 async function refresh(){
   if(loading)return;loading=true;
@@ -51,8 +51,11 @@ function renderBoard(){
 function svg(tag,attrs={}){let n=document.createElementNS("http://www.w3.org/2000/svg",tag);for(let [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));return n;}
 function drawChart(){
   if(!board||$("arena").classList.contains("hidden"))return;
-  let wrap=clear($("chart")),W=Math.max(280,wrap.clientWidth||800),H=Math.max(180,wrap.clientHeight||300),left=W<450?64:76,right=14,top=12,bottom=30;
-  let all=board.profiles.flatMap(p=>p.series.map(x=>[Date.parse(x[0]),Number(x[1])]));
+  drawCurve($("chart"),board.profiles);
+}
+function drawCurve(container,profiles){
+  let wrap=clear(container),W=Math.max(280,wrap.clientWidth||800),H=Math.max(180,wrap.clientHeight||300),left=W<450?64:76,right=14,top=12,bottom=30;
+  let all=profiles.flatMap(p=>p.series.map(x=>[Date.parse(x[0]),Number(x[1])]));
   if(!all.length){empty(wrap,"No marks in this fold.");return;}
   let t0=Math.min(...all.map(x=>x[0])),t1=Math.max(...all.map(x=>x[0])),v0=Math.min(...all.map(x=>x[1])),v1=Math.max(...all.map(x=>x[1]));
   let pad=Math.max((v1-v0)*.09,1000);v0-=pad;v1+=pad;
@@ -60,10 +63,10 @@ function drawChart(){
   let s=svg("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"Fictional equity curves for five competitors"});
   for(let i=0;i<5;i++){let v=v0+(v1-v0)*i/4,yy=y(v);s.append(svg("line",{x1:left,y1:yy,x2:W-right,y2:yy,stroke:"#354940","stroke-dasharray":"3 4"}));let tx=svg("text",{x:left-8,y:yy+4,"text-anchor":"end"});tx.textContent=money(v);s.append(tx);}
   for(let i=0;i<3;i++){let t=t0+(t1-t0)*i/2,tx=svg("text",{x:x(t),y:H-8,"text-anchor":i===0?"start":i===2?"end":"middle"});tx.textContent=new Date(t).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"2-digit",timeZone:"Asia/Kolkata"});s.append(tx);}
-  for(let p of board.profiles){let pts=p.series.map(([t,v])=>x(Date.parse(t))+","+y(Number(v))).join(" "),line=svg("polyline",{points:pts,fill:"none",stroke:colors[p.profile],"stroke-width":p.profile==="vidura"?2:2.5,"stroke-dasharray":p.profile==="vidura"?"5 4":"none","stroke-linecap":"round","stroke-linejoin":"round"}),title=svg("title");title.textContent=names[p.profile]+" · "+money(p.value);line.append(title);s.append(line);}
+  for(let p of profiles){let pts=p.series.map(([t,v])=>x(Date.parse(t))+","+y(Number(v))).join(" "),line=svg("polyline",{points:pts,fill:"none",stroke:colors[p.profile],"stroke-width":p.profile==="vidura"?2:2.5,"stroke-dasharray":p.profile==="vidura"?"5 4":"none","stroke-linecap":"round","stroke-linejoin":"round"}),title=svg("title");title.textContent=names[p.profile]+" · "+money(p.value);line.append(title);s.append(line);}
   wrap.append(s);
 }
-window.addEventListener("resize",()=>requestAnimationFrame(drawChart));
+window.addEventListener("resize",()=>requestAnimationFrame(()=>{drawChart();if(league&&!$("league").classList.contains("hidden"))drawLeagueCurve();}));
 function renderJobs(){
   if(!state)return;let select=$("run-history"),previous=selectedJob||select.value;clear(select);
   select.append(el("option","","Select archived run"));select.firstChild.value="";
@@ -118,3 +121,41 @@ function renderControls(){let c=state.controls;$("pause").textContent=c.demo_pau
 }
 $("pause").addEventListener("click",async()=>{try{ok();await api("/api/control",{paused:!state.controls.demo_paused});await refresh();}catch(e){err(e)}});
 (async()=>{renderGraph();await refresh();await loadBoard();if(state?.jobs.length){let recent=state.jobs[0];await chooseJob(recent.id);$("run-history").value=recent.id;}setInterval(refresh,2500);})();
+
+let league=null,leagueBusy=false;
+async function refreshLeague(){
+  if(leagueBusy)return;
+  try{league=await api("/api/league");renderLeague();}catch(e){err(e);}
+}
+function drawLeagueCurve(){if(!league)return;let key=clear($("league-key"));for(let p of league.profiles)key.append(el("span","key profile-"+p.profile,names[p.profile]));drawCurve($("league-chart"),league.profiles.map(p=>({...p,series:p.curve})));}
+function renderLeague(){
+  const l=league;if(!l)return;const status=l.status.status||"not_started";
+  $("league-status").textContent=(l.status.stale?"STALE / ":"")+status.toUpperCase();
+  $("league-status").className="badge "+(l.status.stale||status==="error"?"locked":status==="processing"?"warn":"muted");
+  $("league-tick").disabled=l.control.paused||(["processing","waiting"].includes(status)&&!l.status.stale)||status==="fixture_exhausted"||leagueBusy;
+  $("league-pause").textContent=l.control.paused?"Resume runner":"Pause runner";
+  let meta=clear($("league-meta"));
+  for(let [label,v] of [["Complete sessions",l.completed],["Partial session",l.partial_cycle||"—"],["Actual elapsed observation days",Number(l.wall_observed_days).toFixed(3)],["Last receipt (IST)",dt(l.last_receipt)],["Heartbeat (IST)",dt(l.status.heartbeat)],["Real paper requirement","NOT MET"]]){
+    let n=el("span");n.append(document.createTextNode(label+"  "),el("strong","",v));meta.append(n);
+  }
+  let hc=clear($("league-control-horizons"));for(let [h,name] of Object.entries(horizons)){let b=el("button","secondary",name+": "+(l.control.horizons.includes(h)?"enabled":"disabled"));b.addEventListener("click",()=>leagueControl({horizon:h,enabled:!l.control.horizons.includes(h)}));hc.append(b);}
+  let cards=clear($("league-cards")),table=clear($("league-table")),ex=clear($("league-exposures")),positions=clear($("league-positions"));
+  for(let p of l.profiles){
+    let c=el("article","card profile-"+p.profile);c.append(el("h3","",names[p.profile]),el("div","style",styles[p.profile]),el("div","value",money(p.value)),el("strong",Number(p.net_return)>=0?"positive":"negative",percent(p.net_return)+" marked"),el("div","loss","Max fall "+percent(p.max_drawdown)),badge(p.stage,p.profile==="vidura"?"muted":"locked"));cards.append(c);
+    let tr=el("tr");[names[p.profile],money(p.cash),percent(p.net_return),percent(p.max_drawdown),p.trades,percent(p.win_rate),money(p.average_win,1)+" / "+money(p.average_loss,1),p.risk_adjusted_rank,p.open_positions.length+" / "+p.pending].forEach(v=>cell(tr,v));table.append(tr);
+    let xt=el("tr");[names[p.profile],...Object.keys(horizons).map(h=>money(p.horizon_exposure[h]))].forEach(v=>cell(xt,v));ex.append(xt);
+    for(let v of p.open_positions){let row=el("tr");[names[p.profile],v.symbol,horizons[v.horizon],v.qty,money(v.entry,1),money(v.mark,1),money(v.stop,1),money(v.target,1)].forEach(x=>cell(row,x));positions.append(row);}
+  }
+  if(!positions.children.length)tableEmpty(positions,8,"No open active positions in the completed fixture sessions.");
+  $("league-cycle").max=String(Math.max(1,l.completed));
+  $("league-audit").disabled=!l.completed;drawLeagueCurve();
+}
+async function leagueControl(body){try{ok();await api("/api/league/control",body);await refreshLeague();}catch(e){err(e)}}
+$("league-pause").addEventListener("click",()=>leagueControl({paused:!league.control.paused}));
+$("league-tick").addEventListener("click",async()=>{if(leagueBusy)return;try{ok();leagueBusy=true;$("league-tick").disabled=true;$("league-status").textContent="PROCESSING FIXTURE";await api("/api/league/tick",{});}catch(e){err(e)}finally{leagueBusy=false;await refreshLeague();}});
+$("league-audit").addEventListener("click",async()=>{try{ok();const profile=$("league-profile").value,cycle=Number($("league-cycle").value);let record=await api("/api/league/history?profile="+profile+"&cycle="+cycle),root=clear($("league-audit-data")),r=record.result;
+  root.append(el("p","fine","Cycle "+record.cycle+" · "+names[profile]+" · raw input "+record.raw_hash+" · actual receipt "+dt(record.recorded_at)));
+  for(let e of r.events)root.append(el("p","fine",dt(e.at)+" · "+e.kind+" · "+(e.isin||"")+" · "+(e.reason||e.idea_id||"")));
+  for(let s of r.scans){let d=el("details","validation-entry");d.append(el("summary","",horizons[s.horizon]+" · "+s.symbol+" · "+(s.result?.disposition||"REJECTED")));for(let e of s.events)d.append(el("p","fine",e.seq+" · "+e.agent+" · "+e.status+" · "+e.reason+" · "+dt(e.processed_at)));root.append(d);}
+ }catch(e){err(e)}});
+setInterval(()=>{if(!$("league").classList.contains("hidden"))refreshLeague()},3000);

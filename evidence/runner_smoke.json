@@ -1,0 +1,354 @@
+{
+  "notice": "Actual CLI smoke on fictional data only, no investment results",
+  "sessions": [
+    {
+      "completed": 1,
+      "fixture_day": "2026-11-23",
+      "raw_hash": "05ccdda1be9e728cba512a9a7ba5da4748dd525783a0de7f6874e77363966fbf",
+      "status": "complete"
+    },
+    {
+      "completed": 2,
+      "fixture_day": "2026-11-24",
+      "raw_hash": "c7ff0325d83ea187472034cd6325e7e608c6b6c6e48308f168f5b46fa4fab6f2",
+      "status": "complete"
+    }
+  ],
+  "status": {
+    "actual_data": false,
+    "completed": 2,
+    "control": {
+      "horizons": [
+        "intraday",
+        "swing",
+        "short_term",
+        "long_term"
+      ],
+      "live_alerts": false,
+      "paused": false,
+      "real_kill_switch": true
+    },
+    "first_receipt": "2026-12-24T05:32:27.171478+00:00",
+    "last_receipt": "2026-12-24T05:32:30.315531+00:00",
+    "notice": "FICTIONAL prospective operational sessions, never real market returns or readiness. Open positions marked, no liquidation tax on unrealized gains.",
+    "paper_requirement_met": false,
+    "partial_cycle": null,
+    "profiles": [
+      {
+        "average_loss": null,
+        "average_win": null,
+        "cash": "600888.4108664096800000000000",
+        "curve": [
+          [
+            "2026-11-23T03:44:00+00:00",
+            "1000000"
+          ],
+          [
+            "2026-11-23T10:00:00+00:00",
+            "1000000"
+          ],
+          [
+            "2026-11-24T10:00:00+00:00",
+            "1000118.517346409680000000000"
+          ]
+        ],
+        "fees": "618.1430335903200000000000000",
+        "horizon_exposure": {
+          "intraday": "0",
+          "long_term": "199615.0532400000000000000000",
+          "short_term": "199615.0532400000000000000000",
+          "swing": "0"
+        },
+        "initial": "1000000",
+        "locks": {
+          "daily": false,
+          "drawdown": false,
+          "weekly": false
+        },
+        "max_drawdown": "0.0009167891335903200000",
+        "net_return": "0.000118517346409680000",
+        "open_positions": [
+          {
+            "entry": "100.2751500000000000000000000",
+            "horizon": "short_term",
+            "isin": "INE000F01003",
+            "mark": "100.4605200000000000000000000",
+            "qty": 1987,
+            "stop": "97.41959570073861561077573261",
+            "symbol": "FIXTURE_SHORT_TERM",
+            "target": "105.7390712978951257506478842",
+            "value": "199615.0532400000000000000000"
+          },
+          {
+            "entry": "100.2751500000000000000000000",
+            "horizon": "long_term",
+            "isin": "INE000F01004",
+            "mark": "100.4605200000000000000000000",
+            "qty": 1987,
+            "stop": "97.38988805387869646331826432",
+            "symbol": "FIXTURE_LONG_TERM",
+            "target": "137.0608660300080916169312624",
+            "value": "199615.0532400000000000000000"
+          }
+        ],
+        "pending": 0,
+        "profile": "bheema",
+        "risk_adjusted_rank": null,
+        "sharpe": null,
+        "stage": "NOT_READY",
+        "taxes": "0",
+        "trades": 0,
+        "value": "1000118.517346409680000000000",
+        "win_rate": null
+      },
+      {
+        "average_loss": null,
+        "average_win": null,
+        "cash": "700716.5234982136000000000000",
+        "curve": [
+          [
+            "2026-11-23T03:44:00+00:00",
+            "1000000"
+          ],
+          [
+            "2026-11-23T10:00:00+00:00",
+            "1000000"
+          ],
+          [
+            "2026-11-24T10:00:00+00:00",
+            "1000088.873098213600000000000"
+          ]
+        ],
+        "fees": "463.5295017864000000000000000",
+        "horizon_exposure": {
+          "intraday": "0",
+          "long_term": "149686.1748000000000000000000",
+          "short_term": "149686.1748000000000000000000",
+          "swing": "0"
+        },
+        "initial": "1000000",
+        "locks": {
+          "daily": false,
+          "drawdown": false,
+          "weekly": false
+        },
+        "max_drawdown": "0.0006874765017864000000",
+        "net_return": "0.000088873098213600000",
+        "open_positions": [
+          {
+            "entry": "100.2751500000000000000000000",
+            "horizon": "short_term",
+            "isin": "INE000F01003",
+            "mark": "100.4605200000000000000000000",
+            "qty": 1490,
+            "stop": "97.98569656059089248862058609",
+            "symbol": "FIXTURE_SHORT_TERM",
+            "target": "105.5089595725384959413742606",
+            "value": "149686.1748000000000000000000"
+          },
+          {
+            "entry": "100.2751500000000000000000000",
+            "horizon": "long_term",
+            "isin": "INE000F01004",
+            "mark": "100.4605200000000000000000000",
+            "qty": 1490,
+            "stop": "97.96193044310295717065461145",
+            "symbol": "FIXTURE_LONG_TERM",
+            "target": "137.1549091925386192129300576",
+            "value": "149686.1748000000000000000000"
+          }
+        ],
+        "pending": 0,
+        "profile": "arjuna",
+        "risk_adjusted_rank": null,
+        "sharpe": null,
+        "stage": "NOT_READY",
+        "taxes": "0",
+        "trades": 0,
+        "value": "1000088.873098213600000000000",
+        "win_rate": null
+      },
+      {
+        "average_loss": null,
+        "average_win": null,
+        "cash": "800544.6361300175200000000000",
+        "curve": [
+          [
+            "2026-11-23T03:44:00+00:00",
+            "1000000"
+          ],
+          [
+            "2026-11-23T10:00:00+00:00",
+            "1000000"
+          ],
+          [
+            "2026-11-24T10:00:00+00:00",
+            "1000059.228850017520000000000"
+          ]
+        ],
+        "fees": "308.9159699824800000000000000",
+        "horizon_exposure": {
+          "intraday": "0",
+          "long_term": "99757.29636000000000000000000",
+          "short_term": "99757.29636000000000000000000",
+          "swing": "0"
+        },
+        "initial": "1000000",
+        "locks": {
+          "daily": false,
+          "drawdown": false,
+          "weekly": false
+        },
+        "max_drawdown": "0.0004581638699824800000",
+        "net_return": "0.000059228850017520000",
+        "open_positions": [
+          {
+            "entry": "100.2751500000000000000000000",
+            "horizon": "short_term",
+            "isin": "INE000F01003",
+            "mark": "100.4605200000000000000000000",
+            "qty": 993,
+            "stop": "98.21213690453180323975852748",
+            "symbol": "FIXTURE_SHORT_TERM",
+            "target": "105.5046242820302291170452774",
+            "value": "99757.29636000000000000000000"
+          },
+          {
+            "entry": "100.2751500000000000000000000",
+            "horizon": "long_term",
+            "isin": "INE000F01004",
+            "mark": "100.4605200000000000000000000",
+            "qty": 993,
+            "stop": "98.19074739879266145358915031",
+            "symbol": "FIXTURE_LONG_TERM",
+            "target": "137.1617187544104994652331031",
+            "value": "99757.29636000000000000000000"
+          }
+        ],
+        "pending": 0,
+        "profile": "bhisma",
+        "risk_adjusted_rank": null,
+        "sharpe": null,
+        "stage": "NOT_READY",
+        "taxes": "0",
+        "trades": 0,
+        "value": "1000059.228850017520000000000",
+        "win_rate": null
+      },
+      {
+        "average_loss": null,
+        "average_win": null,
+        "cash": "860401.3314303748000000000000",
+        "curve": [
+          [
+            "2026-11-23T03:44:00+00:00",
+            "1000000"
+          ],
+          [
+            "2026-11-23T10:00:00+00:00",
+            "1000000"
+          ],
+          [
+            "2026-11-24T10:00:00+00:00",
+            "1000041.454230374800000000000"
+          ]
+        ],
+        "fees": "216.2100696252000000000000000",
+        "horizon_exposure": {
+          "intraday": "0",
+          "long_term": "69820.06140000000000000000000",
+          "short_term": "69820.06140000000000000000000",
+          "swing": "0"
+        },
+        "initial": "1000000",
+        "locks": {
+          "daily": false,
+          "drawdown": false,
+          "weekly": false
+        },
+        "max_drawdown": "0.0003206685696252000000",
+        "net_return": "0.000041454230374800000",
+        "open_positions": [
+          {
+            "entry": "100.2751500000000000000000000",
+            "horizon": "short_term",
+            "isin": "INE000F01003",
+            "mark": "100.4605200000000000000000000",
+            "qty": 695,
+            "stop": "98.55179742044316936646543957",
+            "symbol": "FIXTURE_SHORT_TERM",
+            "target": "105.5025973716395200103858062",
+            "value": "69820.06140000000000000000000"
+          },
+          {
+            "entry": "100.2751500000000000000000000",
+            "horizon": "long_term",
+            "isin": "INE000F01004",
+            "mark": "100.4605200000000000000000000",
+            "qty": 695,
+            "stop": "98.53397283232721787799095859",
+            "symbol": "FIXTURE_LONG_TERM",
+            "target": "137.1645127639149704036686894",
+            "value": "69820.06140000000000000000000"
+          }
+        ],
+        "pending": 0,
+        "profile": "yudhishtir",
+        "risk_adjusted_rank": null,
+        "sharpe": null,
+        "stage": "NOT_READY",
+        "taxes": "0",
+        "trades": 0,
+        "value": "1000041.454230374800000000000",
+        "win_rate": null
+      },
+      {
+        "average_loss": null,
+        "average_win": null,
+        "curve": [
+          [
+            "2026-11-23T03:44:00+00:00",
+            "1000000"
+          ],
+          [
+            "2026-11-23T10:00:00+00:00",
+            "1001094.514520547945205479452"
+          ],
+          [
+            "2026-11-24T10:00:00+00:00",
+            "1002790.880420574272696565960"
+          ]
+        ],
+        "horizon_exposure": {
+          "intraday": "0",
+          "long_term": "0",
+          "short_term": "0",
+          "swing": "0"
+        },
+        "initial": "1000000",
+        "max_drawdown": "0",
+        "net_return": "0.00279088042057427269656596",
+        "open_positions": [],
+        "pending": 0,
+        "profile": "vidura",
+        "risk_adjusted_rank": null,
+        "sharpe": null,
+        "stage": "BENCHMARK_PROXY",
+        "trades": null,
+        "value": "1002790.880420574272696565960",
+        "win_rate": null
+      }
+    ],
+    "readiness": "NOT_READY",
+    "status": {
+      "completed": 2,
+      "heartbeat": "2026-12-24T05:32:30.322323+00:00",
+      "heartbeat_age_seconds": 0.2,
+      "live_alerts": false,
+      "real_data": false,
+      "stale": false,
+      "status": "stopped"
+    },
+    "wall_observed_days": 3.638950231481482e-05
+  }
+}

@@ -133,6 +133,31 @@ test_unknown_field (test_evidence.EvidenceTests.test_unknown_field) ... ok
 test_withdrawn_financial (test_evidence.EvidenceTests.test_withdrawn_financial) ... ok
 test_yoy_after (test_evidence.EvidenceTests.test_yoy_after) ... ok
 test_yoy_before (test_evidence.EvidenceTests.test_yoy_before) ... ok
+test_offline_gate_cannot_be_overridden (test_runner.DeliveryTests.test_offline_gate_cannot_be_overridden) ... ok
+test_real_rights_not_implied_by_research (test_runner.DeliveryTests.test_real_rights_not_implied_by_research) ... ok
+test_equal_start_and_five_profiles (test_runner.LeagueTests.test_equal_start_and_five_profiles) ... ok
+test_independent_agent_runs (test_runner.LeagueTests.test_independent_agent_runs) ... ok
+test_no_uncommitted_history (test_runner.LeagueTests.test_no_uncommitted_history) ... ok
+test_one_session_only (test_runner.LeagueTests.test_one_session_only) ... ok
+test_persistent_fills (test_runner.LeagueTests.test_persistent_fills) ... ok
+test_preserved_cash_and_exposure (test_runner.LeagueTests.test_preserved_cash_and_exposure) ... ok
+test_reopen (test_runner.LeagueTests.test_reopen) ... ok
+test_same_raw_hash (test_runner.LeagueTests.test_same_raw_hash) ... ok
+test_vidura_passive (test_runner.LeagueTests.test_vidura_passive) ... ok
+test_history_requires_verified_identity (test_runner.ProviderTests.test_history_requires_verified_identity) ... ok
+test_instrument_csv (test_runner.ProviderTests.test_instrument_csv) ... ok
+test_invalid_segments (test_runner.ProviderTests.test_invalid_segments) ... ok
+test_no_credential_repr (test_runner.ProviderTests.test_no_credential_repr) ... ok
+test_raw_quote_coverage (test_runner.ProviderTests.test_raw_quote_coverage) ... ok
+test_readiness_disabled (test_runner.ProviderTests.test_readiness_disabled) ... ok
+test_real_raw_disabled (test_runner.ProviderTests.test_real_raw_disabled) ... ok
+test_rights_gate (test_runner.ProviderTests.test_rights_gate) ... ok
+test_invalid_profile (test_runner.RecoveryTests.test_invalid_profile) ... ok
+test_lease_reentry (test_runner.RecoveryTests.test_lease_reentry) ... ok
+test_no_live_enable (test_runner.RecoveryTests.test_no_live_enable) ... ok
+test_partial_resumes_no_duplicate (test_runner.RecoveryTests.test_partial_resumes_no_duplicate) ... ok
+test_pause_and_resume (test_runner.RecoveryTests.test_pause_and_resume) ... ok
+test_risk_lock (test_runner.RecoveryTests.test_risk_lock) ... ok
 test_bad_ohlc (test_universe.UniverseTests.test_bad_ohlc) ... ok
 test_calendar_gap (test_universe.UniverseTests.test_calendar_gap) ... ok
 test_closed_date (test_universe.UniverseTests.test_closed_date) ... ok
@@ -290,6 +315,6 @@ test_unresolved_terminal (test_validation.ReplayTests.test_unresolved_terminal) 
 test_zero_bars_reject (test_validation.ReplayTests.test_zero_bars_reject) ... ok
 
 ----------------------------------------------------------------------
-Ran 290 tests in 11.716s
+Ran 315 tests in 19.225s
 
 OK

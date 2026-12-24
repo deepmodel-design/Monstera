@@ -214,14 +214,14 @@ def run_profile(state:ProfileState,inp:Inputs,*,event_sink=None):
         emit(Agent.COMMITTEE,EventState.REJECTED,"independent evidence gate failed")
     else:
         emit(Agent.RISK,EventState.RUNNING)
-        entry=inp.quote.ask;stop=entry-current.atr*policy.stop_atr;target=entry*(1+pred*REGIME_MULTIPLIER[current.regime])
-        if stop<=0 or target<=entry or (target-entry)/(entry-stop)<D("1.1"):
+        entry=inp.quote.ask*D("1.0015");stop=inp.quote.ask-current.atr*policy.stop_atr;target=entry*(1+pred*REGIME_MULTIPLIER[current.regime])
+        if stop<=0 or stop>=inp.quote.bid or target<=entry or (target-entry)/(entry-stop)<D("1.1"):
             emit(Agent.RISK,EventState.VETO,"invalid geometry or insufficient hypothetical reward/risk")
             emit(Agent.COMMITTEE,EventState.REJECTED,"risk veto")
         else:
             evidence=unique(tuple(e for o in opinions for e in o.evidence))
-            core=Idea(inp.instrument,h,Action.ENTRY,now,now+timedelta(minutes=5),SPECS[h].duration_sessions,
-                      entry,entry,stop,target,model.model_id,Stage.NOT_READY,
+            core=Idea(inp.instrument,h,Action.ENTRY,now,now+(timedelta(minutes=15) if h==Horizon.INTRADAY else timedelta(days=4)),SPECS[h].duration_sessions,
+                      inp.quote.bid,entry,stop,target,model.model_id,Stage.NOT_READY,
                       tuple(o.reason for o in opinions if o.agent!=Agent.BEAR)+(f"regime haircut {REGIME_MULTIPLIER[current.regime]}",),tuple(o.reason for o in opinions if o.agent==Agent.BEAR),evidence,None)
             idea=ProfileIdea(p.id,core)
             reports=tuple(ProfileReport(p.id,idea.id,AgentReport(o.agent,o.supports,o.reason,o.evidence)) for o in opinions)

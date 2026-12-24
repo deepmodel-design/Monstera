@@ -4,13 +4,17 @@ from .profiles import load_config
 from .demo import run
 from .journal import Journal
 def main():
-    p=argparse.ArgumentParser(description="Monstera v2 Modules 1–6: offline research foundation")
+    p=argparse.ArgumentParser(description="Monstera v2 Modules 1–7: offline research foundation")
     s=p.add_subparsers(dest="command",required=True)
     c=s.add_parser("check-config");c.add_argument("path")
     d=s.add_parser("demo");d.add_argument("--state-dir")
     s.add_parser("universe-demo")
     s.add_parser("agents-demo")
     s.add_parser("validation-demo")
+    league=s.add_parser("paper-runner");league.add_argument("--state-dir",default="runtime/dashboard/league");league.add_argument("--interval-seconds",type=int,default=1800);league.add_argument("--once",action="store_true");league.add_argument("--max-cycles",type=int)
+    status=s.add_parser("paper-status");status.add_argument("--state-dir",default="runtime/dashboard/league")
+    ctl=s.add_parser("paper-control");ctl.add_argument("--state-dir",default="runtime/dashboard/league");ctl.add_argument("action",choices=("pause","resume","disable","enable","review"));ctl.add_argument("--horizon");ctl.add_argument("--profile");ctl.add_argument("--reference")
+    s.add_parser("doctor")
     dash=s.add_parser("dashboard");dash.add_argument("--state-dir",default="runtime/dashboard");dash.add_argument("--port",type=int,default=8765);dash.add_argument("--open",action="store_true")
     e=s.add_parser("evidence-demo");e.add_argument("--manifest",default="fixtures/point_in_time.json")
     v=s.add_parser("verify-journal");v.add_argument("path")
@@ -22,6 +26,26 @@ def main():
     elif a.command=="universe-demo":
         from .universe_demo import run as universe_run
         print(json.dumps(json.loads(canonical(universe_run())),indent=2))
+    elif a.command=="paper-runner":
+        from .runner import League
+        w=League(a.state_dir)
+        if a.once:print(canonical(w.tick()))
+        else:w.loop(a.interval_seconds,a.max_cycles)
+    elif a.command=="paper-status":
+        from .runner import League
+        print(json.dumps(json.loads(canonical(League(a.state_dir).status())),indent=2))
+    elif a.command=="paper-control":
+        from .runner import League
+        w=League(a.state_dir)
+        if a.action=="review":w.review(a.profile,a.reference)
+        elif a.action in ("pause","resume"):print(canonical(w.set_control({"paused":a.action=="pause"})))
+        else:print(canonical(w.set_control({"horizon":a.horizon,"enabled":a.action=="enable"})))
+    elif a.command=="doctor":
+        from .provider import integration_readiness
+        from pathlib import Path
+        import sys
+        root=Path(__file__).resolve().parent
+        print(json.dumps({"python":sys.version.split()[0],"files":{p:(root/p).is_file() for p in ("web/index.html","web/style.css","web/app.js","runner.py","provider.py")},"readiness":integration_readiness()},indent=2))
     elif a.command=="dashboard":
         from .dashboard import serve
         serve(a.state_dir,a.port,a.open)

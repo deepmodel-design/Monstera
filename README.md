@@ -1,6 +1,6 @@
-# Monstera v2 — Modules 1–6 (version 2.6.0)
+# Monstera v2 — Modules 1–7 (version 2.7.0)
 
-Signals-only Indian equity research laboratory. This is a new cumulative baseline for the five-profile research architecture. The previous v0.1/v0.2 ZIP packages are superseded prototypes; do not merge them. There is no broker connection, transaction endpoint, order automation, network client, paid service, AI API or real stock data.
+Signals-only Indian equity research laboratory. This is a new cumulative baseline for the five-profile research architecture. The previous v0.1/v0.2 ZIP packages are superseded prototypes; do not merge them. There is no active broker connection, transaction endpoint, order automation, paid service, AI API or real stock data. An optional gated raw-read interface exists, but is not activated by this release.
 
 ## Start here on Windows
 
@@ -23,9 +23,11 @@ Signals-only Indian equity research laboratory. This is a new cumulative baselin
 4. All profiles must show NOT READY. Vidura rejects an active idea. The demo uses fictional stock data, ₹10 lakh **virtual** capital for each profile, one timestamp and illustrative risk settings: it does not represent actual performance, calibrated forecasting or any instruction to trade.
 5. You can test without creating persistent demo files by omitting `--state-dir`. Do not edit an old SQLite journal to change configuration; use a new experiment and keep the old record.
 
+**Start with [Module 7 installation and operational guide](MODULE_07.md).** Real data and live alerts are disabled. Use `py -3.13 -m monstera.cli doctor` for preflight and `py -3.13 -m monstera.cli paper-runner --once` for a fictional persistent league cycle.
+
 ## Dashboard previews (actual Chromium render, fictional data only)
 
-[Competitor arena](docs/screenshots/arena-desktop.png) · [Agent pipeline](docs/screenshots/workflow-desktop.png) · [Mobile arena](docs/screenshots/arena-mobile.png)
+[Competitor arena](docs/screenshots/arena-desktop.png) · [Agent pipeline](docs/screenshots/workflow-desktop.png) · [Mobile arena](docs/screenshots/arena-mobile.png) · [Paper operations](docs/screenshots/league-desktop.png)
 
 ## What is implemented
 
@@ -58,11 +60,11 @@ This is not a real-capital recommendation. Illustrative allocations in demo: 0% 
 4. **Completed for offline fixtures:** independent profile agents, numerical ridge baselines, regime classification and genuine journaled workflow events.
 5. **Completed for offline fixtures:** walk-forward replay engine, corporate actions and delisting payoff, dated costs, Vidura proxy, probability calibration, paired comparison and blocked readiness. Real 10+ year licensed history and full-agent validation remain pending.
 6. **Completed for offline fixtures:** private local control room, real workflow event stream, same-fold scoreboard, independent synthetic archives and actual manual ledger, local research alert preview/follow-up queue. Live data/delivery remain blocked.
-7. Prospective paper runner 3+ months, kill switch, operational QA and portable infrastructure; live retirement/activation gates. Long-term strategy remains NOT READY until sufficient mature observations.
+7. **Completed for offline fixtures:** integrated persistent multi-profile paper league, one fictional session per invocation, operational pause/heartbeat/recovery, read-only provider/delivery gates, CLI/GUI and final review checklist. Actual 3+ month paper validation and live infrastructure/rights remain pending.
 
 Rights gate: [Kite WebSocket](https://kite.trade/docs/connect/v3/websocket/) documents up to three sockets of 3,000 instruments. [Zerodha display policy](https://support.zerodha.com/category/trading-and-markets/general-kite/kite-api/articles/can-i-use-historical-and-live-data-taken-from-kite-connect-api-on-other-platforms) prohibits display on other platforms. [NSE non-display policy](https://nsearchives.nseindia.com/web/sites/default/files/inline-files/Non_Display_Policy.pdf) covers automated decision support. Obtain appropriate authorizations for automated use, historical retention and private derived messages before enabling any real feed; otherwise use an authorized data vendor. Personal manual execution and employer approvals remain separate. No automatic order capability will be added. No guarantee of future returns.
 
 ## Evidence
 `evidence/test_results.txt` and `evidence/demo.json` are actual offline generated results. Test count includes no live source, network, actual broker or Windows test. The actual environment was Linux Python 3.12; Windows commands are provided but not independently tested on Windows. Test output confirms controls, not strategy performance.
 
-See [Module 2](MODULE_02.md), [Module 3](MODULE_03.md), [Module 4](MODULE_04.md), [Module 5](MODULE_05.md), [Module 6](MODULE_06.md) and [GUI roadmap](docs/GUI_ROADMAP.md). Public repository is code and synthetic fixtures only. Never commit real data, account files, passwords, API tokens or journal databases.
+See [Module 2](MODULE_02.md), [Module 3](MODULE_03.md), [Module 4](MODULE_04.md), [Module 5](MODULE_05.md), [Module 6](MODULE_06.md), [Module 7](MODULE_07.md) and [GUI roadmap](docs/GUI_ROADMAP.md). Public repository is code and synthetic fixtures only. Never commit real data, account files, passwords, API tokens or journal databases.

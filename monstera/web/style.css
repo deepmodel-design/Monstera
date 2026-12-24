@@ -13,3 +13,4 @@
 .node-detail{font-size:10px;margin-top:10px;color:var(--muted)}.node-detail summary{cursor:pointer}.node-detail p{font-size:10px;margin-top:5px}
 #node-progress{vertical-align:middle;margin-left:6px}
 @media(max-width:620px){.graph{grid-template-columns:1fr;gap:26px}.node:nth-child(n){grid-area:auto}.node:not(:last-child)::after,.node:nth-child(n)::after{content:"↓";right:auto;left:calc(50% - 8px);top:calc(100% + 1px);font-size:17px;line-height:24px}.node:last-child::after{content:none}.node{min-height:95px}}
+#league-control-horizons{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}#league-control-horizons .secondary{font-size:12px}#league-meta{margin-top:14px;line-height:1.6}#league-audit-data{margin-top:12px;overflow-wrap:anywhere}#league-positions{margin-top:20px}
