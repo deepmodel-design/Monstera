@@ -50,3 +50,8 @@ This is the plain-language team record. Source commit history is authoritative f
 - Added a private read-only authenticated loopback snapshot and viewer with strict schema/cross-mode gates and stale/unavailable status. Archived paper viewer untouched.
 - Added explicit closed-period daily/week/month aggregation using supplied fictional session calendar; no real source inference.
 - Pending: actual Chromium/Windows acceptance, real passive benchmark, calibrated forecast models, full research integration, permitted source and latency gates. No real data or paid services.
+
+## Proposed independent forecast research pipeline
+- Added independent ridge calculation with separate training, calibration and untouched validation; explicit multi-interval fictional numerical inputs and fundamental/macro/news context.
+- Added dynamic screening against a fixed fictional passive reference; preserve every prediction including rejects, freeze before outcome generation, and prohibit strategy promotion.
+- Added CLI entry point and model/chronology/coverage/provenance regressions. Synthetic screen only; no full-market SLA or economically valid forecast-performance claim.
