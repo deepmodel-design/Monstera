@@ -34,6 +34,7 @@ def main():
     cs=s.add_parser("strategy-catalog-status");cs.add_argument("--state-dir",required=True);cs.add_argument("--details",action="store_true")
     tr=s.add_parser("trader-risk-fixture");tr.add_argument("--state-dir",required=True)
     ts=s.add_parser("trader-risk-status");ts.add_argument("--state-dir",required=True)
+    cr=s.add_parser("central-risk-fixture");cr.add_argument("--state-dir",required=True)
     s.add_parser("doctor")
     dash=s.add_parser("dashboard");dash.add_argument("--state-dir",default="runtime/dashboard");dash.add_argument("--port",type=int,default=8765);dash.add_argument("--open",action="store_true")
     e=s.add_parser("evidence-demo");e.add_argument("--manifest",default="fixtures/point_in_time.json")
@@ -122,6 +123,9 @@ def main():
     elif a.command=="trader-risk-status":
         from .trader_risk import ProfileRegistry
         print(canonical(ProfileRegistry(a.state_dir).status()))
+    elif a.command=="central-risk-fixture":
+        from .central_risk import run_fixture as central_fixture
+        print(canonical(central_fixture(a.state_dir)))
     elif a.command=="doctor":
         from .provider import integration_readiness
         from pathlib import Path
