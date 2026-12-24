@@ -1,5 +1,7 @@
 # Monstera — multi-profile research laboratory
 
+> **Current production-scope amendment (24 Dec 2026):** [Forecast-only data-purpose boundary](docs/FORECAST_BOUNDARY.md) supersedes earlier real-market paper competition, virtual capital/returns and alternate-feed assumptions. All paper artifacts below are historical or fictional software QA only. No real Kite data may enter a paper ledger. The production Lab remains blocked pending data rights, exact source quality and real workflow timing; no strategy promotion is authorized.
+
 **Team:** [Start here](docs/TEAM_START_HERE.md) · [Progress log](CHANGELOG.md) · [Approved next-generation design](docs/NEXT_GENERATION_SPEC.md)
 
 Signals-only Indian equity research laboratory. This is a new cumulative baseline for the five-profile research architecture. The previous v0.1/v0.2 ZIP packages are superseded prototypes; do not merge them. There is no active broker connection, transaction endpoint, order automation, paid service, AI API or real stock data. An optional gated raw-read interface exists, but is not activated by this release.

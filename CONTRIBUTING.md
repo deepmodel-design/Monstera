@@ -1,5 +1,7 @@
 # Contributing to Monstera
 
+> **Current production-scope amendment (24 Dec 2026):** [Forecast-only data-purpose boundary](docs/FORECAST_BOUNDARY.md) supersedes earlier real-market paper competition, virtual capital/returns and alternate-feed assumptions. All paper artifacts below are historical or fictional software QA only. No real Kite data may enter a paper ledger. The production Lab remains blocked pending data rights, exact source quality and real workflow timing; no strategy promotion is authorized.
+
 Monstera is a public, research-only Indian equities project. The current baseline runs on fictional data, not live markets. Contributions are welcome, subject to review. Never add order placement, amendment, cancellation, credentials, proprietary datasets or public redistribution of licensed prices.
 
 ## Get oriented

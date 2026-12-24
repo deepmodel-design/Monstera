@@ -22,6 +22,8 @@ def main():
     worker=s.add_parser("private-worker");worker.add_argument("--state-dir",default="runtime/private-lab");worker.add_argument("--cycles",type=int,default=1);worker.add_argument("--capital");worker.add_argument("--kind",choices=("paper","research"),default="paper")
     snap=s.add_parser("private-snapshot");snap.add_argument("--state-dir",default="runtime/private-lab");snap.add_argument("--port",type=int,default=8766)
     viewer=s.add_parser("private-viewer");viewer.add_argument("--origin",default="http://127.0.0.1:8766");viewer.add_argument("--port",type=int,default=8767);viewer.add_argument("--open",action="store_true")
+    f=s.add_parser("forecast-fixture");f.add_argument("--state-dir",required=True)
+    fs=s.add_parser("forecast-status");fs.add_argument("--state-dir",required=True);fs.add_argument("--profile",choices=("bheema","arjuna","bhisma","yudhishtir","vidura"),required=True)
     s.add_parser("doctor")
     dash=s.add_parser("dashboard");dash.add_argument("--state-dir",default="runtime/dashboard");dash.add_argument("--port",type=int,default=8765);dash.add_argument("--open",action="store_true")
     e=s.add_parser("evidence-demo");e.add_argument("--manifest",default="fixtures/point_in_time.json")
@@ -76,6 +78,10 @@ def main():
     elif a.command=="private-viewer":
         from .private_worker import serve_viewer
         serve_viewer(a.origin,a.port,a.open)
+    elif a.command in ("forecast-fixture","forecast-status"):
+        from .forecast import fixture_demo,fixture_rights,ForecastJournal
+        result=fixture_demo(a.state_dir) if a.command=="forecast-fixture" else ForecastJournal(a.state_dir,a.profile,fixture_rights()).summary()
+        print(json.dumps(json.loads(canonical(result)),indent=2))
     elif a.command=="doctor":
         from .provider import integration_readiness
         from pathlib import Path

@@ -1,5 +1,7 @@
 # Monstera project progress and changelog
 
+> **Current production-scope amendment (24 Dec 2026):** [Forecast-only data-purpose boundary](docs/FORECAST_BOUNDARY.md) supersedes earlier real-market paper competition, virtual capital/returns and alternate-feed assumptions. All paper artifacts below are historical or fictional software QA only. No real Kite data may enter a paper ledger. The production Lab remains blocked pending data rights, exact source quality and real workflow timing; no strategy promotion is authorized.
+
 This is the plain-language team record. Source commit history is authoritative for code. Each future accepted change should list date, author/PR, added/changed/removed/fixed, tests, limitations and next step. Proposed work is never marked complete.
 
 ## 2026-12-24 — validated offline baseline
@@ -36,3 +38,9 @@ This is the plain-language team record. Source commit history is authoritative f
 **Verified:** 370 offline automated tests, real CLI runs for fictional paper and research batches, authenticated Chromium viewer on desktop/mobile, and offline fail-closed behavior.
 **Limitations:** No deployed cloud service, no real market data, no external worker commands over HTTP, no Windows installer verification, no real orders. Existing rich local dashboard remains unchanged; fixture output is not investment performance.
 **Next:** review and harden deployment/transport, verify Windows packaging and authorized market-data rights.
+
+## Proposed next milestone — forecast-only safety boundary (24 Dec)
+- Added purpose-specific deny rules, a separate immutable fictional forecast/outcome journal, fixed-window scoring, and strict completed-session candle aggregation with a reconnect/coverage gate.
+- Changed real Kite HTTP into a disabled stub; even a claimed grant cannot enable it. Existing legacy paper fixtures are preserved as test evidence, with non-fictional bar and quote paths rejected.
+- Added offline CLI forecast fixture/status commands and regression tests. No broker credentials or external AI calls.
+- Pending: independent prediction quality and real-index benchmarking, approved derived-data rights, exact stream quality and complete timing, private viewer integration, Windows packaging and acceptance. No strategy can be promoted from these tests.

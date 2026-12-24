@@ -108,6 +108,10 @@ def unique(e):return tuple({digest(x):x for x in e}.values())
 def run_profile(state:ProfileState,inp:Inputs,*,event_sink=None):
     """Run all seven analysts, then a real risk gate and committee. Sink receives
     genuine start/end workflow records. No alert delivery. Exceptions fail closed."""
+    # Reject non-fictional evidence before any workflow/journal writes.
+    provenance=(inp.quote.evidence,inp.coverage,*(b.evidence for b in inp.stock.candles),*(b.evidence for b in inp.market.candles))
+    if any(e.synthetic is not True or not e.url.startswith("fixture:") for e in provenance):
+        raise PermissionError("offline fixture research only")
     p=state.profile; now=inp.cutoff;h=inp.horizon
     if p.passive:raise ValueError("Vidura cannot run active analysts")
     if p.id not in POLICY:raise ValueError("new profile needs distinct approved model policy")

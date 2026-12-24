@@ -1,5 +1,7 @@
 # Monstera: Research Lab and Trader — proposed expanded design
 
+> **Current production-scope amendment (24 Dec 2026):** [Forecast-only data-purpose boundary](FORECAST_BOUNDARY.md) supersedes earlier real-market paper competition, virtual capital/returns and alternate-feed assumptions. All paper artifacts below are historical or fictional software QA only. No real Kite data may enter a paper ledger. The production Lab remains blocked pending data rights, exact source quality and real workflow timing; no strategy promotion is authorized.
+
 **2026-12-24 requirements consolidation, revised after second owner design review.** Owner approved the design direction in discussion. This is a review proposal, not an implemented feature, production release, historical validation, broker connection, or authorization to trade. Existing Research Lab implementation and its signals-only safety boundary remain intact. No order routes, order code, actual broker changes or financial execution are added in this proposal.
 
 ## 1. Product separation and lifecycle

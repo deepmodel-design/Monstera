@@ -1,5 +1,6 @@
 """Adversarial execution-path tests for the operational fixture league."""
 import unittest
+from dataclasses import replace
 from datetime import timedelta
 from decimal import Decimal as D
 from monstera.runner import Book,CAPITAL,DELAY
@@ -28,6 +29,15 @@ def pending(at=AT,h=H):
     return b
 
 class ExecutionPathTests(unittest.TestCase):
+    def test_real_candle_rejected_before_paper_mutation(self):
+        b=held();x=bar()
+        x=replace(x,evidence=replace(x.evidence,synthetic=False,url="https://api.kite.trade/quote"))
+        before=b.to_json()
+        for operation in (b.open_bar,b.close_bar):
+            with self.assertRaises(PermissionError):operation(H,x)
+            self.assertEqual(b.to_json(),before)
+            self.assertFalse(b.events)
+
     def test_gap_stop(self):
         b=held();b.open_bar(H,bar(o="90",hi="91",lo="89",close="90"))
         self.assertFalse(b.positions);e=b.events[-1];self.assertEqual(e["reason"],"gap_stop")

@@ -86,6 +86,13 @@ class AgentTests(unittest.TestCase):
         h=self.inp.stock;c=h.candles[0]
         e=replace(c.evidence,synthetic=False,url="https://example.org")
         with self.assertRaises(PermissionError):self.model(stock=replace(h,candles=(replace(c,evidence=e),)+h.candles[1:]))
+    def test_real_quote_rejected_before_workflow(self):
+        q=self.inp.quote
+        e=replace(q.evidence,synthetic=False,url="https://api.kite.trade/quote")
+        st=self.st();before=st.head;seen=[]
+        with self.assertRaises(PermissionError):
+            run_profile(st,replace(self.inp,quote=replace(q,evidence=e)),event_sink=seen.append)
+        self.assertEqual(st.head,before);self.assertFalse(seen)
     def test_workflow_all_nine(self):
         st=self.st();seen=[];r=run_profile(st,self.inp,event_sink=seen.append)
         self.assertEqual(list(r.events),seen)

@@ -1,5 +1,7 @@
 # Monstera master roadmap and acceptance gates
 
+> **Current production-scope amendment (24 Dec 2026):** [Forecast-only data-purpose boundary](FORECAST_BOUNDARY.md) supersedes earlier real-market paper competition, virtual capital/returns and alternate-feed assumptions. All paper artifacts below are historical or fictional software QA only. No real Kite data may enter a paper ledger. The production Lab remains blocked pending data rights, exact source quality and real workflow timing; no strategy promotion is authorized.
+
 Planning baseline: 2026-12-24. Owner-approved design direction, proposed timetable, not a committed deadline, investment promise, production deployment, or authorization to trade. See [expanded design specification](LAB_TRADER_SPEC.md). Cash equities only in V1. New implementation remains reviewable on proposal branches and PRs.
 
 ## Governance

@@ -1,5 +1,7 @@
 # Monstera collaboration hub — start here
 
+> **Current production-scope amendment (24 Dec 2026):** [Forecast-only data-purpose boundary](FORECAST_BOUNDARY.md) supersedes earlier real-market paper competition, virtual capital/returns and alternate-feed assumptions. All paper artifacts below are historical or fictional software QA only. No real Kite data may enter a paper ledger. The production Lab remains blocked pending data rights, exact source quality and real workflow timing; no strategy promotion is authorized.
+
 Welcome! You don't have to know programming. Monstera is a research-only quantitative platform for Indian equities. Competing virtual portfolios learn and test independent strategies; Vidura is the benchmark. The goal is evidence-backed research, not guaranteed returns or real trades. The current baseline has been tested with fictional data. 
 
 | I want to... | Open |

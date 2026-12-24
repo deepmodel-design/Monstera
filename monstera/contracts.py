@@ -80,7 +80,7 @@ class Evidence:
             raise ValueError("invalid evidence timing")
         if not self.source.strip() or not self.rights_id.strip(): raise ValueError("source and rights identifier required")
         if not re.fullmatch(r"[a-f0-9]{64}",self.content_sha256): raise ValueError("invalid content hash")
-        if not (self.url.startswith("https://") or self.synthetic and self.url.startswith("fixture:")):
+        if type(self.synthetic) is not bool or not (self.url.startswith("fixture:") if self.synthetic else self.url.startswith("https://")):
             raise ValueError("source must be HTTPS or synthetic fixture")
     def usable_at(self, ts: datetime) -> bool:
         aware(ts)
