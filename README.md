@@ -1,4 +1,4 @@
-# Monstera v2 — Modules 1–5 (version 2.5.0)
+# Monstera v2 — Modules 1–6 (version 2.6.0)
 
 Signals-only Indian equity research laboratory. This is a new cumulative baseline for the five-profile research architecture. The previous v0.1/v0.2 ZIP packages are superseded prototypes; do not merge them. There is no broker connection, transaction endpoint, order automation, network client, paid service, AI API or real stock data.
 
@@ -15,12 +15,17 @@ Signals-only Indian equity research laboratory. This is a new cumulative baselin
    py -3.13 -m monstera.cli evidence-demo
    py -3.13 -m monstera.cli agents-demo
    py -3.13 -m monstera.cli validation-demo
+   py -3.13 -m monstera.cli dashboard --open
    py -3.13 -m monstera.cli demo --state-dir demo_state
    py -3.13 -m monstera.cli verify-journal demo_state/bheema.sqlite3
    ```
-   No pip installation or API key is required. Linux/macOS: use `python3` instead of `py -3.13`. The demo can run again safely with the same immutable configuration. Use a new directory for a new experiment; archived history is preserved.
+   No pip installation or API key is required. The dashboard prints a private loopback URL; keep the terminal open. For full usage see [Module 6](MODULE_06.md). Linux/macOS: use `python3` instead of `py -3.13`. The demo can run again safely with the same immutable configuration. Use a new directory for a new experiment; archived history is preserved.
 4. All profiles must show NOT READY. Vidura rejects an active idea. The demo uses fictional stock data, ₹10 lakh **virtual** capital for each profile, one timestamp and illustrative risk settings: it does not represent actual performance, calibrated forecasting or any instruction to trade.
 5. You can test without creating persistent demo files by omitting `--state-dir`. Do not edit an old SQLite journal to change configuration; use a new experiment and keep the old record.
+
+## Dashboard previews (actual Chromium render, fictional data only)
+
+[Competitor arena](docs/screenshots/arena-desktop.png) · [Agent pipeline](docs/screenshots/workflow-desktop.png) · [Mobile arena](docs/screenshots/arena-mobile.png)
 
 ## What is implemented
 
@@ -52,7 +57,7 @@ This is not a real-capital recommendation. Illustrative allocations in demo: 0% 
 3. **Completed for offline fixtures:** point-in-time fundamentals, filings, macro, news with revisions, provenance and strict normalized fixture ingestion.
 4. **Completed for offline fixtures:** independent profile agents, numerical ridge baselines, regime classification and genuine journaled workflow events.
 5. **Completed for offline fixtures:** walk-forward replay engine, corporate actions and delisting payoff, dated costs, Vidura proxy, probability calibration, paired comparison and blocked readiness. Real 10+ year licensed history and full-agent validation remain pending.
-6. Separate paper holdings and actual manual records, benchmark scoreboard, fields/follow-up alerts, polished private GUI with live workflow visualization and rights-checked Telegram outbox.
+6. **Completed for offline fixtures:** private local control room, real workflow event stream, same-fold scoreboard, independent synthetic archives and actual manual ledger, local research alert preview/follow-up queue. Live data/delivery remain blocked.
 7. Prospective paper runner 3+ months, kill switch, operational QA and portable infrastructure; live retirement/activation gates. Long-term strategy remains NOT READY until sufficient mature observations.
 
 Rights gate: [Kite WebSocket](https://kite.trade/docs/connect/v3/websocket/) documents up to three sockets of 3,000 instruments. [Zerodha display policy](https://support.zerodha.com/category/trading-and-markets/general-kite/kite-api/articles/can-i-use-historical-and-live-data-taken-from-kite-connect-api-on-other-platforms) prohibits display on other platforms. [NSE non-display policy](https://nsearchives.nseindia.com/web/sites/default/files/inline-files/Non_Display_Policy.pdf) covers automated decision support. Obtain appropriate authorizations for automated use, historical retention and private derived messages before enabling any real feed; otherwise use an authorized data vendor. Personal manual execution and employer approvals remain separate. No automatic order capability will be added. No guarantee of future returns.
@@ -60,4 +65,4 @@ Rights gate: [Kite WebSocket](https://kite.trade/docs/connect/v3/websocket/) doc
 ## Evidence
 `evidence/test_results.txt` and `evidence/demo.json` are actual offline generated results. Test count includes no live source, network, actual broker or Windows test. The actual environment was Linux Python 3.12; Windows commands are provided but not independently tested on Windows. Test output confirms controls, not strategy performance.
 
-See [Module 2](MODULE_02.md), [Module 3](MODULE_03.md), [Module 4](MODULE_04.md), [Module 5](MODULE_05.md) and [GUI roadmap](docs/GUI_ROADMAP.md). Public repository is code and synthetic fixtures only. Never commit real data, account files, passwords, API tokens or journal databases.
+See [Module 2](MODULE_02.md), [Module 3](MODULE_03.md), [Module 4](MODULE_04.md), [Module 5](MODULE_05.md), [Module 6](MODULE_06.md) and [GUI roadmap](docs/GUI_ROADMAP.md). Public repository is code and synthetic fixtures only. Never commit real data, account files, passwords, API tokens or journal databases.

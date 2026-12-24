@@ -94,6 +94,8 @@ class Benchmark:
     end:datetime
     source_hash:str
     notice:str="Synthetic total-return proxy, not actual Nifty 500 fund NAV"
+    series:tuple=()
+    zero_rf_sharpe:D|None=None
     @property
     def net_return(self):return self.terminal/self.initial-1
 
@@ -105,14 +107,22 @@ def benchmark(tape,capital,start,end,schedules,annual_fee=D(".002")):
     # Fractional NAV units, no repeated switches. Synthetic fund-cost assumption.
     first=_schedule(schedules,start);last=_schedule(schedules,b[-1].evidence.available_at)
     # Fund-specific expense load; no equity brokerage/STT/demat assumption.
-    units=capital/b[0].open;peak=capital;dd=D(0);prior=start;factor=D(1)
+    units=capital/b[0].open;peak=capital;dd=D(0);prior=start;factor=D(1);series=[(start,capital)]
     for x in b:
         elapsed=D(str((x.evidence.available_at-prior).total_seconds()))/D(86400*365)
         factor*=1-annual_fee*elapsed;prior=x.evidence.available_at
-        v=units*x.close*factor;peak=max(peak,v);dd=max(dd,1-v/peak)
+        v=units*x.close*factor;peak=max(peak,v);dd=max(dd,1-v/peak);series.append((x.evidence.available_at,v))
     gross=units*b[-1].close*factor;cost=units*b[-1].close-gross
     tax=last.tax(gross-capital,(b[-1].evidence.available_at-start).days,False)
-    return Benchmark(capital,gross-tax,cost,tax,max(dd,1-(gross-tax)/peak),start,end,digest((tape,capital,start,end,schedules,annual_fee)))
+    series[-1]=(series[-1][0],gross-tax)
+    byday={}
+    for at,value in series[1:]:byday[at.astimezone(IST).date()]=value
+    nav=[capital,*byday.values()]
+    daily=[b/a-1 for a,b in zip(nav,nav[1:]) if a>0]
+    vol=stdev(daily) if len(daily)>=20 else D(0)
+    sharpe=mean(daily)/vol*D(252).sqrt() if vol>0 else None
+    step=max(1,len(series)//40);sample=tuple(series[::step]+([] if (len(series)-1)%step==0 else series[-1:]))
+    return Benchmark(capital,gross-tax,cost,tax,max(dd,1-(gross-tax)/peak),start,end,digest((tape,capital,start,end,schedules,annual_fee)),series=sample,zero_rf_sharpe=sharpe)
 
 def metrics(result,bench,inflation_factor):
     dec(inflation_factor,positive=True)
@@ -127,7 +137,7 @@ def metrics(result,bench,inflation_factor):
     vol=stdev(daily) if len(daily)>=20 else D(0)
     # Session-close zero-risk-free proxy; no intraday annualisation from a few bars.
     sharpe=mean(daily)/vol*D(252).sqrt() if vol>0 else None
-    return {"net_return":result.net_return,"benchmark_net_return":bench.net_return,"excess":result.net_return-bench.net_return,
+    return {"net_return":result.net_return,"benchmark_net_return":bench.net_return,"benchmark_real_cagr":(bench.terminal/bench.initial/inflation_factor)**(1/years)-1 if years>=1 else None,"excess":result.net_return-bench.net_return,
             "real_return":real-1,"real_cagr":real**(1/years)-1 if years>=1 else None,
             "max_drawdown":result.max_drawdown,"zero_rf_sharpe":sharpe,"session_count":len(byday),"trades":len(result.fills),"wins":len(wins),
             "win_rate":D(len(wins))/D(len(result.fills)) if result.fills else None,"average_win":mean(wins) if wins else None,

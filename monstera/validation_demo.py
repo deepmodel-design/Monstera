@@ -48,10 +48,10 @@ def make_folds(h,stock):
         return Fold(stock.candles[i-2].evidence.available_at,stock.candles[i].at,stock.candles[j].at)
     return (fold(warm,mid-2),fold(mid,n-1))
 
-def run():
+def run(horizons=tuple(Horizon),archive_root=None):
     report=[]
     rights={"fixture":Rights("fixture","synthetic",frozenset(Use),True)}
-    for h in Horizon:
+    for h in horizons:
         a,b=histories(h);folds=make_folds(h,a)
         tape=Tape(a.candles,a.expected_times,(),True);bt=Tape(b.candles,b.expected_times,(),True)
         el={(c.isin,c.evidence.available_at):Eligibility(c.isin,c.evidence.available_at,True,D(70000000),D(80000000),"Fictional sector",c.evidence) for c in a.candles}
@@ -72,7 +72,13 @@ def run():
                 if i==0 and independent:
                     cal=calibrate(p.id,h,model.model_id,independent,folds[1].train_cutoff)
                 cr=calibration_report(cal,independent) if i==1 and cal else {"count":0,"brier":None,"reference_brier":None,"ece":None}
-                detail.append({"fold":i+1,"start":res.start,"end":res.end,"training_samples":model.samples,"last_training_label":model.trained_until,
+                series=[(res.start,res.initial)]+[(m.at,m.equity) for m in res.marks]
+                step=max(1,len(series)//40)
+                sampled=tuple(series[::step]+([] if (len(series)-1)%step==0 else series[-1:]))
+                if archive_root is not None:
+                    from .ledger import PaperArchive
+                    PaperArchive(archive_root,p.id).append_result(res)
+                detail.append({"initial":res.initial,"terminal":res.terminal,"series":sampled,"open_positions":[],"fold":i+1,"start":res.start,"end":res.end,"training_samples":model.samples,"last_training_label":model.trained_until,
                     "result":m,"benchmark":ben,"calibration":cr,"rejections":len(res.rejections),"ledger_digest":digest(res)})
             last=detail[-1]["result"];cr=detail[-1]["calibration"]
             stage,reasons=readiness(p,h,ReadinessEvidence(True,False,False,False,False,True,

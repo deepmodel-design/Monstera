@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monstera | Research Control Room</title>
+<link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="logo" aria-hidden="true">M</span><div><strong>monstera<span class="accent">.</span></strong><small>RESEARCH CONTROL ROOM</small></div></div><div class="top-status"><span class="badge warn"><span class="dot"></span> OFFLINE FIXTURES</span><span class="badge locked">REAL ALERTS LOCKED</span><span class="version">v2.6.0</span></div></header>
+<div class="shell">
+<aside class="sidebar"><p class="eyebrow">WORKSPACE</p><nav aria-label="Workspace">
+<button class="nav selected" data-page="arena"><span>01</span> Competitor arena</button>
+<button class="nav" data-page="workflow"><span>02</span> Agent workflow</button>
+<button class="nav" data-page="ideas"><span>03</span> Research ideas</button>
+<button class="nav" data-page="portfolio"><span>04</span> Actual portfolio</button>
+<button class="nav" data-page="validation"><span>05</span> Validation &amp; controls</button>
+</nav><div class="sidebar-bottom"><span class="status-label"><i class="dot"></i> Private local workspace</span><p>No connection to a broker. No remote data or order capability.</p></div></aside>
+<main>
+<div id="error" role="alert" class="error hidden"></div>
+<section id="arena" class="page">
+<div class="heading"><div><p class="eyebrow">01 / COMPETITOR ARENA</p><h1>Five philosophies.<br><span class="accent">One playing field.</span></h1><p class="sub">Independent profiles, equal virtual capital, matched benchmark dates.</p></div><div class="filters"><label>Time frame<select id="arena-horizon"><option value="intraday">Intraday</option><option value="swing">Swing</option><option value="short_term" selected>Short term</option><option value="long_term">Long term</option></select></label><label>Fold<select id="fold"><option value="2">Holdout 2</option><option value="1">Earlier fold 1</option></select></label></div></div>
+<div class="notice"><strong>Research sandbox.</strong> <span id="arena-notice">Loading fictional walk-forward results…</span></div>
+<div id="arena-meta" class="meta-strip"></div>
+<div class="cards" id="profile-cards" aria-live="polite"></div>
+<div class="panel chart-panel"><div class="panel-head"><div><p class="eyebrow">MATCHED HISTORICAL FOLD</p><h2>Equity trajectory</h2></div><span class="badge muted">SYNTHETIC INR</span></div><div id="chart-key" class="legend"></div><div id="chart" class="chart" aria-label="Equity trajectory chart"></div></div>
+<div class="panel"><div class="panel-head"><div><p class="eyebrow">COMPETITIVE EVIDENCE</p><h2>Performance comparison</h2></div><span class="badge muted">NOT READY</span></div><div class="scroll"><table><thead><tr><th>Profile</th><th>Net return</th><th>Real CAGR</th><th>Max fall</th><th>Trades</th><th>Win rate</th><th>Avg win / loss</th><th>Risk-adjusted rank</th><th>Open</th></tr></thead><tbody id="score-table"></tbody></table></div><p class="fine">Rank uses a zero-risk-free session-close Sharpe proxy when available. Vidura is a fictional fund proxy. Each fold and horizon resets; results cannot be combined as a league NAV.</p></div>
+</section>
+<section id="workflow" class="page hidden">
+<div class="heading"><div><p class="eyebrow">02 / AGENT WORKFLOW</p><h1>See decisions <span class="accent">take shape.</span></h1><p class="sub">Real execution events from the Python engine. No invented live market activity.</p></div><span id="run-status" class="badge muted">IDLE</span></div>
+<div class="panel run-controls"><label>Competitor<select id="run-profile"><option value="bheema">Bheema · Very aggressive</option><option value="arjuna">Arjuna · Aggressive</option><option value="bhisma">Bhisma · Balanced</option><option value="yudhishtir">Yudhishtir · Safe</option></select></label><label>Time frame<select id="run-horizon"><option value="intraday">Intraday</option><option value="swing">Swing</option><option value="short_term" selected>Short term</option><option value="long_term">Long term</option></select></label><button class="primary" id="run">Run fixture agents</button><button class="secondary" id="replay">Archive fixture backtest</button></div>
+<div class="notice" id="run-info">Select a competitor and horizon to examine the workflow. Runs only use fictional evidence.</div>
+<div class="panel"><div class="panel-head"><div><p class="eyebrow">AGENT PIPELINE</p><h2>Decision map <span id="node-progress" class="badge muted">0 / 9 observed</span></h2></div><label class="small-label">Record<select id="run-history"><option value="">No runs yet</option></select></label></div><div id="graph" class="graph"></div><div class="graph-foot">Queued states indicate nodes not yet observed. Every other state is the latest recorded engine event.</div></div>
+<div class="panel"><div class="panel-head"><div><p class="eyebrow">IMMUTABLE EVENT HISTORY</p><h2>Execution log</h2></div><span id="event-count" class="badge muted">0 events</span></div><div class="scroll event-scroll"><table><thead><tr><th>Sequence</th><th>Agent</th><th>Status</th><th>Actual execution time (IST)</th><th>Fixture cutoff (IST)</th><th>Reason / evidence IDs</th></tr></thead><tbody id="event-log"></tbody></table></div></div>
+</section>
+<section id="ideas" class="page hidden">
+<div class="heading"><div><p class="eyebrow">03 / RESEARCH IDEAS</p><h1>Evidence before <span class="accent">action.</span></h1><p class="sub">Research-only proposals and follow-up history, separated by competitor.</p></div><span class="badge locked">TELEGRAM DELIVERY DISABLED</span></div>
+<div class="notice"><strong>Not trade signals.</strong> Fixture ideas have historical dates and expire. Probabilities stay unavailable until valid calibration. No message is sent externally.</div><div id="idea-list" class="idea-list"></div>
+</section>
+<section id="portfolio" class="page hidden">
+<div class="heading"><div><p class="eyebrow">04 / ACTUAL PORTFOLIO</p><h1>Your records.<br><span class="accent">Your decisions.</span></h1><p class="sub">Record completed trades yourself. Nothing here submits or changes an order.</p></div><span class="badge muted">LOCAL ONLY</span></div>
+<div class="notice">No broker reconciliation or current quotes. Actual cash, NAV and unrealized return remain unavailable rather than guessed. Enter previous purchases before their sales.</div>
+<div class="kpi-row" id="actual-kpis"></div><div class="meta-strip" id="actual-split"></div>
+<div class="panel"><div class="panel-head"><h2>Recorded holdings</h2><span class="badge muted">FIFO BASIS</span></div><div class="scroll"><table><thead><tr><th>Symbol / ISIN</th><th>Exchange</th><th>Time frame</th><th>Qty</th><th>Avg basis</th><th>Cost basis</th><th>Market value</th></tr></thead><tbody id="holdings"></tbody></table></div></div>
+<div class="panel"><div class="panel-head"><div><p class="eyebrow">MANUAL RECORD</p><h2>Add a completed fill</h2></div></div><form id="fill-form" class="form-grid"><label>Unique reference<input name="reference" required maxlength="80" placeholder="e.g. contract-note reference"></label><label>ISIN<input name="isin" required pattern="IN[A-Z0-9]{10}" placeholder="IN…"></label><label>Exchange symbol<input name="symbol" required maxlength="30" placeholder="NSE/BSE symbol"></label><label>Venue<select name="exchange"><option>NSE</option><option>BSE</option></select></label><label>Time frame<select name="horizon"><option value="intraday">Intraday</option><option value="swing">Swing</option><option value="short_term">Short term</option><option value="long_term">Long term</option></select></label><label>Completed action<select name="side"><option>BUY</option><option>SELL</option></select></label><label>Execution time (your local time)<input name="at" type="datetime-local" required></label><label>Quantity<input name="qty" type="number" min="1" step="1" required></label><label>Actual price (₹)<input name="price" type="number" min=".01" step=".01" required></label><label>Actual charges (₹)<input name="fees" type="number" min="0" step=".01" required></label><label class="confirm-line"><input name="confirmed" type="checkbox" required> I am recording an already completed transaction.</label><button class="primary" type="submit">Save record locally</button></form></div>
+<div class="panel"><div class="panel-head"><h2>Append-only manual history</h2></div><div class="scroll"><table><thead><tr><th>Sequence</th><th>Type</th><th>Reference</th><th>Details</th></tr></thead><tbody id="actual-history"></tbody></table></div><form id="void-form" class="inline-form"><label>Correct reference<input name="reference" required placeholder="Existing reference"></label><label>Reason<input name="reason" required maxlength="250" placeholder="Reason for void"></label><button class="secondary">Append correction</button></form><p class="fine">Corrections void a record through a new audit event. History is never deleted.</p></div>
+</section>
+<section id="validation" class="page hidden">
+<div class="heading"><div><p class="eyebrow">05 / VALIDATION & CONTROLS</p><h1>Trust is <span class="accent">earned.</span></h1><p class="sub">Every gate stays closed until real evidence, permissions and owner-approved thresholds exist.</p></div><span class="badge locked">NOT READY</span></div>
+<div class="grid-two"><div class="panel"><p class="eyebrow">GLOBAL SAFETY</p><h2>Control room</h2><div class="control"><div><strong>Real signal kill switch</strong><p>Locked on; no live market feed or messaging.</p></div><span class="badge locked">ON</span></div><div class="control"><div><strong>Synthetic workspace</strong><p>Pause new fixture work and stop agent processing.</p></div><button class="secondary" id="pause">Pause demo</button></div><div id="horizon-controls"></div></div><div class="panel"><p class="eyebrow">BLOCKERS</p><h2>Activation checklist</h2><ul class="checklist"><li>Authorized historical and live data rights</li><li>Point-in-time coverage and real cost schedules</li><li>Frozen unseen test beating Vidura within limits</li><li>Reliable calibrated target-before-stop probability</li><li>Three months or more prospective paper observation</li><li>Owner capital, limits, employer clearance and recipient</li></ul></div></div>
+<div class="panel"><div class="panel-head"><h2>Profile validation</h2><span class="badge muted">FIXTURE RESULTS</span></div><div id="validation-cards"></div></div>
+</section>
+<footer>MONSTERA · Signals-only research software · Private local data · No return promises</footer>
+</main></div>
+</body></html>

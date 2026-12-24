@@ -33,6 +33,48 @@ test_vidura_no_active_run (test_agents.AgentTests.test_vidura_no_active_run) ...
 test_vidura_no_training (test_agents.AgentTests.test_vidura_no_training) ... ok
 test_workflow_all_nine (test_agents.AgentTests.test_workflow_all_nine) ... ok
 test_wrong_interval (test_agents.AgentTests.test_wrong_interval) ... ok
+test_alert_fields (test_dashboard.AlertTests.test_alert_fields) ... ok
+test_cross_profile (test_dashboard.AlertTests.test_cross_profile) ... ok
+test_expiry_and_dedupe (test_dashboard.AlertTests.test_expiry_and_dedupe) ... ok
+test_followup_quote (test_dashboard.AlertTests.test_followup_quote) ... ok
+test_missing_gate (test_dashboard.AlertTests.test_missing_gate) ... ok
+test_no_delivery (test_dashboard.AlertTests.test_no_delivery) ... ok
+test_preview (test_dashboard.AlertTests.test_preview) ... ok
+test_rejected_no_alert (test_dashboard.AlertTests.test_rejected_no_alert) ... ok
+test_unverified_quote (test_dashboard.AlertTests.test_unverified_quote) ... ok
+test_csrf_origin (test_dashboard.HttpTests.test_csrf_origin) ... ok
+test_host_rebinding_rejected (test_dashboard.HttpTests.test_host_rebinding_rejected) ... ok
+test_manual_record_http (test_dashboard.HttpTests.test_manual_record_http) ... ok
+test_real_delivery_path_absent (test_dashboard.HttpTests.test_real_delivery_path_absent) ... ok
+test_requires_auth (test_dashboard.HttpTests.test_requires_auth) ... ok
+test_static_and_headers (test_dashboard.HttpTests.test_static_and_headers) ... ok
+test_stream_real_events (test_dashboard.HttpTests.test_stream_real_events) ... ok
+test_append_historical_purchase (test_dashboard.LedgerTests.test_append_historical_purchase) ... ok
+test_duplicate (test_dashboard.LedgerTests.test_duplicate) ... ok
+test_empty_unknown_cash (test_dashboard.LedgerTests.test_empty_unknown_cash) ... ok
+test_fifo (test_dashboard.LedgerTests.test_fifo) ... ok
+test_future_reject (test_dashboard.LedgerTests.test_future_reject) ... ok
+test_horizon_after_flat (test_dashboard.LedgerTests.test_horizon_after_flat) ... ok
+test_horizon_split (test_dashboard.LedgerTests.test_horizon_split) ... ok
+test_invalid_qty (test_dashboard.LedgerTests.test_invalid_qty) ... ok
+test_invalid_schema (test_dashboard.LedgerTests.test_invalid_schema) ... ok
+test_manual_cost (test_dashboard.LedgerTests.test_manual_cost) ... ok
+test_no_migration (test_dashboard.LedgerTests.test_no_migration) ... ok
+test_oversell (test_dashboard.LedgerTests.test_oversell) ... ok
+test_paper_archive_separate (test_dashboard.LedgerTests.test_paper_archive_separate) ... ok
+test_short_prohibited (test_dashboard.LedgerTests.test_short_prohibited) ... ok
+test_void_never_deletes (test_dashboard.LedgerTests.test_void_never_deletes) ... ok
+test_void_would_oversell (test_dashboard.LedgerTests.test_void_would_oversell) ... ok
+test_actual_horizon_never_enabled (test_dashboard.WorkspaceTests.test_actual_horizon_never_enabled) ... ok
+test_bad_scoreboard (test_dashboard.WorkspaceTests.test_bad_scoreboard) ... ok
+test_benchmark_no_agents (test_dashboard.WorkspaceTests.test_benchmark_no_agents) ... ok
+test_comparable_scores (test_dashboard.WorkspaceTests.test_comparable_scores) ... ok
+test_defaults_safety (test_dashboard.WorkspaceTests.test_defaults_safety) ... ok
+test_horizon_block (test_dashboard.WorkspaceTests.test_horizon_block) ... ok
+test_invalid_job_id (test_dashboard.WorkspaceTests.test_invalid_job_id) ... ok
+test_job_archive (test_dashboard.WorkspaceTests.test_job_archive) ... ok
+test_pause_persists (test_dashboard.WorkspaceTests.test_pause_persists) ... ok
+test_replay_archives_all_profiles (test_dashboard.WorkspaceTests.test_replay_archives_all_profiles) ... ok
 test_archive_unverified_uses_receipt (test_evidence.EvidenceTests.test_archive_unverified_uses_receipt) ... ok
 test_archive_verified_original_release (test_evidence.EvidenceTests.test_archive_verified_original_release) ... ok
 test_bad_capex (test_evidence.EvidenceTests.test_bad_capex) ... ok
@@ -248,6 +290,6 @@ test_unresolved_terminal (test_validation.ReplayTests.test_unresolved_terminal) 
 test_zero_bars_reject (test_validation.ReplayTests.test_zero_bars_reject) ... ok
 
 ----------------------------------------------------------------------
-Ran 248 tests in 5.790s
+Ran 290 tests in 11.716s
 
 OK

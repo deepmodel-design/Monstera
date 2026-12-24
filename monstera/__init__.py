@@ -1,2 +1,2 @@
 """Monstera v2 research-only foundation."""
-__version__ = "2.5.0"
+__version__ = "2.6.0"
