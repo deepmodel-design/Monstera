@@ -4,12 +4,13 @@ from .profiles import load_config
 from .demo import run
 from .journal import Journal
 def main():
-    p=argparse.ArgumentParser(description="Monstera v2 Modules 1–4: offline research foundation")
+    p=argparse.ArgumentParser(description="Monstera v2 Modules 1–5: offline research foundation")
     s=p.add_subparsers(dest="command",required=True)
     c=s.add_parser("check-config");c.add_argument("path")
     d=s.add_parser("demo");d.add_argument("--state-dir")
     s.add_parser("universe-demo")
     s.add_parser("agents-demo")
+    s.add_parser("validation-demo")
     e=s.add_parser("evidence-demo");e.add_argument("--manifest",default="fixtures/point_in_time.json")
     v=s.add_parser("verify-journal");v.add_argument("path")
     a=p.parse_args()
@@ -20,6 +21,9 @@ def main():
     elif a.command=="universe-demo":
         from .universe_demo import run as universe_run
         print(json.dumps(json.loads(canonical(universe_run())),indent=2))
+    elif a.command=="validation-demo":
+        from .validation_demo import run as validation_run
+        print(json.dumps(json.loads(canonical(validation_run())),indent=2))
     elif a.command=="agents-demo":
         from .agents_demo import run as agents_run
         print(json.dumps(json.loads(canonical(agents_run())),indent=2))

@@ -1,4 +1,4 @@
-# Monstera v2 — Modules 1–4 (version 2.4.0)
+# Monstera v2 — Modules 1–5 (version 2.5.0)
 
 Signals-only Indian equity research laboratory. This is a new cumulative baseline for the five-profile research architecture. The previous v0.1/v0.2 ZIP packages are superseded prototypes; do not merge them. There is no broker connection, transaction endpoint, order automation, network client, paid service, AI API or real stock data.
 
@@ -14,6 +14,7 @@ Signals-only Indian equity research laboratory. This is a new cumulative baselin
    py -3.13 -m monstera.cli universe-demo
    py -3.13 -m monstera.cli evidence-demo
    py -3.13 -m monstera.cli agents-demo
+   py -3.13 -m monstera.cli validation-demo
    py -3.13 -m monstera.cli demo --state-dir demo_state
    py -3.13 -m monstera.cli verify-journal demo_state/bheema.sqlite3
    ```
@@ -25,7 +26,7 @@ Signals-only Indian equity research laboratory. This is a new cumulative baselin
 
 - Independent profile/strategy identifiers, model namespaces, evidence-report envelopes tagged by profile and idea ID; immutable shared raw evidence only.
 - Separate SQLite files per profile with bound config and start/capital seals, append-only application hash chain, stale writer rejection and cross-profile replay rejection. This is software isolation, not OS/process security or cryptographic attestation of source truth. Subsequent agent/model stores must retain the same boundary.
-- Four active profiles with owner-proposed per-trade/stock/drawdown values. Sector, count, daily/weekly/aggregate risk caps and allocation are proposed, configurable, and unconfirmed in default config. Vidura is passive; the actual fund-NAV benchmark calculations arrive in Module 5.
+- Four active profiles with owner-proposed per-trade/stock/drawdown values. Sector, count, daily/weekly/aggregate risk caps and allocation are proposed, configurable, and unconfirmed in default config. Vidura is passive; the fixture-only total-return benchmark is implemented in Module 5; real fund NAV remains pending.
 - Equal virtual initial capital/start. No actual capital is assumed, intraday and other real-money permissions start off. All live alert delivery is permanently unavailable in this module. Synthetic sizing only when fixture config explicitly enables hypothetical risk and horizon; default configuration has kill switch on and no capital.
 - Valuation snapshots are typed contracts (not filled trades). Session/day/week loss and peak drawdown use portfolio NAV, with IST calendar dates; day/week boundaries roll from the preceding verified mark. Locks remain through recovery within the day/week, and drawdown lock persists across restart and requires recorded review after recovery below the limit. No resetting historical high-water. Actual exchange sessions, gap coverage, and verified valuation/fill inputs belong to later modules. Maximum loss is a suspension threshold, not a guaranteed loss cap: prices can gap.
 - Per-entry hypothetical size uses worst entry, round-trip costs, 2% stop gap stress, cash, single-stock/sector/position-count, horizon budget, aggregate risk and strict <1% average turnover. Six-month median turnover ₹5 crore is the proposed floor; module 2 will calculate it from historical sessions, not trust arbitrary live data. No NSE non-EQ or unapproved BSE series, and no unknown restrictions/ineligible stock. No leverage/F&O/averaging down; averaging up and exit sizing correctly deferred pending holdings/cost basis. An open position cannot be moved to another horizon. A future actual ledger must enforce that across trade lifecycle.
@@ -50,7 +51,7 @@ This is not a real-capital recommendation. Illustrative allocations in demo: 0% 
 2. **Completed for offline fixtures:** historical instrument master, restrictions, exchange calendars, six-month liquidity, mock read-only Kite adapter and explicit coverage failure.
 3. **Completed for offline fixtures:** point-in-time fundamentals, filings, macro, news with revisions, provenance and strict normalized fixture ingestion.
 4. **Completed for offline fixtures:** independent profile agents, numerical ridge baselines, regime classification and genuine journaled workflow events.
-5. Walk-forward 10+ year long horizon historical data, delisted companies, costs, slippage, delays, taxes, corporate actions; net Vidura benchmark, calibration, unseen data model replacement and ablation.
+5. **Completed for offline fixtures:** walk-forward replay engine, corporate actions and delisting payoff, dated costs, Vidura proxy, probability calibration, paired comparison and blocked readiness. Real 10+ year licensed history and full-agent validation remain pending.
 6. Separate paper holdings and actual manual records, benchmark scoreboard, fields/follow-up alerts, polished private GUI with live workflow visualization and rights-checked Telegram outbox.
 7. Prospective paper runner 3+ months, kill switch, operational QA and portable infrastructure; live retirement/activation gates. Long-term strategy remains NOT READY until sufficient mature observations.
 
@@ -59,4 +60,4 @@ Rights gate: [Kite WebSocket](https://kite.trade/docs/connect/v3/websocket/) doc
 ## Evidence
 `evidence/test_results.txt` and `evidence/demo.json` are actual offline generated results. Test count includes no live source, network, actual broker or Windows test. The actual environment was Linux Python 3.12; Windows commands are provided but not independently tested on Windows. Test output confirms controls, not strategy performance.
 
-See [Module 2](MODULE_02.md), [Module 3](MODULE_03.md), [Module 4](MODULE_04.md) and [GUI roadmap](docs/GUI_ROADMAP.md). Public repository is code and synthetic fixtures only. Never commit real data, account files, passwords, API tokens or journal databases.
+See [Module 2](MODULE_02.md), [Module 3](MODULE_03.md), [Module 4](MODULE_04.md), [Module 5](MODULE_05.md) and [GUI roadmap](docs/GUI_ROADMAP.md). Public repository is code and synthetic fixtures only. Never commit real data, account files, passwords, API tokens or journal databases.

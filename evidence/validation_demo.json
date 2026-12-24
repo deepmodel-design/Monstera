@@ -1,0 +1,1717 @@
+{
+  "cases": [
+    {
+      "folds": [
+        {
+          "benchmark": {
+            "cost": "30.322336855820090893112",
+            "end": "2003-01-21T09:50:00+00:00",
+            "initial": "1000000",
+            "max_drawdown": "0.0403751363034328293644937040",
+            "notice": "Synthetic total-return proxy, not actual Nifty 500 fund NAV",
+            "source_hash": "30fbb684b8bb8ff9bb20f591b0492b274f8adc0ee5b8d2f4aa67302b4882af58",
+            "start": "2003-01-16T03:45:00+00:00",
+            "tax": "10529.97375422094383519135860",
+            "terminal": "1042119.895016883775340765434"
+          },
+          "calibration": {
+            "brier": null,
+            "count": 0,
+            "ece": null,
+            "reference_brier": null
+          },
+          "end": "2003-01-21T09:50:00+00:00",
+          "fold": 1,
+          "last_training_label": "2003-01-15T09:45:00+00:00",
+          "ledger_digest": "8691fe6457c1cd1e2ddf29f6cc535ee6980cb269b6a94ce6e671d186b2144510",
+          "rejections": 168,
+          "result": {
+            "average_loss": "-408.3299175708464038127097460",
+            "average_win": "342.7359255637384155434808438",
+            "benchmark_net_return": "0.042119895016883775340765434",
+            "cost": "19512.33192995701724725903631",
+            "excess": "-0.042075597120299179918173422",
+            "max_drawdown": "0.0016200539342497015001516209",
+            "net_return": "0.000044297896584595422592012",
+            "real_cagr": null,
+            "real_return": "-0.0005200744484665925626361974",
+            "session_count": 4,
+            "tax": "2643.962854348839205621137937",
+            "trades": 33,
+            "win_rate": "0.5454545454545454545454545455",
+            "wins": 18,
+            "zero_rf_sharpe": null
+          },
+          "start": "2003-01-16T03:45:00+00:00",
+          "training_samples": 89
+        },
+        {
+          "benchmark": {
+            "cost": "32.925234466726892163467",
+            "end": "2003-01-27T09:55:00+00:00",
+            "initial": "1000000",
+            "max_drawdown": "0.0259414937141268147409881630",
+            "notice": "Synthetic total-return proxy, not actual Nifty 500 fund NAV",
+            "source_hash": "17053f5a6abca5b05d9da8cbc8fbdb8ab4859013f2509f02e2888e0fff75027d",
+            "start": "2003-01-22T03:45:00+00:00",
+            "tax": "28451.16865442790715729341520",
+            "terminal": "1113804.674617711628629173661"
+          },
+          "calibration": {
+            "brier": "0.002770083102493074792243767313",
+            "count": 24,
+            "ece": "0.05263157894736842105263157895",
+            "reference_brier": "0.002770083102493074792243767313",
+            "reliability": [
+              [
+                "0.05263157894736842105263157895",
+                24,
+                "0"
+              ]
+            ],
+            "unscored": 0
+          },
+          "end": "2003-01-27T09:55:00+00:00",
+          "fold": 2,
+          "last_training_label": "2003-01-21T09:45:00+00:00",
+          "ledger_digest": "59377b83998660ae59c9e592940df52ab7a18c570fa557d2770c8a4a06146ba8",
+          "rejections": 250,
+          "result": {
+            "average_loss": "-443.2443241134162025216843844",
+            "average_win": "352.0859718316370451917138201",
+            "benchmark_net_return": "0.113804674617711628629173661",
+            "cost": "28350.29035019830202247659490",
+            "excess": "-0.1144018144805842219096661579",
+            "max_drawdown": "0.0020859715850067189651315017",
+            "net_return": "-0.0005971398628725932804924969",
+            "real_cagr": null,
+            "real_return": "-0.0011615228851239545918397106",
+            "session_count": 4,
+            "tax": "3923.243686123955646421953995",
+            "trades": 48,
+            "win_rate": "0.5416666666666666666666666667",
+            "wins": 26,
+            "zero_rf_sharpe": null
+          },
+          "start": "2003-01-22T03:45:00+00:00",
+          "training_samples": 135
+        }
+      ],
+      "horizon": "intraday",
+      "profile": "bheema",
+      "reasons": [
+        "synthetic data",
+        "rights/data/cost/holdout evidence missing",
+        "does not beat Vidura",
+        "insufficient probability calibration",
+        "prospective paper period incomplete",
+        "owner validation criteria not approved",
+        "activation unavailable until authenticated final integration"
+      ],
+      "stage": "NOT_READY"
+    },
+    {
+      "folds": [
+        {
+          "benchmark": {
+            "cost": "30.322336855820090893112",
+            "end": "2003-01-21T09:50:00+00:00",
+            "initial": "1000000",
+            "max_drawdown": "0.0403751363034328293644937040",
+            "notice": "Synthetic total-return proxy, not actual Nifty 500 fund NAV",
+            "source_hash": "30fbb684b8bb8ff9bb20f591b0492b274f8adc0ee5b8d2f4aa67302b4882af58",
+            "start": "2003-01-16T03:45:00+00:00",
+            "tax": "10529.97375422094383519135860",
+            "terminal": "1042119.895016883775340765434"
+          },
+          "calibration": {
+            "brier": null,
+            "count": 0,
+            "ece": null,
+            "reference_brier": null
+          },
+          "end": "2003-01-21T09:50:00+00:00",
+          "fold": 1,
+          "last_training_label": "2003-01-15T09:45:00+00:00",
+          "ledger_digest": "b9b880b83a0bf1eba39e992a7cfc52f2af88f12df8594ccb1983bd5b6f797d9e",
+          "rejections": 163,
+          "result": {
+            "average_loss": "-306.041406806522539688142255",
+            "average_win": "242.0368994295406877547057825",
+            "benchmark_net_return": "0.042119895016883775340765434",
+            "cost": "14181.25186000770496987012021",
+            "excess": "-0.0425958888286794217442575701",
+            "max_drawdown": "0.0012160155761330308927678461",
+            "net_return": "-0.0004759938117956464034921361",
+            "real_cagr": null,
+            "real_return": "-0.0010400725316022458622140923",
+            "session_count": 4,
+            "tax": "1763.411695843796439355713558",
+            "trades": 32,
+            "win_rate": "0.53125",
+            "wins": 17,
+            "zero_rf_sharpe": null
+          },
+          "start": "2003-01-16T03:45:00+00:00",
+          "training_samples": 89
+        },
+        {
+          "benchmark": {
+            "cost": "32.925234466726892163467",
+            "end": "2003-01-27T09:55:00+00:00",
+            "initial": "1000000",
+            "max_drawdown": "0.0259414937141268147409881630",
+            "notice": "Synthetic total-return proxy, not actual Nifty 500 fund NAV",
+            "source_hash": "17053f5a6abca5b05d9da8cbc8fbdb8ab4859013f2509f02e2888e0fff75027d",
+            "start": "2003-01-22T03:45:00+00:00",
+            "tax": "28451.16865442790715729341520",
+            "terminal": "1113804.674617711628629173661"
+          },
+          "calibration": {
+            "brier": "0.003086419753086419753086419754",
+            "count": 24,
+            "ece": "0.05555555555555555555555555556",
+            "reference_brier": "0.003086419753086419753086419754",
+            "reliability": [
+              [
+                "0.05555555555555555555555555556",
+                24,
+                "0"
+              ]
+            ],
+            "unscored": 0
+          },
+          "end": "2003-01-27T09:55:00+00:00",
+          "fold": 2,
+          "last_training_label": "2003-01-21T09:45:00+00:00",
+          "ledger_digest": "56f2f51049657657bf3cec1dc2909d88e3d84878be86ebe9d962e462b76e8305",
+          "rejections": 250,
+          "result": {
+            "average_loss": "-332.4361565194241313548371354",
+            "average_win": "264.0899626484564234143591287",
+            "benchmark_net_return": "0.113804674617711628629173661",
+            "cost": "21263.74618131767424438961584",
+            "excess": "-0.1142519310322790925102067403",
+            "max_drawdown": "0.0015637164839112306068002748",
+            "net_return": "-0.0004472564145674638810330793",
+            "real_cagr": null,
+            "real_return": "-0.0010117240790356068192019302",
+            "session_count": 4,
+            "tax": "2942.716726654228718045716006",
+            "trades": 48,
+            "win_rate": "0.5416666666666666666666666667",
+            "wins": 26,
+            "zero_rf_sharpe": null
+          },
+          "start": "2003-01-22T03:45:00+00:00",
+          "training_samples": 135
+        }
+      ],
+      "horizon": "intraday",
+      "profile": "arjuna",
+      "reasons": [
+        "synthetic data",
+        "rights/data/cost/holdout evidence missing",
+        "does not beat Vidura",
+        "insufficient probability calibration",
+        "prospective paper period incomplete",
+        "owner validation criteria not approved",
+        "activation unavailable until authenticated final integration"
+      ],
+      "stage": "NOT_READY"
+    },
+    {
+      "folds": [
+        {
+          "benchmark": {
+            "cost": "30.322336855820090893112",
+            "end": "2003-01-21T09:50:00+00:00",
+            "initial": "1000000",
+            "max_drawdown": "0.0403751363034328293644937040",
+            "notice": "Synthetic total-return proxy, not actual Nifty 500 fund NAV",
+            "source_hash": "30fbb684b8bb8ff9bb20f591b0492b274f8adc0ee5b8d2f4aa67302b4882af58",
+            "start": "2003-01-16T03:45:00+00:00",
+            "tax": "10529.97375422094383519135860",
+            "terminal": "1042119.895016883775340765434"
+          },
+          "calibration": {
+            "brier": null,
+            "count": 0,
+            "ece": null,
+            "reference_brier": null
+          },
+          "end": "2003-01-21T09:50:00+00:00",
+          "fold": 1,
+          "last_training_label": "2003-01-15T09:45:00+00:00",
+          "ledger_digest": "257aa4d1ab6dd754750a3a78d23dc73554710c0c9867339bcd9cc29711d7512f",
+          "rejections": 165,
+          "result": {
+            "average_loss": "-217.3664668986012038600613773",
+            "average_win": "187.4020805302607874838996105",
+            "benchmark_net_return": "0.042119895016883775340765434",
+            "cost": "9456.013059090391425334582300",
+            "excess": "-0.0421945566513483600114400608",
+            "max_drawdown": "0.0007404027282852526307954642",
+            "net_return": "-0.0000746616344645846706746268",
+            "real_cagr": null,
+            "real_return": "-0.0006389668450201851833173922",
+            "session_count": 4,
+            "tax": "1365.358015291900023096982878",
+            "trades": 32,
+            "win_rate": "0.53125",
+            "wins": 17,
+            "zero_rf_sharpe": null
+          },
+          "start": "2003-01-16T03:45:00+00:00",
+          "training_samples": 89
+        },
+        {
+          "benchmark": {
+            "cost": "32.925234466726892163467",
+            "end": "2003-01-27T09:55:00+00:00",
+            "initial": "1000000",
+            "max_drawdown": "0.0259414937141268147409881630",
+            "notice": "Synthetic total-return proxy, not actual Nifty 500 fund NAV",
+            "source_hash": "17053f5a6abca5b05d9da8cbc8fbdb8ab4859013f2509f02e2888e0fff75027d",
+            "start": "2003-01-22T03:45:00+00:00",
+            "tax": "28451.16865442790715729341520",
+            "terminal": "1113804.674617711628629173661"
+          },
+          "calibration": {
+            "brier": "0.003086419753086419753086419754",
+            "count": 24,
+            "ece": "0.05555555555555555555555555556",
+            "reference_brier": "0.003086419753086419753086419754",
+            "reliability": [
+              [
+                "0.05555555555555555555555555556",
+                24,
+                "0"
+              ]
+            ],
+            "unscored": 0
+          },
+          "end": "2003-01-27T09:55:00+00:00",
+          "fold": 2,
+          "last_training_label": "2003-01-21T09:45:00+00:00",
+          "ledger_digest": "2387f1cf7ef49e41a4cb0d6009e1f34e34bbe0b682bb132dc34cecc76b7e08b7",
+          "rejections": 250,
+          "result": {
+            "average_loss": "-221.5193662155811802249639829",
+            "average_win": "176.0512581790239791084775178",
+            "benchmark_net_return": "0.113804674617711628629173661",
+            "cost": "14173.59946038551624792837146",
+            "excess": "-0.1141007679617997911373024535",
+            "max_drawdown": "0.0010417197235010333483471679",
+            "net_return": "-0.0002960933440881625081287925",
+            "real_cagr": null,
+            "real_return": "-0.0008606463734016273796219560",
+            "session_count": 4,
+            "tax": "1961.714019709124338637320913",
+            "trades": 48,
+            "win_rate": "0.5416666666666666666666666667",
+            "wins": 26,
+            "zero_rf_sharpe": null
+          },
+          "start": "2003-01-22T03:45:00+00:00",
+          "training_samples": 135
+        }
+      ],
+      "horizon": "intraday",
+      "profile": "bhisma",
+      "reasons": [
+        "synthetic data",
+        "rights/data/cost/holdout evidence missing",
+        "does not beat Vidura",
+        "insufficient probability calibration",
+        "prospective paper period incomplete",
+        "owner validation criteria not approved",
+        "activation unavailable until authenticated final integration"
+      ],
+      "stage": "NOT_READY"
+    },
+    {
+      "folds": [
+        {
+          "benchmark": {
+            "cost": "30.322336855820090893112",
+            "end": "2003-01-21T09:50:00+00:00",
+            "initial": "1000000",
+            "max_drawdown": "0.0403751363034328293644937040",
+            "notice": "Synthetic total-return proxy, not actual Nifty 500 fund NAV",
+            "source_hash": "30fbb684b8bb8ff9bb20f591b0492b274f8adc0ee5b8d2f4aa67302b4882af58",
+            "start": "2003-01-16T03:45:00+00:00",
+            "tax": "10529.97375422094383519135860",
+            "terminal": "1042119.895016883775340765434"
+          },
+          "calibration": {
+            "brier": null,
+            "count": 0,
+            "ece": null,
+            "reference_brier": null
+          },
+          "end": "2003-01-21T09:50:00+00:00",
+          "fold": 1,
+          "last_training_label": "2003-01-15T09:45:00+00:00",
+          "ledger_digest": "857a2e59795f9749bad79eca026de10b4f390b9960deb3ff3a39bece1d57769e",
+          "rejections": 171,
+          "result": {
+            "average_loss": "-332.7344673562830007138779782",
+            "average_win": "118.3788671887763131495025394",
+            "benchmark_net_return": "0.042119895016883775340765434",
+            "cost": "8632.970611090423612920408816",
+            "excess": "-0.0479747026240365937212074604",
+            "max_drawdown": "0.0060541335809578839890701385",
+            "net_return": "-0.0058548076071528183804420264",
+            "real_cagr": null,
+            "real_return": "-0.0064158508076712579387136636",
+            "session_count": 4,
+            "tax": "913.2084040277029871533053036",
+            "trades": 42,
+            "win_rate": "0.4285714285714285714285714286",
+            "wins": 18,
+            "zero_rf_sharpe": null
+          },
+          "start": "2003-01-16T03:45:00+00:00",
+          "training_samples": 89
+        },
+        {
+          "benchmark": {
+            "cost": "32.925234466726892163467",
+            "end": "2003-01-27T09:55:00+00:00",
+            "initial": "1000000",
+            "max_drawdown": "0.0259414937141268147409881630",
+            "notice": "Synthetic total-return proxy, not actual Nifty 500 fund NAV",
+            "source_hash": "17053f5a6abca5b05d9da8cbc8fbdb8ab4859013f2509f02e2888e0fff75027d",
+            "start": "2003-01-22T03:45:00+00:00",
+            "tax": "28451.16865442790715729341520",
+            "terminal": "1113804.674617711628629173661"
+          },
+          "calibration": {
+            "brier": "0.001371742112482853223593964335",
+            "count": 24,
+            "ece": "0.03703703703703703703703703704",
+            "reference_brier": "0.001371742112482853223593964335",
+            "reliability": [
+              [
+                "0.03703703703703703703703703704",
+                24,
+                "0"
+              ]
+            ],
+            "unscored": 0
+          },
+          "end": "2003-01-27T09:55:00+00:00",
+          "fold": 2,
+          "last_training_label": "2003-01-21T09:45:00+00:00",
+          "ledger_digest": "93db961456c6c111d0b20bac2eb36a6ce5d2248392e5b980f525c2ec6d72cc1b",
+          "rejections": 250,
+          "result": {
+            "average_loss": "-155.0287449070197079939455284",
+            "average_win": "123.2314909894560195582620850",
+            "benchmark_net_return": "0.113804674617711628629173661",
+            "cost": "9919.643465300057007098171376",
+            "excess": "-0.1140112882399402056965256485",
+            "max_drawdown": "0.0007295955799106280191799102",
+            "net_return": "-0.0002066136222285770673519875",
+            "real_cagr": null,
+            "real_return": "-0.0007712171825519756054794524",
+            "session_count": 4,
+            "tax": "1373.150899596795646506348946",
+            "trades": 48,
+            "win_rate": "0.5416666666666666666666666667",
+            "wins": 26,
+            "zero_rf_sharpe": null
+          },
+          "start": "2003-01-22T03:45:00+00:00",
+          "training_samples": 135
+        }
+      ],
+      "horizon": "intraday",
+      "profile": "yudhishtir",
+      "reasons": [
+        "synthetic data",
+        "rights/data/cost/holdout evidence missing",
+        "does not beat Vidura",
+        "insufficient probability calibration",
+        "prospective paper period incomplete",
+        "owner validation criteria not approved",
+        "activation unavailable until authenticated final integration"
+      ],
+      "stage": "NOT_READY"
+    },
+    {
+      "folds": [
+        {
+          "benchmark": {
+            "cost": "1108.005442413299627996421",
+            "end": "2004-03-18T03:45:00+00:00",
+            "initial": "1000000",
+            "max_drawdown": "0.0172460105743606312300955102",
+            "notice": "Synthetic total-return proxy, not actual Nifty 500 fund NAV",
+            "source_hash": "7c9f1f2e6914c1743ba4eb81d299078a9a92e1d2d2a5ec379920d5826d93e77e",
+            "start": "2003-09-15T03:45:00+00:00",
+            "tax": "18187.30577604804295103745240",
+            "terminal": "1072749.223104192171804149810"
+          },
+          "calibration": {
+            "brier": null,
+            "count": 0,
+            "ece": null,
+            "reference_brier": null
+          },
+          "end": "2004-03-18T03:45:00+00:00",
+          "fold": 1,
+          "last_training_label": "2003-09-01T10:00:00+00:00",
+          "ledger_digest": "fc34e10090e73068ab1543bc7544617b2f91df7d6a5c5d5406aeda6f65a1e376",
+          "rejections": 119,
+          "result": {
+            "average_loss": "-371.399201273552069918477179",
+            "average_win": "1220.063076301636801752081543",
+            "benchmark_net_return": "0.07274922310419217180414981",
+            "cost": "8580.487281480000741909629325",
+            "excess": "-0.057259802313544445451291225",
+            "max_drawdown": "0.0013171229212673887073835851",
+            "net_return": "0.015489420790647726352858585",
+            "real_cagr": null,
+            "real_return": "-0.0044981601856644328713192578",
+            "session_count": 134,
+            "tax": "3965.204997980319605694265017",
+            "trades": 14,
+            "win_rate": "0.9285714285714285714285714286",
+            "wins": 13,
+            "zero_rf_sharpe": "5.626656828569985655417399295"
+          },
+          "start": "2003-09-15T03:45:00+00:00",
+          "training_samples": 15
+        },
+        {
+          "benchmark": {
+            "cost": "1118.063963973013082010928",
+            "end": "2004-09-24T03:45:00+00:00",
+            "initial": "1000000",
+            "max_drawdown": "0.0173394026197416650906422229",
+            "notice": "Synthetic total-return proxy, not actual Nifty 500 fund NAV",
+            "source_hash": "29483eaef2cafa67f259a45c9b5fe4953e6fdabe5d8fbb1b583da44955afc44a",
+            "start": "2004-03-22T03:45:00+00:00",
+            "tax": "18985.37820244277815014005300",
+            "terminal": "1075941.512809771112600560212"
+          },
+          "calibration": {
+            "brier": null,
+            "count": 0,
+            "ece": null,
+            "reference_brier": null,
+            "reliability": [],
+            "unscored": 7
+          },
+          "end": "2004-09-24T03:45:00+00:00",
+          "fold": 2,
+          "last_training_label": "2004-03-15T10:00:00+00:00",
+          "ledger_digest": "a1ef26da825601c8c2ffe0e953814267272550568cc8d982b2e0ec8211cabcdf",
+          "rejections": 120,
+          "result": {
+            "average_loss": null,
+            "average_win": "1149.761030875932479269870631",
+            "benchmark_net_return": "0.075941512809771112600560212",
+            "cost": "8579.036637820481403152520364",
+            "excess": "-0.059844858377508057890782024",
+            "max_drawdown": "0.0013172164071925299515145368",
+            "net_return": "0.016096654432263054709778188",
+            "real_cagr": null,
+            "real_return": "-0.0040099074242943743255762667",
+            "session_count": 135,
+            "tax": "4024.163608065763677444547210",
+            "trades": 14,
+            "win_rate": "1",
+            "wins": 14,
+            "zero_rf_sharpe": "6.070998351754984035463069035"
+          },
+          "start": "2004-03-22T03:45:00+00:00",
+          "training_samples": 29
+        }
+      ],
+      "horizon": "swing",
+      "profile": "bheema",
+      "reasons": [
+        "synthetic data",
+        "rights/data/cost/holdout evidence missing",
+        "does not beat Vidura",
+        "insufficient probability calibration",
+        "prospective paper period incomplete",
+        "owner validation criteria not approved",
+        "activation unavailable until authenticated final integration"
+      ],
+      "stage": "NOT_READY"
+    },
+    {
+      "folds": [
+        {
+          "benchmark": {
+            "cost": "1108.005442413299627996421",
+            "end": "2004-03-18T03:45:00+00:00",
+            "initial": "1000000",
+            "max_drawdown": "0.0172460105743606312300955102",
+            "notice": "Synthetic total-return proxy, not actual Nifty 500 fund NAV",
+            "source_hash": "7c9f1f2e6914c1743ba4eb81d299078a9a92e1d2d2a5ec379920d5826d93e77e",
+            "start": "2003-09-15T03:45:00+00:00",
+            "tax": "18187.30577604804295103745240",
+            "terminal": "1072749.223104192171804149810"
+          },
+          "calibration": {
+            "brier": null,
+            "count": 0,
+            "ece": null,
+            "reference_brier": null
+          },
+          "end": "2004-03-18T03:45:00+00:00",
+          "fold": 1,
+          "last_training_label": "2003-09-01T10:00:00+00:00",
+          "ledger_digest": "ff9f4dff57c6cebe10df9194db7a69ee8f660560f5561a1e957446faaa648026",
+          "rejections": 119,
+          "result": {
+            "average_loss": "-281.2197882642071056839373705",
+            "average_win": "910.1547855399041325871112807",
+            "benchmark_net_return": "0.07274922310419217180414981",
+            "cost": "6473.886208515478671181657340",
+            "excess": "-0.06119843068043762518620130",
+            "max_drawdown": "0.0009911682585260779617397210",
+            "net_return": "0.01155079242375454661794851",
+            "real_cagr": null,
+            "real_return": "-0.0083592656834787951563228097",
+            "session_count": 134,
+            "tax": "2958.003053004688430908111664",
+            "trades": 14,
+            "win_rate": "0.9285714285714285714285714286",
+            "wins": 13,
+            "zero_rf_sharpe": "5.590364273799773494678536681"
+          },
+          "start": "2003-09-15T03:45:00+00:00",
+          "training_samples": 15
+        },
+        {
+          "benchmark": {
+            "cost": "1118.063963973013082010928",
+            "end": "2004-09-24T03:45:00+00:00",
+            "initial": "1000000",
+            "max_drawdown": "0.0173394026197416650906422229",
+            "notice": "Synthetic total-return proxy, not actual Nifty 500 fund NAV",
+            "source_hash": "29483eaef2cafa67f259a45c9b5fe4953e6fdabe5d8fbb1b583da44955afc44a",
+            "start": "2004-03-22T03:45:00+00:00",
+            "tax": "18985.37820244277815014005300",
+            "terminal": "1075941.512809771112600560212"
+          },
+          "calibration": {
+            "brier": null,
+            "count": 0,
+            "ece": null,
+            "reference_brier": null,
+            "reliability": [],
+            "unscored": 7
+          },
+          "end": "2004-09-24T03:45:00+00:00",
+          "fold": 2,
+          "last_training_label": "2004-03-15T10:00:00+00:00",
+          "ledger_digest": "df013232d4402584640844291d2c4fc62cf79247e0c4779098c73aadfdb45651",
+          "rejections": 120,
+          "result": {
+            "average_loss": null,
+            "average_win": "857.6018763212738531634681862",
+            "benchmark_net_return": "0.075941512809771112600560212",
+            "cost": "6473.840028596907434279083143",
+            "excess": "-0.063935086541273278656271657",
+            "max_drawdown": "0.0009908173399997466973087281",
+            "net_return": "0.012006426268497833944288555",
+            "real_cagr": null,
+            "real_return": "-0.0080191979870711044956836674",
+            "session_count": 135,
+            "tax": "3001.606567124458486072138650",
+            "trades": 14,
+            "win_rate": "1",
+            "wins": 14,
+            "zero_rf_sharpe": "6.033316257721684017338642414"
+          },
+          "start": "2004-03-22T03:45:00+00:00",
+          "training_samples": 29
+        }
+      ],
+      "horizon": "swing",
+      "profile": "arjuna",
+      "reasons": [
+        "synthetic data",
+        "rights/data/cost/holdout evidence missing",
+        "does not beat Vidura",
+        "insufficient probability calibration",
+        "prospective paper period incomplete",
+        "owner validation criteria not approved",
+        "activation unavailable until authenticated final integration"
+      ],
+      "stage": "NOT_READY"
+    },
+    {
+      "folds": [
+        {
+          "benchmark": {
+            "cost": "1108.005442413299627996421",
+            "end": "2004-03-18T03:45:00+00:00",
+            "initial": "1000000",
+            "max_drawdown": "0.0172460105743606312300955102",
+            "notice": "Synthetic total-return proxy, not actual Nifty 500 fund NAV",
+            "source_hash": "7c9f1f2e6914c1743ba4eb81d299078a9a92e1d2d2a5ec379920d5826d93e77e",
+            "start": "2003-09-15T03:45:00+00:00",
+            "tax": "18187.30577604804295103745240",
+            "terminal": "1072749.223104192171804149810"
+          },
+          "calibration": {
+            "brier": null,
+            "count": 0,
+            "ece": null,
+            "reference_brier": null
+          },
+          "end": "2004-03-18T03:45:00+00:00",
+          "fold": 1,
+          "last_training_label": "2003-09-01T10:00:00+00:00",
+          "ledger_digest": "7f9f61f2a1c3f824c2865a9243347821ed5112b914cd78e71752f031d21731d7",
+          "rejections": 119,
+          "result": {
+            "average_loss": "-191.8024548014199862175766421",
+            "average_win": "601.4418591326805120788778397",
+            "benchmark_net_return": "0.07274922310419217180414981",
+            "cost": "4376.298930041038587289523834",
+            "excess": "-0.065122281390268745133341975",
+            "max_drawdown": "0.0006647465285053176485245125",
+            "net_return": "0.007626941713923426670807835",
+            "real_cagr": null,
+            "real_return": "-0.0122058843885287661807699079",
+            "session_count": 134,
+            "tax": "1954.686042181211664256352981",
+            "trades": 14,
+            "win_rate": "0.9285714285714285714285714286",
+            "wins": 13,
+            "zero_rf_sharpe": "5.519150103186364729714352397"
+          },
+          "start": "2003-09-15T03:45:00+00:00",
+          "training_samples": 15
+        },
+        {
+          "benchmark": {
+            "cost": "1118.063963973013082010928",
+            "end": "2004-09-24T03:45:00+00:00",
+            "initial": "1000000",
+            "max_drawdown": "0.0173394026197416650906422229",
+            "notice": "Synthetic total-return proxy, not actual Nifty 500 fund NAV",
+            "source_hash": "29483eaef2cafa67f259a45c9b5fe4953e6fdabe5d8fbb1b583da44955afc44a",
+            "start": "2004-03-22T03:45:00+00:00",
+            "tax": "18985.37820244277815014005300",
+            "terminal": "1075941.512809771112600560212"
+          },
+          "calibration": {
+            "brier": null,
+            "count": 0,
+            "ece": null,
+            "reference_brier": null,
+            "reliability": [],
+            "unscored": 7
+          },
+          "end": "2004-09-24T03:45:00+00:00",
+          "fold": 2,
+          "last_training_label": "2004-03-15T10:00:00+00:00",
+          "ledger_digest": "b219666f22b90650e568cb712378347277958a8022de6a5e253eb5614f7c199d",
+          "rejections": 120,
+          "result": {
+            "average_loss": null,
+            "average_win": "566.4729322342392348104466515",
+            "benchmark_net_return": "0.075941512809771112600560212",
+            "cost": "4376.278967105849734590006867",
+            "excess": "-0.068010891758491763313213958",
+            "max_drawdown": "0.0006645151440094621097405310",
+            "net_return": "0.007930621051279349287346254",
+            "real_cagr": null,
+            "real_return": "-0.0120143510051530097852225157",
+            "session_count": 135,
+            "tax": "1982.655262819837321836563281",
+            "trades": 14,
+            "win_rate": "1",
+            "wins": 14,
+            "zero_rf_sharpe": "5.958487914674863232144726872"
+          },
+          "start": "2004-03-22T03:45:00+00:00",
+          "training_samples": 29
+        }
+      ],
+      "horizon": "swing",
+      "profile": "bhisma",
+      "reasons": [
+        "synthetic data",
+        "rights/data/cost/holdout evidence missing",
+        "does not beat Vidura",
+        "insufficient probability calibration",
+        "prospective paper period incomplete",
+        "owner validation criteria not approved",
+        "activation unavailable until authenticated final integration"
+      ],
+      "stage": "NOT_READY"
+    },
+    {
+      "folds": [
+        {
+          "benchmark": {
+            "cost": "1108.005442413299627996421",
+            "end": "2004-03-18T03:45:00+00:00",
+            "initial": "1000000",
+            "max_drawdown": "0.0172460105743606312300955102",
+            "notice": "Synthetic total-return proxy, not actual Nifty 500 fund NAV",
+            "source_hash": "7c9f1f2e6914c1743ba4eb81d299078a9a92e1d2d2a5ec379920d5826d93e77e",
+            "start": "2003-09-15T03:45:00+00:00",
+            "tax": "18187.30577604804295103745240",
+            "terminal": "1072749.223104192171804149810"
+          },
+          "calibration": {
+            "brier": null,
+            "count": 0,
+            "ece": null,
+            "reference_brier": null
+          },
+          "end": "2004-03-18T03:45:00+00:00",
+          "fold": 1,
+          "last_training_label": "2003-09-01T10:00:00+00:00",
+          "ledger_digest": "f16da8b23fdac16305252c11ee9f8eb2ea5d016d4db758c015350e874f1e1cee",
+          "rejections": 119,
+          "result": {
+            "average_loss": "-138.4568865423708524450320174",
+            "average_win": "416.8899807578649741649472700",
+            "benchmark_net_return": "0.07274922310419217180414981",
+            "cost": "3122.543615684589077589767895",
+            "excess": "-0.067468110240882297992450527",
+            "max_drawdown": "0.0004690933261983091195748655",
+            "net_return": "0.005281112863309873811699283",
+            "real_cagr": null,
+            "real_return": "-0.0145055409766369138404839807",
+            "session_count": 134,
+            "tax": "1354.892437463061166036078627",
+            "trades": 14,
+            "win_rate": "0.9285714285714285714285714286",
+            "wins": 13,
+            "zero_rf_sharpe": "5.429788208810347253422456058"
+          },
+          "start": "2003-09-15T03:45:00+00:00",
+          "training_samples": 15
+        },
+        {
+          "benchmark": {
+            "cost": "1118.063963973013082010928",
+            "end": "2004-09-24T03:45:00+00:00",
+            "initial": "1000000",
+            "max_drawdown": "0.0173394026197416650906422229",
+            "notice": "Synthetic total-return proxy, not actual Nifty 500 fund NAV",
+            "source_hash": "29483eaef2cafa67f259a45c9b5fe4953e6fdabe5d8fbb1b583da44955afc44a",
+            "start": "2004-03-22T03:45:00+00:00",
+            "tax": "18985.37820244277815014005300",
+            "terminal": "1075941.512809771112600560212"
+          },
+          "calibration": {
+            "brier": null,
+            "count": 0,
+            "ece": null,
+            "reference_brier": null,
+            "reliability": [],
+            "unscored": 7
+          },
+          "end": "2004-09-24T03:45:00+00:00",
+          "fold": 2,
+          "last_training_label": "2004-03-15T10:00:00+00:00",
+          "ledger_digest": "c34349bc4cf6c3fd78da17dc890faaf00e487e81c4d27f6551967c4d0359bed3",
+          "rejections": 120,
+          "result": {
+            "average_loss": null,
+            "average_win": "392.3579279059433984421258972",
+            "benchmark_net_return": "0.075941512809771112600560212",
+            "cost": "3121.979726441486020839323202",
+            "excess": "-0.070448501819087905022370450",
+            "max_drawdown": "0.0004686164964503865740741085",
+            "net_return": "0.005493010990683207578189762",
+            "real_cagr": null,
+            "real_return": "-0.0144037255388908054083880378",
+            "session_count": 135,
+            "tax": "1373.252747670801894547440639",
+            "trades": 14,
+            "win_rate": "1",
+            "wins": 14,
+            "zero_rf_sharpe": "5.864597453566269842232413988"
+          },
+          "start": "2004-03-22T03:45:00+00:00",
+          "training_samples": 29
+        }
+      ],
+      "horizon": "swing",
+      "profile": "yudhishtir",
+      "reasons": [
+        "synthetic data",
+        "rights/data/cost/holdout evidence missing",
+        "does not beat Vidura",
+        "insufficient probability calibration",
+        "prospective paper period incomplete",
+        "owner validation criteria not approved",
+        "activation unavailable until authenticated final integration"
+      ],
+      "stage": "NOT_READY"
+    },
+    {
+      "folds": [
+        {
+          "benchmark": {
+            "cost": "2670.361632115751018116591",
+            "end": "2006-04-06T03:45:00+00:00",
+            "initial": "1000000",
+            "max_drawdown": "0.1100358630269707598985408639",
+            "notice": "Synthetic total-return proxy, not actual Nifty 500 fund NAV",
+            "source_hash": "0954abd7c4cae50c465db20a46ebe286c822eb33b0e30eedcd7b21e55cb9c04c",
+            "start": "2004-12-06T03:45:00+00:00",
+            "tax": "110.319616274274755923093875",
+            "terminal": "1000772.237313919923291461657"
+          },
+          "calibration": {
+            "brier": null,
+            "count": 0,
+            "ece": null,
+            "reference_brier": null
+          },
+          "end": "2006-04-06T03:45:00+00:00",
+          "fold": 1,
+          "last_training_label": "2004-11-10T10:00:00+00:00",
+          "ledger_digest": "790f516cfcde04a889b3e1a39ec1ae3afdc25e456703b899c2eb1429a26dfe5a",
+          "rejections": 330,
+          "result": {
+            "average_loss": "-4326.820502306904884012011372",
+            "average_win": "4512.179287229236781146802184",
+            "benchmark_net_return": "0.000772237313919923291461657",
+            "cost": "10581.04268987924956286980204",
+            "excess": "-0.0256210076182273612127249804",
+            "max_drawdown": "0.0567805453296214473666562486",
+            "net_return": "-0.0248487703043074379212633234",
+            "real_cagr": "-0.0564984282069737015196509232",
+            "real_return": "-0.0744668793366811816453984572",
+            "session_count": 349,
+            "tax": "6768.268930843855171720203277",
+            "trades": 18,
+            "win_rate": "0.3333333333333333333333333333",
+            "wins": 6,
+            "zero_rf_sharpe": "-2.742818293433456793080547847"
+          },
+          "start": "2004-12-06T03:45:00+00:00",
+          "training_samples": 11
+        },
+        {
+          "benchmark": {
+            "cost": "3365.526087343624090077227",
+            "end": "2007-08-10T03:45:00+00:00",
+            "initial": "1000000",
+            "max_drawdown": "0.0265264499105858912217941997",
+            "notice": "Synthetic total-return proxy, not actual Nifty 500 fund NAV",
+            "source_hash": "43d98672ac32e6d77b8416096521c48ef91c3aa12b7b1d7f75ec0e479ec3ae42",
+            "start": "2006-04-10T03:45:00+00:00",
+            "tax": "32355.74836820868007902544188",
+            "terminal": "1226490.238577460760553178093"
+          },
+          "calibration": {
+            "brier": null,
+            "count": 0,
+            "ece": null,
+            "reference_brier": null,
+            "reliability": [],
+            "unscored": 6
+          },
+          "end": "2007-08-10T03:45:00+00:00",
+          "fold": 2,
+          "last_training_label": "2006-02-23T10:00:00+00:00",
+          "ledger_digest": "95adf37e8afca57c928fbe960f0309f02fb5e8799a78dcb812ceff5695fb649a",
+          "rejections": 336,
+          "result": {
+            "average_loss": null,
+            "average_win": "5127.255319608581592792394566",
+            "benchmark_net_return": "0.226490238577460760553178093",
+            "cost": "8233.800569872146445609626776",
+            "excess": "-0.159835919422549199846876962",
+            "max_drawdown": "0.0013815017762848829279929609",
+            "net_return": "0.066654319154911560706301131",
+            "real_cagr": "0.009189410199163333580960802",
+            "real_return": "0.012271527892306264235929037",
+            "session_count": 350,
+            "tax": "16663.57978872789017657528233",
+            "trades": 13,
+            "win_rate": "1",
+            "wins": 13,
+            "zero_rf_sharpe": "10.55367448400694888291445716"
+          },
+          "start": "2006-04-10T03:45:00+00:00",
+          "training_samples": 19
+        }
+      ],
+      "horizon": "short_term",
+      "profile": "bheema",
+      "reasons": [
+        "synthetic data",
+        "rights/data/cost/holdout evidence missing",
+        "does not beat Vidura",
+        "insufficient probability calibration",
+        "prospective paper period incomplete",
+        "owner validation criteria not approved",
+        "activation unavailable until authenticated final integration"
+      ],
+      "stage": "NOT_READY"
+    },
+    {
+      "folds": [
+        {
+          "benchmark": {
+            "cost": "2670.361632115751018116591",
+            "end": "2006-04-06T03:45:00+00:00",
+            "initial": "1000000",
+            "max_drawdown": "0.1100358630269707598985408639",
+            "notice": "Synthetic total-return proxy, not actual Nifty 500 fund NAV",
+            "source_hash": "0954abd7c4cae50c465db20a46ebe286c822eb33b0e30eedcd7b21e55cb9c04c",
+            "start": "2004-12-06T03:45:00+00:00",
+            "tax": "110.319616274274755923093875",
+            "terminal": "1000772.237313919923291461657"
+          },
+          "calibration": {
+            "brier": null,
+            "count": 0,
+            "ece": null,
+            "reference_brier": null
+          },
+          "end": "2006-04-06T03:45:00+00:00",
+          "fold": 1,
+          "last_training_label": "2004-11-10T10:00:00+00:00",
+          "ledger_digest": "a8940c9944add3ae3b993180c6b1decc04b59111882bb84c2a386aec80f8a8cb",
+          "rejections": 330,
+          "result": {
+            "average_loss": "-3267.846801303881827548733633",
+            "average_win": "3415.666520061208719112906884",
+            "benchmark_net_return": "0.000772237313919923291461657",
+            "cost": "8057.650797739685439246516156",
+            "excess": "-0.0194923998091992529073690193",
+            "max_drawdown": "0.0429083070192101687613038868",
+            "net_return": "-0.0187201624952793296159073623",
+            "real_cagr": "-0.0520455667863006358192371661",
+            "real_return": "-0.0686501102673528721994222952",
+            "session_count": 349,
+            "tax": "5123.499780091813078669360325",
+            "trades": 18,
+            "win_rate": "0.3333333333333333333333333333",
+            "wins": 6,
+            "zero_rf_sharpe": "-2.744055187387321246185113080"
+          },
+          "start": "2004-12-06T03:45:00+00:00",
+          "training_samples": 11
+        },
+        {
+          "benchmark": {
+            "cost": "3365.526087343624090077227",
+            "end": "2007-08-10T03:45:00+00:00",
+            "initial": "1000000",
+            "max_drawdown": "0.0265264499105858912217941997",
+            "notice": "Synthetic total-return proxy, not actual Nifty 500 fund NAV",
+            "source_hash": "43d98672ac32e6d77b8416096521c48ef91c3aa12b7b1d7f75ec0e479ec3ae42",
+            "start": "2006-04-10T03:45:00+00:00",
+            "tax": "32355.74836820868007902544188",
+            "terminal": "1226490.238577460760553178093"
+          },
+          "calibration": {
+            "brier": null,
+            "count": 0,
+            "ece": null,
+            "reference_brier": null,
+            "reliability": [],
+            "unscored": 6
+          },
+          "end": "2007-08-10T03:45:00+00:00",
+          "fold": 2,
+          "last_training_label": "2006-02-23T10:00:00+00:00",
+          "ledger_digest": "c655d3313fdef8213039e5f8d805428596bdfa070a69c76afdfbae85d6faf2bd",
+          "rejections": 336,
+          "result": {
+            "average_loss": null,
+            "average_win": "3813.697923735327832398382272",
+            "benchmark_net_return": "0.226490238577460760553178093",
+            "cost": "6177.986146099057182636525781",
+            "excess": "-0.176912165568901498731999124",
+            "max_drawdown": "0.0010402074217520426574849940",
+            "net_return": "0.049578073008559261821178969",
+            "real_cagr": "-0.0029519641728813524671888308",
+            "real_return": "-0.0039340951167753781981021393",
+            "session_count": 350,
+            "tax": "12394.51825213981545529474238",
+            "trades": 13,
+            "win_rate": "1",
+            "wins": 13,
+            "zero_rf_sharpe": "10.52426789043508328482675219"
+          },
+          "start": "2006-04-10T03:45:00+00:00",
+          "training_samples": 19
+        }
+      ],
+      "horizon": "short_term",
+      "profile": "arjuna",
+      "reasons": [
+        "synthetic data",
+        "rights/data/cost/holdout evidence missing",
+        "does not beat Vidura",
+        "insufficient probability calibration",
+        "prospective paper period incomplete",
+        "owner validation criteria not approved",
+        "activation unavailable until authenticated final integration"
+      ],
+      "stage": "NOT_READY"
+    },
+    {
+      "folds": [
+        {
+          "benchmark": {
+            "cost": "2670.361632115751018116591",
+            "end": "2006-04-06T03:45:00+00:00",
+            "initial": "1000000",
+            "max_drawdown": "0.1100358630269707598985408639",
+            "notice": "Synthetic total-return proxy, not actual Nifty 500 fund NAV",
+            "source_hash": "0954abd7c4cae50c465db20a46ebe286c822eb33b0e30eedcd7b21e55cb9c04c",
+            "start": "2004-12-06T03:45:00+00:00",
+            "tax": "110.319616274274755923093875",
+            "terminal": "1000772.237313919923291461657"
+          },
+          "calibration": {
+            "brier": null,
+            "count": 0,
+            "ece": null,
+            "reference_brier": null
+          },
+          "end": "2006-04-06T03:45:00+00:00",
+          "fold": 1,
+          "last_training_label": "2004-11-10T10:00:00+00:00",
+          "ledger_digest": "e97fc7b4a0390e7c13c007de3b760311adcac16a169968c1607a818f9b2948e4",
+          "rejections": 330,
+          "result": {
+            "average_loss": "-2195.667052241578420377077494",
+            "average_win": "2296.571520563255207174660325",
+            "benchmark_net_return": "0.000772237313919923291461657",
+            "cost": "5497.363175819173924460164137",
+            "excess": "-0.013340812817439333092938625",
+            "max_drawdown": "0.0288461360754261053704433940",
+            "net_return": "-0.012568575503519409801476968",
+            "real_cagr": "-0.0475829530183191836477382003",
+            "real_return": "-0.0628115312530063904622911790",
+            "session_count": 349,
+            "tax": "3444.857280844882810761990488",
+            "trades": 18,
+            "win_rate": "0.3333333333333333333333333333",
+            "wins": 6,
+            "zero_rf_sharpe": "-2.748512813272461358263177744"
+          },
+          "start": "2004-12-06T03:45:00+00:00",
+          "training_samples": 11
+        },
+        {
+          "benchmark": {
+            "cost": "3365.526087343624090077227",
+            "end": "2007-08-10T03:45:00+00:00",
+            "initial": "1000000",
+            "max_drawdown": "0.0265264499105858912217941997",
+            "notice": "Synthetic total-return proxy, not actual Nifty 500 fund NAV",
+            "source_hash": "43d98672ac32e6d77b8416096521c48ef91c3aa12b7b1d7f75ec0e479ec3ae42",
+            "start": "2006-04-10T03:45:00+00:00",
+            "tax": "32355.74836820868007902544188",
+            "terminal": "1226490.238577460760553178093"
+          },
+          "calibration": {
+            "brier": null,
+            "count": 0,
+            "ece": null,
+            "reference_brier": null,
+            "reliability": [],
+            "unscored": 6
+          },
+          "end": "2007-08-10T03:45:00+00:00",
+          "fold": 2,
+          "last_training_label": "2006-02-23T10:00:00+00:00",
+          "ledger_digest": "0cf74df1d1d497192a1ce18e2e972143c52e6793c462512f8283482b90905514",
+          "rejections": 336,
+          "result": {
+            "average_loss": null,
+            "average_win": "2517.907150063761245956451376",
+            "benchmark_net_return": "0.226490238577460760553178093",
+            "cost": "4150.777310546527420798094274",
+            "excess": "-0.193757445626631864355744223",
+            "max_drawdown": "0.0006980563877199605089196294",
+            "net_return": "0.03273279295082889619743387",
+            "real_cagr": "-0.0149776054146484471983582761",
+            "real_return": "-0.0199205277178475452889850797",
+            "session_count": 350,
+            "tax": "8183.198237707224049358466973",
+            "trades": 13,
+            "win_rate": "1",
+            "wins": 13,
+            "zero_rf_sharpe": "10.46820488194222433659931820"
+          },
+          "start": "2006-04-10T03:45:00+00:00",
+          "training_samples": 19
+        }
+      ],
+      "horizon": "short_term",
+      "profile": "bhisma",
+      "reasons": [
+        "synthetic data",
+        "rights/data/cost/holdout evidence missing",
+        "does not beat Vidura",
+        "insufficient probability calibration",
+        "prospective paper period incomplete",
+        "owner validation criteria not approved",
+        "activation unavailable until authenticated final integration"
+      ],
+      "stage": "NOT_READY"
+    },
+    {
+      "folds": [
+        {
+          "benchmark": {
+            "cost": "2670.361632115751018116591",
+            "end": "2006-04-06T03:45:00+00:00",
+            "initial": "1000000",
+            "max_drawdown": "0.1100358630269707598985408639",
+            "notice": "Synthetic total-return proxy, not actual Nifty 500 fund NAV",
+            "source_hash": "0954abd7c4cae50c465db20a46ebe286c822eb33b0e30eedcd7b21e55cb9c04c",
+            "start": "2004-12-06T03:45:00+00:00",
+            "tax": "110.319616274274755923093875",
+            "terminal": "1000772.237313919923291461657"
+          },
+          "calibration": {
+            "brier": null,
+            "count": 0,
+            "ece": null,
+            "reference_brier": null
+          },
+          "end": "2006-04-06T03:45:00+00:00",
+          "fold": 1,
+          "last_training_label": "2004-11-10T10:00:00+00:00",
+          "ledger_digest": "160478027b18561ae1e9aa7122e56f9666905bc68002bdb41e85b8effe19e44a",
+          "rejections": 330,
+          "result": {
+            "average_loss": "-1547.423722713246268201623558",
+            "average_win": "1612.670183218114179412769232",
+            "benchmark_net_return": "0.000772237313919923291461657",
+            "cost": "3944.612353796040162535963544",
+            "excess": "-0.0096653008871701934334045242",
+            "max_drawdown": "0.0203328951188648410648888346",
+            "net_return": "-0.0088930635732502701419428672",
+            "real_cagr": "-0.0449198834151219730694476764",
+            "real_return": "-0.0593230384702830073413407276",
+            "session_count": 349,
+            "tax": "2419.005274827171269119153848",
+            "trades": 18,
+            "win_rate": "0.3333333333333333333333333333",
+            "wins": 6,
+            "zero_rf_sharpe": "-2.762959108239864470162694171"
+          },
+          "start": "2004-12-06T03:45:00+00:00",
+          "training_samples": 11
+        },
+        {
+          "benchmark": {
+            "cost": "3365.526087343624090077227",
+            "end": "2007-08-10T03:45:00+00:00",
+            "initial": "1000000",
+            "max_drawdown": "0.0265264499105858912217941997",
+            "notice": "Synthetic total-return proxy, not actual Nifty 500 fund NAV",
+            "source_hash": "43d98672ac32e6d77b8416096521c48ef91c3aa12b7b1d7f75ec0e479ec3ae42",
+            "start": "2006-04-10T03:45:00+00:00",
+            "tax": "32355.74836820868007902544188",
+            "terminal": "1226490.238577460760553178093"
+          },
+          "calibration": {
+            "brier": null,
+            "count": 0,
+            "ece": null,
+            "reference_brier": null,
+            "reliability": [],
+            "unscored": 6
+          },
+          "end": "2007-08-10T03:45:00+00:00",
+          "fold": 2,
+          "last_training_label": "2006-02-23T10:00:00+00:00",
+          "ledger_digest": "e1ea1f266869850551817af6cecbcf56ee260848d5f177d960a70ad1ea6471b9",
+          "rejections": 336,
+          "result": {
+            "average_loss": null,
+            "average_win": "1750.071435174855238109323840",
+            "benchmark_net_return": "0.226490238577460760553178093",
+            "cost": "2949.753791794133360085301608",
+            "excess": "-0.203739309920187642457756885",
+            "max_drawdown": "0.0004915553296732128090417175",
+            "net_return": "0.022750928657273118095421208",
+            "real_cagr": "-0.0221266612620068935123656262",
+            "real_return": "-0.0293934720806068313189057893",
+            "session_count": 350,
+            "tax": "5687.732164318279523855302480",
+            "trades": 13,
+            "win_rate": "1",
+            "wins": 13,
+            "zero_rf_sharpe": "10.39944329086749424112722929"
+          },
+          "start": "2006-04-10T03:45:00+00:00",
+          "training_samples": 19
+        }
+      ],
+      "horizon": "short_term",
+      "profile": "yudhishtir",
+      "reasons": [
+        "synthetic data",
+        "rights/data/cost/holdout evidence missing",
+        "does not beat Vidura",
+        "insufficient probability calibration",
+        "prospective paper period incomplete",
+        "owner validation criteria not approved",
+        "activation unavailable until authenticated final integration"
+      ],
+      "stage": "NOT_READY"
+    },
+    {
+      "folds": [
+        {
+          "benchmark": {
+            "cost": "16714.989991700087992135068",
+            "end": "2018-11-29T03:45:00+00:00",
+            "initial": "1000000",
+            "max_drawdown": "0.1450427270819856767400334596",
+            "notice": "Synthetic total-return proxy, not actual Nifty 500 fund NAV",
+            "source_hash": "7d19376326d0535fd60ebe7b677c139c5320671a4cac8e3845aee5de3d7d416b",
+            "start": "2013-05-13T03:45:00+00:00",
+            "tax": "62140.74306450650128866030050",
+            "terminal": "1434985.201451545509020622104"
+          },
+          "calibration": {
+            "brier": null,
+            "count": 0,
+            "ece": null,
+            "reference_brier": null
+          },
+          "end": "2018-11-29T03:45:00+00:00",
+          "fold": 1,
+          "last_training_label": "2012-10-01T10:00:00+00:00",
+          "ledger_digest": "a15a7e7b1172954e6056af930876cc769830d35b20fd45c62b5f0d583c5364a9",
+          "rejections": 1384,
+          "result": {
+            "average_loss": "-4786.709863665256128649644658",
+            "average_win": "5306.861501835367184401085532",
+            "benchmark_net_return": "0.434985201451545509020622104",
+            "cost": "40642.84133781037372822666632",
+            "excess": "-0.377966063568099461984373076",
+            "max_drawdown": "0.0562524490469540330009492085",
+            "net_return": "0.057019137883446047036249028",
+            "real_cagr": "-0.0288262316159589221646065566",
+            "real_return": "-0.1497705365492124819045247745",
+            "session_count": 1449,
+            "tax": "47761.75351651830465960976979",
+            "trades": 64,
+            "win_rate": "0.5625",
+            "wins": 36,
+            "zero_rf_sharpe": "1.596621184409156120145277927"
+          },
+          "start": "2013-05-13T03:45:00+00:00",
+          "training_samples": 10
+        },
+        {
+          "benchmark": {
+            "cost": "18190.828558601172011775171",
+            "end": "2024-06-21T03:45:00+00:00",
+            "initial": "1000000",
+            "max_drawdown": "0.1144264838289130737483447241",
+            "notice": "Synthetic total-return proxy, not actual Nifty 500 fund NAV",
+            "source_hash": "2c5b2895812c141830eecffd3d2932a8a11bbe66dcac27ed690b119a6dfe068d",
+            "start": "2018-12-03T03:45:00+00:00",
+            "tax": "78563.18522478618185284635700",
+            "terminal": "1549942.296573503272969924499"
+          },
+          "calibration": {
+            "brier": "0.2377739331026528258362168397",
+            "count": 30,
+            "ece": "0.0745098039215686274509803921",
+            "reference_brier": "0.2377739331026528258362168397",
+            "reliability": [
+              [
+                "0.5588235294117647058823529412",
+                30,
+                "0.6333333333333333333333333333"
+              ]
+            ],
+            "unscored": 0
+          },
+          "end": "2024-06-21T03:45:00+00:00",
+          "fold": 2,
+          "last_training_label": "2018-07-18T10:00:00+00:00",
+          "ledger_digest": "1542c5699f409d67bb481af44ccb53677169d3b1b7363ed8662b386a43c64105",
+          "rejections": 1389,
+          "result": {
+            "average_loss": "-5018.792140824378314440909428",
+            "average_win": "5425.907706159626730848041802",
+            "benchmark_net_return": "0.549942296573503272969924499",
+            "cost": "39121.59642120100329108061972",
+            "excess": "-0.454171230837573780115398919",
+            "max_drawdown": "0.0558506723999945742266140279",
+            "net_return": "0.09577106573592949285452558",
+            "real_cagr": "-0.0225098080929253239617015195",
+            "real_return": "-0.1186945372941710716656917998",
+            "session_count": 1450,
+            "tax": "51546.12320851645394305639712",
+            "trades": 60,
+            "win_rate": "0.6333333333333333333333333333",
+            "wins": 38,
+            "zero_rf_sharpe": "2.745101300015492159323862506"
+          },
+          "start": "2018-12-03T03:45:00+00:00",
+          "training_samples": 16
+        }
+      ],
+      "horizon": "long_term",
+      "profile": "bheema",
+      "reasons": [
+        "synthetic data",
+        "rights/data/cost/holdout evidence missing",
+        "does not beat Vidura",
+        "insufficient probability calibration",
+        "prospective paper period incomplete",
+        "owner validation criteria not approved",
+        "activation unavailable until authenticated final integration"
+      ],
+      "stage": "NOT_READY"
+    },
+    {
+      "folds": [
+        {
+          "benchmark": {
+            "cost": "16714.989991700087992135068",
+            "end": "2018-11-29T03:45:00+00:00",
+            "initial": "1000000",
+            "max_drawdown": "0.1450427270819856767400334596",
+            "notice": "Synthetic total-return proxy, not actual Nifty 500 fund NAV",
+            "source_hash": "7d19376326d0535fd60ebe7b677c139c5320671a4cac8e3845aee5de3d7d416b",
+            "start": "2013-05-13T03:45:00+00:00",
+            "tax": "62140.74306450650128866030050",
+            "terminal": "1434985.201451545509020622104"
+          },
+          "calibration": {
+            "brier": null,
+            "count": 0,
+            "ece": null,
+            "reference_brier": null
+          },
+          "end": "2018-11-29T03:45:00+00:00",
+          "fold": 1,
+          "last_training_label": "2012-10-01T10:00:00+00:00",
+          "ledger_digest": "dcae309f6b439924f22815af2615c2a5183499d5df76c1e3728469ffbc93a248",
+          "rejections": 1384,
+          "result": {
+            "average_loss": "-3542.915181321691398596917426",
+            "average_win": "3933.968774477854897353724612",
+            "benchmark_net_return": "0.434985201451545509020622104",
+            "cost": "30354.63618092773911544846581",
+            "excess": "-0.392563950647350091876601709",
+            "max_drawdown": "0.0424731303985833273951162917",
+            "net_return": "0.042421250804195417144020395",
+            "real_cagr": "-0.0312579762596131453577378942",
+            "real_return": "-0.1615125696440522719808795320",
+            "session_count": 1449,
+            "tax": "35405.71897030069407618352149",
+            "trades": 64,
+            "win_rate": "0.5625",
+            "wins": 36,
+            "zero_rf_sharpe": "1.592918441796854127864486438"
+          },
+          "start": "2013-05-13T03:45:00+00:00",
+          "training_samples": 10
+        },
+        {
+          "benchmark": {
+            "cost": "18190.828558601172011775171",
+            "end": "2024-06-21T03:45:00+00:00",
+            "initial": "1000000",
+            "max_drawdown": "0.1144264838289130737483447241",
+            "notice": "Synthetic total-return proxy, not actual Nifty 500 fund NAV",
+            "source_hash": "2c5b2895812c141830eecffd3d2932a8a11bbe66dcac27ed690b119a6dfe068d",
+            "start": "2018-12-03T03:45:00+00:00",
+            "tax": "78563.18522478618185284635700",
+            "terminal": "1549942.296573503272969924499"
+          },
+          "calibration": {
+            "brier": "0.2377739331026528258362168397",
+            "count": 30,
+            "ece": "0.0745098039215686274509803921",
+            "reference_brier": "0.2377739331026528258362168397",
+            "reliability": [
+              [
+                "0.5588235294117647058823529412",
+                30,
+                "0.6333333333333333333333333333"
+              ]
+            ],
+            "unscored": 0
+          },
+          "end": "2024-06-21T03:45:00+00:00",
+          "fold": 2,
+          "last_training_label": "2018-07-18T10:00:00+00:00",
+          "ledger_digest": "1f027faf4be52751116337990c8e14d40fca279d795ba645caf21a3181cb0ca5",
+          "rejections": 1389,
+          "result": {
+            "average_loss": "-3672.707229906951381820941178",
+            "average_win": "3994.458514502111984732872531",
+            "benchmark_net_return": "0.549942296573503272969924499",
+            "cost": "28979.53891690125815888592282",
+            "excess": "-0.478952432080375947950136049",
+            "max_drawdown": "0.0421160500381601142373848111",
+            "net_return": "0.07098986449312732501978845",
+            "real_cagr": "-0.0265305437888825076206069621",
+            "real_return": "-0.1386255326549823375721069228",
+            "session_count": 1450,
+            "tax": "37947.35588777006385496228904",
+            "trades": 60,
+            "win_rate": "0.6333333333333333333333333333",
+            "wins": 38,
+            "zero_rf_sharpe": "2.746312082965870472816446980"
+          },
+          "start": "2018-12-03T03:45:00+00:00",
+          "training_samples": 16
+        }
+      ],
+      "horizon": "long_term",
+      "profile": "arjuna",
+      "reasons": [
+        "synthetic data",
+        "rights/data/cost/holdout evidence missing",
+        "does not beat Vidura",
+        "insufficient probability calibration",
+        "prospective paper period incomplete",
+        "owner validation criteria not approved",
+        "activation unavailable until authenticated final integration"
+      ],
+      "stage": "NOT_READY"
+    },
+    {
+      "folds": [
+        {
+          "benchmark": {
+            "cost": "16714.989991700087992135068",
+            "end": "2018-11-29T03:45:00+00:00",
+            "initial": "1000000",
+            "max_drawdown": "0.1450427270819856767400334596",
+            "notice": "Synthetic total-return proxy, not actual Nifty 500 fund NAV",
+            "source_hash": "7d19376326d0535fd60ebe7b677c139c5320671a4cac8e3845aee5de3d7d416b",
+            "start": "2013-05-13T03:45:00+00:00",
+            "tax": "62140.74306450650128866030050",
+            "terminal": "1434985.201451545509020622104"
+          },
+          "calibration": {
+            "brier": null,
+            "count": 0,
+            "ece": null,
+            "reference_brier": null
+          },
+          "end": "2018-11-29T03:45:00+00:00",
+          "fold": 1,
+          "last_training_label": "2012-10-01T10:00:00+00:00",
+          "ledger_digest": "ceb10f688434b2800f3ccd36374a51982b87fb24b93e16021c011a4b1df30ea3",
+          "rejections": 1384,
+          "result": {
+            "average_loss": "-2337.014542279049446812883589",
+            "average_win": "2588.282076853390039511319532",
+            "benchmark_net_return": "0.434985201451545509020622104",
+            "cost": "20319.42685385853819067593688",
+            "excess": "-0.407243453868636852108975344",
+            "max_drawdown": "0.0285715284527428798464547086",
+            "net_return": "0.02774174758290865691164676",
+            "real_cagr": "-0.0337316306817654710683057795",
+            "real_return": "-0.1733202519274121984222916379",
+            "session_count": 1449,
+            "tax": "23294.53869168051035560187578",
+            "trades": 64,
+            "win_rate": "0.5625",
+            "wins": 36,
+            "zero_rf_sharpe": "1.568551515809536135931325775"
+          },
+          "start": "2013-05-13T03:45:00+00:00",
+          "training_samples": 10
+        },
+        {
+          "benchmark": {
+            "cost": "18190.828558601172011775171",
+            "end": "2024-06-21T03:45:00+00:00",
+            "initial": "1000000",
+            "max_drawdown": "0.1144264838289130737483447241",
+            "notice": "Synthetic total-return proxy, not actual Nifty 500 fund NAV",
+            "source_hash": "2c5b2895812c141830eecffd3d2932a8a11bbe66dcac27ed690b119a6dfe068d",
+            "start": "2018-12-03T03:45:00+00:00",
+            "tax": "78563.18522478618185284635700",
+            "terminal": "1549942.296573503272969924499"
+          },
+          "calibration": {
+            "brier": "0.2377739331026528258362168397",
+            "count": 30,
+            "ece": "0.0745098039215686274509803921",
+            "reference_brier": "0.2377739331026528258362168397",
+            "reliability": [
+              [
+                "0.5588235294117647058823529412",
+                30,
+                "0.6333333333333333333333333333"
+              ]
+            ],
+            "unscored": 0
+          },
+          "end": "2024-06-21T03:45:00+00:00",
+          "fold": 2,
+          "last_training_label": "2018-07-18T10:00:00+00:00",
+          "ledger_digest": "5203954b6af44b04c569e1676256df5b5e4b6a5d142c3056827a254729d1564a",
+          "rejections": 1389,
+          "result": {
+            "average_loss": "-2396.820987252263217461985286",
+            "average_win": "2605.690750921279189730114295",
+            "benchmark_net_return": "0.549942296573503272969924499",
+            "cost": "19223.64540941460595524005908",
+            "excess": "-0.503656109758044454544343835",
+            "max_drawdown": "0.0282611045705856485310646944",
+            "net_return": "0.046286186815458818425580664",
+            "real_cagr": "-0.0306153451715001363734522821",
+            "real_return": "-0.1584941774540958996164605232",
+            "session_count": 1450,
+            "tax": "24754.06213375215230243608580",
+            "trades": 60,
+            "win_rate": "0.6333333333333333333333333333",
+            "wins": 38,
+            "zero_rf_sharpe": "2.715162999220609086351550583"
+          },
+          "start": "2018-12-03T03:45:00+00:00",
+          "training_samples": 16
+        }
+      ],
+      "horizon": "long_term",
+      "profile": "bhisma",
+      "reasons": [
+        "synthetic data",
+        "rights/data/cost/holdout evidence missing",
+        "does not beat Vidura",
+        "insufficient probability calibration",
+        "prospective paper period incomplete",
+        "owner validation criteria not approved",
+        "activation unavailable until authenticated final integration"
+      ],
+      "stage": "NOT_READY"
+    },
+    {
+      "folds": [
+        {
+          "benchmark": {
+            "cost": "16714.989991700087992135068",
+            "end": "2018-11-29T03:45:00+00:00",
+            "initial": "1000000",
+            "max_drawdown": "0.1450427270819856767400334596",
+            "notice": "Synthetic total-return proxy, not actual Nifty 500 fund NAV",
+            "source_hash": "7d19376326d0535fd60ebe7b677c139c5320671a4cac8e3845aee5de3d7d416b",
+            "start": "2013-05-13T03:45:00+00:00",
+            "tax": "62140.74306450650128866030050",
+            "terminal": "1434985.201451545509020622104"
+          },
+          "calibration": {
+            "brier": null,
+            "count": 0,
+            "ece": null,
+            "reference_brier": null
+          },
+          "end": "2018-11-29T03:45:00+00:00",
+          "fold": 1,
+          "last_training_label": "2012-10-01T10:00:00+00:00",
+          "ledger_digest": "5a0143071990a703d72d80d39354af574047ec210b21b147b1e694372f31fbe1",
+          "rejections": 1384,
+          "result": {
+            "average_loss": "-1621.328387893549326547158965",
+            "average_win": "1791.205659606192493748375266",
+            "benchmark_net_return": "0.434985201451545509020622104",
+            "cost": "14370.59510760229953626897144",
+            "excess": "-0.415898992566741960389001042",
+            "max_drawdown": "0.0200456831827865981650382343",
+            "net_return": "0.019086208884803548631621062",
+            "real_cagr": "-0.0352037870133804946000865137",
+            "real_return": "-0.1802824664790837385125717371",
+            "session_count": 1449,
+            "tax": "16120.85093645573244373537736",
+            "trades": 64,
+            "win_rate": "0.5625",
+            "wins": 36,
+            "zero_rf_sharpe": "1.546960326376778234805862927"
+          },
+          "start": "2013-05-13T03:45:00+00:00",
+          "training_samples": 10
+        },
+        {
+          "benchmark": {
+            "cost": "18190.828558601172011775171",
+            "end": "2024-06-21T03:45:00+00:00",
+            "initial": "1000000",
+            "max_drawdown": "0.1144264838289130737483447241",
+            "notice": "Synthetic total-return proxy, not actual Nifty 500 fund NAV",
+            "source_hash": "2c5b2895812c141830eecffd3d2932a8a11bbe66dcac27ed690b119a6dfe068d",
+            "start": "2018-12-03T03:45:00+00:00",
+            "tax": "78563.18522478618185284635700",
+            "terminal": "1549942.296573503272969924499"
+          },
+          "calibration": {
+            "brier": "0.2377739331026528258362168397",
+            "count": 30,
+            "ece": "0.0745098039215686274509803921",
+            "reference_brier": "0.2377739331026528258362168397",
+            "reliability": [
+              [
+                "0.5588235294117647058823529412",
+                30,
+                "0.6333333333333333333333333333"
+              ]
+            ],
+            "unscored": 0
+          },
+          "end": "2024-06-21T03:45:00+00:00",
+          "fold": 2,
+          "last_training_label": "2018-07-18T10:00:00+00:00",
+          "ledger_digest": "524060c9867de23ba1a9319e833e8f8827e661f345601098c6b7839da5d014d1",
+          "rejections": 1389,
+          "result": {
+            "average_loss": "-1648.925941233024302830287082",
+            "average_win": "1791.951341657569151221953330",
+            "benchmark_net_return": "0.549942296573503272969924499",
+            "cost": "13507.05840334647566396883896",
+            "excess": "-0.518124516297642179885756590",
+            "max_drawdown": "0.0197572491832188316582690094",
+            "net_return": "0.031817780275861093084167909",
+            "real_cagr": "-0.0330445795207514504557532864",
+            "real_return": "-0.1701308104322011145982058353",
+            "session_count": 1450,
+            "tax": "17023.53774574690693660855665",
+            "trades": 60,
+            "win_rate": "0.6333333333333333333333333333",
+            "wins": 38,
+            "zero_rf_sharpe": "2.690862971801366901492243962"
+          },
+          "start": "2018-12-03T03:45:00+00:00",
+          "training_samples": 16
+        }
+      ],
+      "horizon": "long_term",
+      "profile": "yudhishtir",
+      "reasons": [
+        "synthetic data",
+        "rights/data/cost/holdout evidence missing",
+        "does not beat Vidura",
+        "insufficient probability calibration",
+        "prospective paper period incomplete",
+        "owner validation criteria not approved",
+        "activation unavailable until authenticated final integration"
+      ],
+      "stage": "NOT_READY"
+    }
+  ],
+  "notice": "FICTIONAL DATA ONLY. Independent reset per fold; no cumulative league performance. Price-only baseline, not full-agent validation. No readiness or return promise."
+}

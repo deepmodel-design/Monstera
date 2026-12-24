@@ -196,8 +196,58 @@ test_unlinked_report_evidence (test_v2.LeagueTests.test_unlinked_report_evidence
 test_unverified_cost (test_v2.LeagueTests.test_unverified_cost) ... ok
 test_unverified_snapshot (test_v2.LeagueTests.test_unverified_snapshot) ... ok
 test_vidura_reject (test_v2.LeagueTests.test_vidura_reject) ... ok
+test_brier (test_validation.CalibrationTests.test_brier) ... ok
+test_censor (test_validation.CalibrationTests.test_censor) ... ok
+test_dependent (test_validation.CalibrationTests.test_dependent) ... ok
+test_folds (test_validation.CalibrationTests.test_folds) ... ok
+test_future_outcome (test_validation.CalibrationTests.test_future_outcome) ... ok
+test_holdout_overlap (test_validation.CalibrationTests.test_holdout_overlap) ... ok
+test_long_history (test_validation.CalibrationTests.test_long_history) ... ok
+test_missing_bin (test_validation.CalibrationTests.test_missing_bin) ... ok
+test_paired (test_validation.CalibrationTests.test_paired) ... ok
+test_paper_gate (test_validation.CalibrationTests.test_paper_gate) ... ok
+test_probability (test_validation.CalibrationTests.test_probability) ... ok
+test_readiness_always_off (test_validation.CalibrationTests.test_readiness_always_off) ... ok
+test_agent_bridge (test_validation.IntegrationTests.test_agent_bridge) ... ok
+test_drawdown_veto_persists (test_validation.IntegrationTests.test_drawdown_veto_persists) ... ok
+test_multi_stock_sector_cap (test_validation.IntegrationTests.test_multi_stock_sector_cap) ... ok
+test_price_floor (test_validation.IntegrationTests.test_price_floor) ... ok
+test_quantity_cap (test_validation.IntegrationTests.test_quantity_cap) ... ok
+test_ten_year_fixture (test_validation.IntegrationTests.test_ten_year_fixture) ... ok
+test_walk_forward_mature_labels (test_validation.IntegrationTests.test_walk_forward_mature_labels) ... ok
+test_advcap_strict (test_validation.ReplayTests.test_advcap_strict) ... ok
+test_benchmark_matched (test_validation.ReplayTests.test_benchmark_matched) ... ok
+test_benchmark_mismatch (test_validation.ReplayTests.test_benchmark_mismatch) ... ok
+test_cash_accounting (test_validation.ReplayTests.test_cash_accounting) ... ok
+test_delay (test_validation.ReplayTests.test_delay) ... ok
+test_delisting_terminal (test_validation.ReplayTests.test_delisting_terminal) ... ok
+test_dividend (test_validation.ReplayTests.test_dividend) ... ok
+test_duplicate_signals (test_validation.ReplayTests.test_duplicate_signals) ... ok
+test_empty_replay_cash (test_validation.ReplayTests.test_empty_replay_cash) ... ok
+test_foreign_profile (test_validation.ReplayTests.test_foreign_profile) ... ok
+test_fractional_split (test_validation.ReplayTests.test_fractional_split) ... ok
+test_future_input (test_validation.ReplayTests.test_future_input) ... ok
+test_gap_entry_rejected (test_validation.ReplayTests.test_gap_entry_rejected) ... ok
+test_gap_stop (test_validation.ReplayTests.test_gap_stop) ... ok
+test_gap_target (test_validation.ReplayTests.test_gap_target) ... ok
+test_ineligible (test_validation.ReplayTests.test_ineligible) ... ok
+test_loss_not_taxed (test_validation.ReplayTests.test_loss_not_taxed) ... ok
+test_missing_bar (test_validation.ReplayTests.test_missing_bar) ... ok
+test_missing_cost (test_validation.ReplayTests.test_missing_cost) ... ok
+test_missing_coverage (test_validation.ReplayTests.test_missing_coverage) ... ok
+test_no_final_entry (test_validation.ReplayTests.test_no_final_entry) ... ok
+test_non_synthetic (test_validation.ReplayTests.test_non_synthetic) ... ok
+test_overlapping_cost (test_validation.ReplayTests.test_overlapping_cost) ... ok
+test_positive_tax (test_validation.ReplayTests.test_positive_tax) ... ok
+test_size_stock_cap (test_validation.ReplayTests.test_size_stock_cap) ... ok
+test_split (test_validation.ReplayTests.test_split) ... ok
+test_stop_first (test_validation.ReplayTests.test_stop_first) ... ok
+test_strict_next_open (test_validation.ReplayTests.test_strict_next_open) ... ok
+test_target_only (test_validation.ReplayTests.test_target_only) ... ok
+test_unresolved_terminal (test_validation.ReplayTests.test_unresolved_terminal) ... ok
+test_zero_bars_reject (test_validation.ReplayTests.test_zero_bars_reject) ... ok
 
 ----------------------------------------------------------------------
-Ran 198 tests in 4.695s
+Ran 248 tests in 5.790s
 
 OK
