@@ -27,6 +27,10 @@ Signals-only Indian equity research laboratory. This is a new cumulative baselin
 
 **Start with [Module 7 installation and operational guide](MODULE_07.md).** Real data and live alerts are disabled. Use `py -3.13 -m monstera.cli doctor` for preflight and `py -3.13 -m monstera.cli paper-runner --once` for a fictional persistent league cycle.
 
+## Strategy Research Lab (proposed next-generation feature)
+
+See [Strategy Lab guide and verification](docs/STRATEGY_LAB.md). Choose the new Strategy lab tab in the local dashboard, or use the bounded CLI research coordinator. Every card, frozen test, and rejection remains profile-local. Synthetic shadow only; no live model promotion.
+
 ## Extended QA
 
 [60-session runtime verification and 326 unit tests](docs/EXTENDED_QA.md) · [60-session dashboard capture](docs/screenshots/extended-league-desktop.png). All results are fictional; no strategy is live-ready.

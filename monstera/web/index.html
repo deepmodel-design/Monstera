@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
 </head>
 <body>
-<header class="topbar"><div class="brand"><span class="logo" aria-hidden="true">M</span><div><strong>monstera<span class="accent">.</span></strong><small>RESEARCH CONTROL ROOM</small></div></div><div class="top-status"><span class="badge warn"><span class="dot"></span> OFFLINE FIXTURES</span><span class="badge locked">REAL ALERTS LOCKED</span><span class="version">v2.7.0</span></div></header>
+<header class="topbar"><div class="brand"><span class="logo" aria-hidden="true">M</span><div><strong>monstera<span class="accent">.</span></strong><small>RESEARCH CONTROL ROOM</small></div></div><div class="top-status"><span class="badge warn"><span class="dot"></span> OFFLINE FIXTURES</span><span class="badge locked">REAL ALERTS LOCKED</span><span class="version">v2.8.0-dev</span></div></header>
 <div class="shell">
 <aside class="sidebar"><p class="eyebrow">WORKSPACE</p><nav aria-label="Workspace">
 <button class="nav selected" data-page="arena"><span>01</span> Competitor arena</button>
@@ -15,6 +15,7 @@
 <button class="nav" data-page="portfolio"><span>04</span> Actual portfolio</button>
 <button class="nav" data-page="validation"><span>05</span> Validation &amp; controls</button>
 <button class="nav" data-page="league"><span>06</span> Paper operations</button>
+<button class="nav" data-page="lab"><span>07</span> Strategy lab</button>
 </nav><div class="sidebar-bottom"><span class="status-label"><i class="dot"></i> Private local workspace</span><p>No connection to a broker. No remote data or order capability.</p></div></aside>
 <main>
 <div id="error" role="alert" class="error hidden"></div>
@@ -58,6 +59,15 @@
 <div class="panel"><div class="panel-head"><h2>Combined profile standings</h2><span class="badge muted">MARKED FIXTURE EQUITY</span></div><div class="scroll"><table><thead><tr><th>Profile</th><th>Cash</th><th>Net profit</th><th>Profit rank</th><th>Net marked return</th><th>Max fall</th><th>Trades</th><th>Win rate</th><th>Avg win / loss</th><th>Risk-adjusted rank</th><th>Open / pending</th></tr></thead><tbody id="league-table"></tbody></table></div><p class="fine">Equal virtual starting capital for every profile, 25% per active horizon proposed for demonstration only. Profit rank excludes the passive benchmark and active portfolios that reached their maximum drawdown threshold. Profits and fees/taxes on closed virtual positions included; unrealized gains not liquidated. Vidura is a marked expense-adjusted synthetic total-return proxy, not real fund NAV.</p></div>
 <div class="panel"><div class="panel-head"><h2>Horizon exposure and open positions</h2></div><div class="scroll"><table><thead><tr><th>Profile</th><th>Intraday</th><th>Swing</th><th>Short term</th><th>Long term</th></tr></thead><tbody id="league-exposures"></tbody></table></div><div class="scroll"><table><thead><tr><th>Profile</th><th>Symbol</th><th>Horizon</th><th>Qty</th><th>Entry</th><th>Mark</th><th>Stop</th><th>Target</th></tr></thead><tbody id="league-positions"></tbody></table></div></div>
 <div class="panel"><div class="panel-head"><h2>Archived cycle audit</h2><label>Competitor<select id="league-profile"><option value="bheema">Bheema</option><option value="arjuna">Arjuna</option><option value="bhisma">Bhisma</option><option value="yudhishtir">Yudhishtir</option><option value="vidura">Vidura</option></select></label></div><div class="inline-form"><label>Completed cycle<input id="league-cycle" type="number" min="1" step="1" value="1"></label><button id="league-audit" class="secondary">View immutable cycle</button></div><div id="league-audit-data"></div></div>
+</section>
+<section id="lab" class="page hidden">
+<div class="heading"><div><p class="eyebrow">07 / STRATEGY RESEARCH LAB</p><h1>Test ideas.<br><span class="accent">Keep the evidence.</span></h1><p class="sub">Each competitor independently explores rules and market-regime blends. Every frozen test and failure is preserved.</p></div><span class="badge locked">NOT READY</span></div>
+<div class="notice"><strong>Fictional price-only shadow research.</strong> This does not replace the operating model or generate live alerts, and is not full nine-agent validation.</div>
+<div class="panel"><div class="panel-head"><h2>Independent research desk</h2><span id="lab-job-status" class="badge muted">NOT STARTED</span></div>
+<div class="run-controls"><label>Competitor<select id="lab-profile"><option value="bheema">Bheema</option><option value="arjuna">Arjuna</option><option value="bhisma">Bhisma</option><option value="yudhishtir">Yudhishtir</option></select></label><label>Time frame<select id="lab-horizon"><option value="intraday">Intraday</option><option value="swing" selected>Swing</option><option value="short_term">Short term</option><option value="long_term">Long term</option></select></label><button class="primary" id="lab-run">Run next fictional strategy generation</button><button class="secondary" id="lab-refresh">Refresh</button></div>
+<div id="lab-meta" class="meta-strip"></div><p class="fine">A research generation compares three frozen cards on two chronological folds and doubled execution friction. New generations use disjoint test periods; the same completed experiment is not repeated. Maximum five fictional generations per horizon.</p></div>
+<div class="panel"><div class="panel-head"><h2>Tested strategies</h2><span class="badge muted">SHADOW RESULTS</span></div><div id="lab-results"></div></div>
+<div class="panel"><div class="panel-head"><h2>Strategy graveyard</h2><span class="badge muted">IMMUTABLE HISTORY</span></div><div id="lab-graveyard"></div></div>
 </section>
 <footer>MONSTERA · Signals-only research software · Private local data · No return promises</footer>
 </main></div>

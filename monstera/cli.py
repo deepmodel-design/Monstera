@@ -4,7 +4,7 @@ from .profiles import load_config
 from .demo import run
 from .journal import Journal
 def main():
-    p=argparse.ArgumentParser(description="Monstera v2 Modules 1–7: offline research foundation")
+    p=argparse.ArgumentParser(description="Monstera development: offline quantitative research laboratory")
     s=p.add_subparsers(dest="command",required=True)
     c=s.add_parser("check-config");c.add_argument("path")
     d=s.add_parser("demo");d.add_argument("--state-dir")
@@ -14,6 +14,9 @@ def main():
     league=s.add_parser("paper-runner");league.add_argument("--state-dir",default="runtime/dashboard/league");league.add_argument("--interval-seconds",type=int,default=1800);league.add_argument("--capital",help="whole INR virtual only, new league (default 50000000)");league.add_argument("--once",action="store_true");league.add_argument("--max-cycles",type=int)
     status=s.add_parser("paper-status");status.add_argument("--state-dir",default="runtime/dashboard/league")
     ctl=s.add_parser("paper-control");ctl.add_argument("--state-dir",default="runtime/dashboard/league");ctl.add_argument("action",choices=("pause","resume","disable","enable","review"));ctl.add_argument("--horizon");ctl.add_argument("--profile");ctl.add_argument("--reference")
+    lab=s.add_parser("strategy-lab");lab.add_argument("--state-dir",default="runtime/dashboard/strategy-lab");lab.add_argument("--profile",choices=("bheema","arjuna","bhisma","yudhishtir"),required=True);lab.add_argument("--horizon",choices=("intraday","swing","short_term","long_term"),default="swing");lab.add_argument("--generation",type=int,default=1)
+    lc=s.add_parser("strategy-cycle");lc.add_argument("--state-dir",default="runtime/dashboard/strategy-lab");lc.add_argument("--limit",type=int,default=4);lc.add_argument("--max-generation",type=int,default=2)
+    ls=s.add_parser("strategy-status");ls.add_argument("--state-dir",default="runtime/dashboard/strategy-lab");ls.add_argument("--profile",choices=("bheema","arjuna","bhisma","yudhishtir"),required=True)
     s.add_parser("doctor")
     dash=s.add_parser("dashboard");dash.add_argument("--state-dir",default="runtime/dashboard");dash.add_argument("--port",type=int,default=8765);dash.add_argument("--open",action="store_true")
     e=s.add_parser("evidence-demo");e.add_argument("--manifest",default="fixtures/point_in_time.json")
@@ -40,6 +43,16 @@ def main():
         if a.action=="review":w.review(a.profile,a.reference)
         elif a.action in ("pause","resume"):print(canonical(w.set_control({"paused":a.action=="pause"})))
         else:print(canonical(w.set_control({"horizon":a.horizon,"enabled":a.action=="enable"})))
+    elif a.command=="strategy-lab":
+        from .strategy_lab import run_fixture_lab
+        from .contracts import Horizon
+        print(json.dumps(json.loads(canonical(run_fixture_lab(a.state_dir,a.profile,Horizon(a.horizon),a.generation))),indent=2))
+    elif a.command=="strategy-cycle":
+        from .strategy_lab import run_fixture_cycle
+        print(json.dumps(json.loads(canonical(run_fixture_cycle(a.state_dir,a.limit,a.max_generation))),indent=2))
+    elif a.command=="strategy-status":
+        from .strategy_lab import ProfileLab
+        print(json.dumps(json.loads(canonical(ProfileLab(a.state_dir,a.profile).state())),indent=2))
     elif a.command=="doctor":
         from .provider import integration_readiness
         from pathlib import Path
