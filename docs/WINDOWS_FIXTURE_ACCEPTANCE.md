@@ -39,3 +39,18 @@ owner-device acceptance, real external deployment and production data/
 keys remain separate acceptance gates. If the workflow cannot be
 committed or run under the available repository permissions, report that
 specific blocker rather than bypassing it or assuming success.
+
+## First actual run and correction
+
+[Run 51792625339](https://github.com/deepmodel-design/Monstera/actions/runs/51792625339)
+checked out the exact proposal head and ran on Windows Server 2025
+(Python 3.12.10). Eleven of twelve Lab package tests passed; the test
+requiring redirected NUL input to reject a missing viewer token timed out.
+This is a genuine Windows-specific defect, not a pass. NUL can behave as
+an apparent TTY character device. The proposed correction checks
+`GetConsoleMode` on the actual input handle before any secret prompt.
+It fails closed for NUL, pipes, detached or invalid consoles; no new
+console attachment or echo. The shared check applies to packaged Lab and
+Trader and both fixture recovery CLIs. The follow-up run includes actual
+redirected input regression tests. Only observed results may change the
+remaining Windows gate.

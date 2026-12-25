@@ -26,7 +26,7 @@ MODULES = (
     "feed", "forecast", "forecast_research", "forecast_worker", "fundamentals", "governed_view",
     "ingest", "journal", "ledger", "models", "private_worker", "profiles",
     "provider", "replay", "reporting", "research_viewer", "runner", "scenario",
-    "state", "strategy_lab", "universe", "universe_demo", "validation",
+    "state", "strategy_lab", "terminal","universe", "universe_demo", "validation",
     "validation_demo",
 )
 FILES = tuple(sorted(("__main__.py", *(f"monstera/{m}.py" for m in MODULES))))

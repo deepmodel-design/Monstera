@@ -4,6 +4,7 @@ from pathlib import Path
 from urllib.request import build_opener,HTTPCookieProcessor,ProxyHandler
 from urllib.error import HTTPError
 from http.cookiejar import CookieJar
+from monstera.terminal import private_console
 from monstera.fixture_backup import no_symlink,ensure_disjoint
 from monstera.trader_viewer import TraderServer,VerifiedBackup,serve
 
@@ -55,7 +56,7 @@ def main():
         if args.backup:ensure_disjoint(no_symlink(args.backup),app.parent.parent)
     verified=None
     if args.backup:
-        if not sys.stdin.isatty():parser.error("private interactive recovery secret required")
+        if not private_console():parser.error("private interactive recovery secret required")
         # Isolated -S runner intentionally cannot import external site packages.
         # Fail closed before requesting a secret if crypto is unavailable.
         from monstera.fixture_backup import crypto

@@ -1,4 +1,5 @@
 import argparse,json
+from .terminal import private_console
 from .contracts import canonical
 from .profiles import load_config
 from .demo import run
@@ -209,7 +210,7 @@ def main():
         import sys,getpass,warnings
         from .fixture_backup import backup,preview_backup,restore,watch_daily
         if a.command=="fixture-backup-daily" and a.watch and a.refresh_changed:raise SystemExit("Use --refresh-changed for an explicit one-shot refresh, not --watch")
-        if not sys.stdin.isatty():raise SystemExit("Interactive private recovery secret required; no piped secret or command-line password")
+        if not private_console():raise SystemExit("Interactive private recovery secret required; no piped secret or command-line password")
         def recovery_prompt(prompt):
             with warnings.catch_warnings():
                 warnings.simplefilter("error",getpass.GetPassWarning)
@@ -232,7 +233,7 @@ def main():
         if bool(a.backup)!=bool(a.fixture_id):raise SystemExit("Supply both backup and fixture identity")
         if a.backup:
             import sys,getpass,warnings
-            if not sys.stdin.isatty():raise SystemExit("Private interactive recovery secret required")
+            if not private_console():raise SystemExit("Private interactive recovery secret required")
             with warnings.catch_warnings():
                 warnings.simplefilter("error",getpass.GetPassWarning)
                 secret=getpass.getpass("Fixture recovery secret: ").encode()

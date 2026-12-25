@@ -44,7 +44,7 @@ jobs:
       - name: Test exact packaged viewer lifecycle and native loopback HTTP
         shell: pwsh
         run: |
-          foreach ($pattern in @('test_viewer_package.py', 'test_trader_package.py', 'test_governed_view.py')) {
+          foreach ($pattern in @('test_terminal.py', 'test_viewer_package.py', 'test_trader_package.py', 'test_governed_view.py')) {
             python -m unittest discover -s tests -p $pattern -v
             if ($LASTEXITCODE) { exit $LASTEXITCODE }
           }

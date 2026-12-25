@@ -6,6 +6,7 @@ import secrets
 import sys
 import warnings
 
+from monstera.terminal import private_console
 from monstera.research_viewer import ResearchClient, ResearchViewer, serve_viewer
 from monstera.governed_view import GovernedClient, GovernedViewer, serve_viewer as serve_governed_viewer
 
@@ -27,7 +28,7 @@ def main():
         return
     if not os.environ.get("MONSTERA_VIEW_TOKEN"):
         # Never pass the token as a command argument or save it to disk.
-        if not sys.stdin.isatty():
+        if not private_console():
             parser.error("private viewer token requires an interactive terminal or process environment")
         with warnings.catch_warnings():
             warnings.simplefilter("error", getpass.GetPassWarning)

@@ -166,3 +166,5 @@ blocked; all NOT_READY, no independent AI review or preview.
 **Tests:** Current hash inventory and focused static audit; actual Windows workflow and full regression required before claiming their results.
 **Limitations:** No native signed Setup.exe or user-device acceptance, actual market/model/data/cost/deployment, or real Drive/key activation.
 **Next:** Check actual workflow permission/result; no paid runner or workaround if disallowed.
+
+**Windows follow-up:** The first native CI run found a redirected NUL input timeout in the private viewer prompt. Add a genuine native console precondition before all existing private token/recovery prompts, keep no-echo behavior, and include actual redirected console/pipe regression. No false acceptance claims; independent full tests and Windows rerun required.

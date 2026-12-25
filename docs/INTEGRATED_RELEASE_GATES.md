@@ -53,6 +53,8 @@ QA; they are not actual orders, signals, AI review, or returns.
    actual Edge layout using source-only synthetic fixtures. See
    [Windows acceptance proposal](WINDOWS_FIXTURE_ACCEPTANCE.md); this
    cannot be treated as passed until the exact workflow run has evidence.
+   The first real Windows run found a redirected secret prompt timeout;
+   the native console check is proposed and awaits retest.
    A Windows VM check is not a production installer or physical owner
    laptop acceptance. No fabricated screenshot or executable.
 3. **Source/rights feasibility before connecting anything.** Verify exact

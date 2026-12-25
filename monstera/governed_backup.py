@@ -7,6 +7,7 @@ No automatic uploads, scheduling infrastructure, or operational activation.
 from pathlib import Path
 from datetime import datetime, timezone
 import argparse, getpass, hashlib, os, secrets, shutil, sys, tempfile, warnings
+from .terminal import private_console
 from . import __version__, governed_report as governed, governed_snapshot as snap
 from . import fixture_backup as fb
 from .contracts import canonical
@@ -300,7 +301,7 @@ def main():
                 "preview":(False,False,True),"restore":(False,True,True)}
     if tuple(bool(x) for x in (a.state_dir,a.destination,a.backup)) != required[a.action]:
         ap.error("wrong source/destination arguments for action")
-    if not sys.stdin.isatty():
+    if not private_console():
         ap.error("interactive private recovery secret required; no piped password")
     def prompt(label):
         with warnings.catch_warnings():
