@@ -143,3 +143,13 @@ synthetic journals and verifies complete recovery before replacement.
 read-only local surface for verified synthetic portfolio, risk, strategy,
 allocation, reconciliation, MIS and backup state. Default approved-only
 view remains empty; no live trading or real accounts.
+
+### Proposed forecast-only candidate contract (fictional software QA)
+```powershell
+py -3.13 -m monstera.cli candidate-contract --state-dir candidate_fixture
+py -3.13 -m monstera.cli candidate-contract --state-dir candidate_fixture --phase status
+```
+Use a fresh directory per variant. `--variant missing-benchmark`,
+`late-benchmark`, `volatile`, `context-missing` and `late-review`
+exercise failure paths. All alternatives remain NOT_READY. See
+[requirements challenge](docs/REQUIREMENTS_CHALLENGE.md) for precise limitations.

@@ -227,3 +227,37 @@ scenarios. The four-session/21-close intraday toy is not production
 lookback or statistical proof; actual historical eligibility, other
 horizons/native source rights, predictive quality and real cost/latency
 are still gated.
+
+### Proposed candidate scenario, regime and plan evidence (25 Dec)
+
+The separate `candidate-contract` command precommits the v3 current-context
+fixture experiment and every active profile/target/horizon/template combination.
+The sealed 192 alternatives include ineligible rows rather than hiding them
+(4 listed fixture identities × 4 horizons × 4 active competitors × 3 templates).
+The 16 eligible-profile/horizon forecasts, when available, carry exact source
+case/model/forecast hashes, maturity and ordered bear/base/bull representative
+returns and weights. These are empirical residual groups from the prior toy
+historical calibration, not causal bull/bear conditions, validated regime
+conditional probabilities, or target-before-stop estimates. The precommitted
+21 completed fictional daily benchmark closes are separate raw context, not
+the Nifty or a validated regime model. Missing/late/foreign/changed evidence
+blocks; volatility takes priority over up/down/sideways under fixed disclosed
+thresholds. All three alternative plans use normalized prices and illustrative
+NAV fractions, separate entry expiry and forecast maturity; no portfolio
+simulation or execution. Fixed staged favorable adds and partial profit exits
+have typed weights, no averaging down, conditional entry/exit evidence, a stop
+per entry leg, and conservative summed gross loss with a disclosed gap and
+fee stress (not a maximum possible loss). Each alternative independently
+checks cash, stock/sector, liquidity fraction, position count, per-trade/open
+risk, drawdown, daily/weekly loss and expiry before any hypothetical further
+review. No sale proceeds or offsetting exit gains assumed. No live capacity
+or actual cost assertion. The existing fixture role protocol binds every
+candidate bundle to the exact evidence digest; eligible uncertainty requires
+review; ordinary ineligible rejects use predeclared sampling. Late reviewer
+receipts are invalid. No actual independent reviewer, target-before-stop
+probability, live eligibility, path-based backtest, production risk estimate,
+or promotion. Every candidate remains NOT_READY, even where arithmetic passes.
+No changes to existing registry or composed historical fold. Remaining:
+longer-horizon causal data, horizon-specific regime features, path and gap
+stress/calibration, trailing-exit validation and cross-plan correlated capacity;
+actual AI/data/Windows/spend gates unchanged.

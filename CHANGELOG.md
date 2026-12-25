@@ -77,3 +77,16 @@ This is the plain-language team record. Source commit history is authoritative f
 - Added separate suitability questionnaire contract distinguishing risk appetite and capacity, seven profile options, unavailable Default without trusted validation and constrained custom/personal fixtures.
 - Added digest-bound versioned local profile proposals and explicit fixture selection; no actual authorization or auto-switch. Aggregate designated-pool exposures by unique stock, sector/group, strategy/version and horizon, excluding unrelated holdings. Quantify concentration/liquidity/cash/open-risk/drawdown limit impacts without forced liquidation.
 - Added CLI rehearsal and regression tests. All profiles, threshold values, lots and balances are fictional; no recommendations or orders. Central risk/crisis veto, allocation and scaling, private UI/actual suitability and deployment remain pending.
+
+## 2026-12-25 — proposed candidate contract (review required)
+**Added:** Separate forecast-only candidate contract, exact precommitted
+profile/horizon/template alternatives, benchmark regime evidence, ordered
+terminal scenarios, normalized gross multi-leg risk and review linkage.
+**Changed:** No existing forecast journals or historical folds changed.
+**Fixed:** Missing/late benchmarks and source context are explicitly vetoed;
+late fixture reviews do not count as valid. No path probability inferred.
+**Tests:** Focused contract, real CLI and full offline regression suite; see PR evidence.
+**Limitations:** Fictional only. No causal scenario model, actual path probability,
+trailing-exit validation, real capacity or promotion. **Next:** objective
+out-of-sample calibration, uncertainty and path-evidence gates; actual source
+rights, full-scale timing and Windows remain pending.
