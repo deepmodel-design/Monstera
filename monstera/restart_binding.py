@@ -20,12 +20,14 @@ VARIANTS=("restart-before-issue","restart-after-issue","review-before-restart",
 STRESS_VARIANTS=alerts.VARIANTS
 
 
-def restore_roles(upstream):
+def restore_roles(upstream,role_state=None):
     p=upstream["plan"];report=upstream["report"]
     if (p["schema"]!=bound.SCHEMA or p["actual_data"] is not False
         or p["real_approval"] is not False or report["schema"]!=bound.SCHEMA):
         raise ValueError("invalid sealed role output")
-    state=rev.State(p["role_roster"])
+    state=rev.State(p["role_roster"]) if role_state is None else role_state
+    if type(state) is not rev.State or state.spec!=p["role_roster"]:
+        raise ValueError("foreign typed role state")
     if (len(state.cases)!=len(ACTIVE) or {c.profile for c in state.cases.values()}!=set(ACTIVE)
         or set(state.cases)!=set(p["links"])
         or len(p["other_horizons"])!=12):
@@ -35,14 +37,17 @@ def restore_roles(upstream):
         raise ValueError("foreign exact role evidence")
     # Rebuild typed role phases using native composition policy. Their original
     # journal was verified by bound.run, not imported or rewritten.
-    for stage in rev.STAGES:state.advance(stage,bound.stage_records(p,state,stage))
+    if role_state is None:
+        for stage in rev.STAGES:state.advance(stage,bound.stage_records(p,state,stage))
+    elif tuple(state.history)!=rev.STAGES:
+        raise ValueError("incomplete actual role history")
     if report!=bound.summarize(p,state):raise ValueError("role report differs from exact sealed review")
     return state
 
 
-def precommit(upstream,variant,stress_variant):
+def precommit(upstream,variant,stress_variant,role_state=None):
     if variant not in VARIANTS or stress_variant not in STRESS_VARIANTS:raise ValueError("unknown restart fixture")
-    state=restore_roles(upstream)
+    state=restore_roles(upstream,role_state)
     times={c.issued for c in state.cases.values()}
     if len(times)!=1:raise ValueError("different native issue epoch")
     issue=next(iter(times));s=lambda n:issue+timedelta(seconds=n)
@@ -66,10 +71,10 @@ def precommit(upstream,variant,stress_variant):
         "stress_scope":"constructed isolated receipt protocol; no native candidate or actual transport"})
 
 
-def apply_native(upstream,plan):
-    if plan!=precommit(upstream,plan["variant"],plan["stress_variant"]):
+def apply_native(upstream,plan,role_state=None):
+    if plan!=precommit(upstream,plan["variant"],plan["stress_variant"],role_state):
         raise ValueError("changed precommitted restart evidence")
-    state=restore_roles(upstream)
+    state=restore_roles(upstream,role_state)
     report=upstream["report"];by_case={r["case"]:r for r in report["role_results"]}
     if set(by_case)!=set(state.cases) or len(by_case)!=len(report["role_results"]):
         raise ValueError("foreign or duplicate role outcome")
