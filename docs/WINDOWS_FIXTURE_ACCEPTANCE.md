@@ -54,3 +54,17 @@ console attachment or echo. The shared check applies to packaged Lab and
 Trader and both fixture recovery CLIs. The follow-up run includes actual
 redirected input regression tests. Only observed results may change the
 remaining Windows gate.
+
+## Second actual run and correction
+
+[Run 51792922601](https://github.com/deepmodel-design/Monstera/actions/runs/51792922601)
+passed all four console tests, all twelve Lab package tests (including the
+previously failing NUL case), and all seven Trader package tests. Four of
+five governed viewer tests passed; the corrupt-state test exposed a
+Windows file-sharing violation during private temporary cleanup. A failed
+journal constructor left its SQLite connection held in the traceback.
+The follow-up closes the connection on failed initialization before
+rethrowing the original database error. A new actual corrupt-file test
+retains the connection/exception and proves the handle is closed and the
+file can be removed. The original failure and successful subtests remain
+recorded; full native browser verification still requires the next run.

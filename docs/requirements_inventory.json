@@ -1,5 +1,5 @@
 {
-  "amendment": "Cumulative review of the pending governed-recovery head. Earlier PR35 baseline preserved separately. Static evidence match is not deployment, real model quality, market authorization, or release approval. The first standard Windows CI run found a NUL/secret prompt timeout; native console precondition and package allowlist reviewed as the proposed correction.",
+  "amendment": "Cumulative review of the pending governed-recovery head. Earlier PR35 baseline preserved separately. Static evidence match is not deployment, real model quality, market authorization, or release approval. The first standard Windows CI run found a NUL/secret prompt timeout; native console precondition and package allowlist reviewed as the proposed correction. Actual Windows run 2 confirmed console correction, then found failed SQLite constructor handle retention; error-path cleanup correction reviewed for current proposal.",
   "common": {
     "docs/CLOUD_AI_DATA_COSTS.md": "ebb3238025fb7532907e0678eef2825227d1da7515c16aa19111dab8493cc7c1",
     "docs/FORECAST_BOUNDARY.md": "151a8dd9cde682026e44c12b8fae248af591e8c0b63c31aa6a0f36011d001039",
@@ -133,12 +133,14 @@
         "monstera/fresh_risk_binding.py": "1445c53a63108e40eeb68e1afb2179a74e8832af56957d466aa6fa8808ce7490",
         "monstera/governed_report.py": "0366fc741e4d3ca0dff761b69afa4ec5727011d88ec96602d2ac08b90d6981e3",
         "monstera/intraday_fold.py": "4192efccb494668d1a9cf497b8c1f40e452196f64c04b818c6b3b90b068a31ea",
+        "monstera/journal.py": "b85ffa4436341b6ab94424210d3c8b8805cc6f398220f3ab28f53ac8cf165429",
         "monstera/strategy_lab.py": "91dc55f6810ec9f8d582b01055616baf457669ede9bca63be6e7ed1c34ffe35b",
         "tests/test_bound_evidence.py": "4c658f30c7dd124d288c3221cca09de5443993e397a0ddd61a3f53562ad01bfe",
         "tests/test_experiment_registry.py": "6a69d9aec6e5b3e5c7ad270450616efa43553209f3b999201c7c2dc01f8f9a39",
         "tests/test_fresh_risk_binding.py": "b1fab2bf1b7be5a756561f9e440a4e21cd82af278a7d0e323f0e1ad98304e8d2",
         "tests/test_governed_report.py": "900e6821aa12a4fa7c87e6c8eac9688067b82f62e68c713a96afe45e810fa360",
         "tests/test_intraday_fold.py": "1ba8cffe9110313e692e521b0078161cd7c7bfc91944fe322a57b6c743ce2a60",
+        "tests/test_journal_open_guard.py": "508eb02d9fdbc7f8f46b1c32bcb72822eb3dedda10eb3539c8de8fe090401919",
         "tests/test_strategy_lab.py": "1e9dbde44ee739bb7765520450a8ccb90c5242b513836d3d2427427309f652fe"
       },
       "id": "registry",
@@ -552,10 +554,12 @@
         "docs/GOVERNED_FIXTURE_RECOVERY.md": "6d445ab7f724801a214e84e34b422e5beafe6a50c172e00a1a5b6bcf0c0694bb",
         "monstera/fixture_backup.py": "df6f7a5e90b8eab4b82d083c4ab97ce6a2d5d0e6c69a462980b3ff3eb92c84f8",
         "monstera/governed_backup.py": "dd4109042629a6ce56f46d10009b3dd9396eb134a66579344c1f9b844905157e",
+        "monstera/journal.py": "b85ffa4436341b6ab94424210d3c8b8805cc6f398220f3ab28f53ac8cf165429",
         "monstera/terminal.py": "860d63c24d7f3a469a8c2b26c1db42fd7e7b9a04bcd9c14a146f805a957826b1",
         "tests/test_daily_fixture_backup.py": "74b3dde28e0f8cee0cdb287672d88b664c300f4fc598a9e95f2f878c9ee1a398",
         "tests/test_fixture_backup.py": "ac5cde548da0fc383aa435367fd98e7bca49d37019e56f40ad4e3264e9ccd7ad",
         "tests/test_governed_backup.py": "8906671273af4f6eaf36423208ff9db3b69d7421c645ee1a2aa5ae444a06dcb1",
+        "tests/test_journal_open_guard.py": "508eb02d9fdbc7f8f46b1c32bcb72822eb3dedda10eb3539c8de8fe090401919",
         "tests/test_terminal.py": "0589736d4120ea05b4f5169061005bb630ecffbe31c1c281d0698a963c11c3ee"
       },
       "id": "backup",
@@ -576,11 +580,12 @@
         "governed-viewer"
       ],
       "evidence": {
-        ".github/workflows/windows-fixture-acceptance.yml": "cb41d419f9c247b78916e98f891df4d07d2bf4c3df42164e4bf63503b43f0d71",
+        ".github/workflows/windows-fixture-acceptance.yml": "cd2cc2d87b44c5af47c7ded5922c4529d4fc530fb36fc28e726a87cd0253be6b",
         "docs/GOVERNED_PRIVATE_VIEWER.md": "900c046470885e87cc218dd27c10f56d81d715d488be29c60f1591771ac20382",
-        "docs/WINDOWS_FIXTURE_ACCEPTANCE.md": "87b4c3edffe95e27ca02cf926dba89f2c663b1a2079264a971cdb79544c01172",
+        "docs/WINDOWS_FIXTURE_ACCEPTANCE.md": "daba45c5f5a1f3d796c5c58f4f3a9f0e374017d2ed513e6263fe8bff63a6f4c0",
         "monstera/governed_snapshot.py": "e5f7564e29b00e6f83302032c1b541fadf06b57006b2d1f77bdd7dbdfde9d898",
         "monstera/governed_view.py": "804b7d40442e269949978c723b4a23d054db351e2981ace2310a509115d0c444",
+        "monstera/journal.py": "b85ffa4436341b6ab94424210d3c8b8805cc6f398220f3ab28f53ac8cf165429",
         "monstera/research_viewer.py": "6618e6c9a7be354a488986d77e62d805ce5800a5ac8e2042b5d81a74d80a27a9",
         "monstera/terminal.py": "860d63c24d7f3a469a8c2b26c1db42fd7e7b9a04bcd9c14a146f805a957826b1",
         "monstera/trader_viewer.py": "e4ecb5be93b48f9b98727f0f06a3e488f8d4cb8bc1d638760435e54c64cd2df7",
@@ -592,6 +597,7 @@
         "packaging/viewer_package.py": "329365509586e6beeedf122b689b69d1d874e4d3adeac89187156b2bfd62bdcb",
         "packaging/windows_browser_fixture.py": "6a2c2530c92818fe54efd1601ced5d0970eae8b6433a643416cb44baf7e52156",
         "tests/test_governed_view.py": "87862d5d90e854228e3435df2727908690ea10403fa0c70ebeba9ed4f807da6e",
+        "tests/test_journal_open_guard.py": "508eb02d9fdbc7f8f46b1c32bcb72822eb3dedda10eb3539c8de8fe090401919",
         "tests/test_terminal.py": "0589736d4120ea05b4f5169061005bb630ecffbe31c1c281d0698a963c11c3ee",
         "tests/test_trader_package.py": "f4ef3ee17ea9c67805090f6f5a4b2933b8d6f71bcbacb9426112ea1104aa137d",
         "tests/test_viewer_package.py": "da04940d3ec643716b559cc98a15ec0641eb978dbf7b4e59068a32fe294cec3c"
@@ -602,7 +608,7 @@
         21,
         43
       ],
-      "remaining": "Portable .pyz and .cmd verified in Linux. First Windows run identified redirected secret prompt timeout; genuine console check proposed, follow-up runner result pending. Native signed Setup.exe and physical Windows acceptance remain open.",
+      "remaining": "Portable .pyz/.cmd Linux verified; real Windows console, Lab and Trader package tests passed after console correction. Corrupt governed SQLite constructor revealed cleanup defect; follow-up test and browser result pending. Native signed Setup.exe and owner device remain open.",
       "title": "Independent install/update/rollback/uninstall and GUI"
     },
     {
