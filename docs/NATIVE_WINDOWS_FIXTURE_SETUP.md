@@ -124,3 +124,11 @@ gate on a standard Windows VM. The native Trader installer, signing,
 authorization/distribution, owner-device acceptance and all production
 gates remain separate. The artifact was not uploaded; do not provide a
 download link or claim binary delivery from a checksum alone.
+
+### Subsequent independent Trader coexistence
+
+The separate [Trader native fixture review](NATIVE_WINDOWS_TRADER_FIXTURE.md)
+records actual Windows independent Lab/Trader installation coexistence
+and successful Trader lifecycle. The earlier Lab evidence above remains
+dated and unchanged. Physical user device, signing/distribution and all
+actual production gates still require acceptance.

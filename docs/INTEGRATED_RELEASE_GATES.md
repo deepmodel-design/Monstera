@@ -97,10 +97,15 @@ was taken by this cumulative review.
 
 See [native Windows fixture setup](NATIVE_WINDOWS_FIXTURE_SETUP.md) for the
 later genuine unsigned Setup.exe build and native installation/reinstallation
-tests. Its amended [current inventory](requirements_inventory.json) records
+tests. Its amended [Lab native inventory](requirements_inventory_PR46_before_trader.json) records
 the closed Lab fixture installer boundary separately from the native
 Trader, signing, physical owner-device and actual production gates.
-This preceding portable review remains dated evidence.
+This preceding portable review remains dated evidence. The subsequent
+[native Trader fixture installer](NATIVE_WINDOWS_TRADER_FIXTURE.md)
+passed independent actual Windows coexistence and lifecycle, with the
+latest [audit inventory](requirements_inventory.json) recording both
+native fixture boundaries. Physical owner device, signing, real data,
+actual models and production deployment remain NOT_READY.
 
 ## Recheck static evidence
 

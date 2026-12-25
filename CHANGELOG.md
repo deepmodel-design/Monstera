@@ -190,3 +190,5 @@ blocked; all NOT_READY, no independent AI review or preview.
 **Added:** Separate native Trader current-user Setup.exe source, official pinned embedded runtime, explicit local fictional-state folder chooser and exact sibling installer import, native lifecycle and ten-tab private HTTP QA, independent Lab coexistence check.
 **Tests:** Three offline package and safe command staging checks; actual Windows native build and lifecycle pending.
 **Limitations:** Unsigned read-only fictional viewer; no real data, credentials, live execution, owner-device or public binary upload.
+
+**Native Trader actual result verified:** Exact Windows run built independent unsigned native Trader Setup.exe, installed the independently accepted Lab fixture in the same VM, passed actual Trader bundled-runtime ten-tab read-only HTTP and full native refused/broken/upgrade/rollback/uninstall/reinstall checks, left Lab activation unchanged and still launchable. Update cumulative native evidence; interactive picker, signing/distribution, owner device and real production gates remain open.

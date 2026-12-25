@@ -41,7 +41,7 @@ class RequirementsAudit(unittest.TestCase):
             ("governed_backup","governed_report"),
         ):
             self.assertIn(edge,r["direct_import_edges"])
-        self.assertEqual(r["reviewed_head"],"aa3323f1af290d34460b3dc008005d3ffda6c4b2")
+        self.assertEqual(r["reviewed_head"],"72ded2f5a3e4141bf0f9492895f136c094c90a1d")
         self.assertEqual(next(x for x in r["rows"] if x["id"]=="cost")["reviewed_classification"],"F/P/B")
 
     def test_changed_and_removed_evidence(self):

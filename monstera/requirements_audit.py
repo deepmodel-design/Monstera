@@ -24,7 +24,8 @@ def inspect(root):
         if rel.is_absolute() or ".." in rel.parts or not rel.parts or (
             rel.parts[0] not in {"monstera", "tests", "docs", "packaging"}
             and rel.as_posix() not in {".github/workflows/windows-fixture-acceptance.yml",
-                                       ".github/workflows/windows-native-fixture-setup.yml"}
+                                       ".github/workflows/windows-native-fixture-setup.yml",
+                                       ".github/workflows/windows-native-trader-fixture.yml"}
         ):
             raise ValueError("invalid evidence path")
         path = (root / rel).resolve()
