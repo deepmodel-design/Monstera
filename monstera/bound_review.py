@@ -79,12 +79,16 @@ def prepare(upstream,variant):
         "other_horizons":report["other_horizons"],"actual_data":False,"real_approval":False})
 
 
-def stage_records(plan,state,stage):
+def stage_records(plan,state,stage,allowed=None):
     """Deterministic fixture records; no real independent reasoning claimed."""
     variant=plan["variant"]
     attempt=int(stage[-1]);out=[]
+    if allowed is not None and not set(allowed)<=set(state.cases):
+        raise ValueError("foreign permitted role case")
+    def permitted(k):return allowed is None or k in allowed
     if stage=="primary-1":
         for k,c in state.cases.items():
+            if not permitted(k):continue
             affected=c.profile==FIRST
             if affected and variant=="missing-primary":continue
             at=datetime.fromisoformat(plan["links"][k]["evaluated"])+timedelta(seconds=30)
@@ -93,7 +97,7 @@ def stage_records(plan,state,stage):
                                    rev.Disposition.FINAL,at))
     elif stage=="sol-1":
         for k in state.required[1]:
-            if k not in state.p[1]:continue
+            if not permitted(k) or k not in state.p[1]:continue
             p=state.p[1][k];c=state.cases[k];affected=c.profile==FIRST
             if affected and variant=="missing-review":continue
             at=c.deadline+timedelta(seconds=1) if affected and variant=="late-review" else p.at+timedelta(seconds=30)
@@ -102,7 +106,7 @@ def stage_records(plan,state,stage):
             out.append(rev.Review(k,fp,digest(("fixture-sol",c.fingerprint,p.fingerprint,1)),agree,at))
     elif stage=="primary-2":
         for k,r in state.r[1].items():
-            if r.agree:continue
+            if not permitted(k) or r.agree:continue
             c=state.cases[k];affected=c.profile==FIRST
             at=c.deadline+timedelta(seconds=1) if affected and variant=="late-correction" else r.at+timedelta(seconds=30)
             fp=digest(("changed-model-plan",c.fingerprint)) if affected and variant=="changed-correction" else c.fingerprint
@@ -110,7 +114,7 @@ def stage_records(plan,state,stage):
                                    rev.Disposition.FINAL,at))
     elif stage=="sol-2":
         for k in state.required[2]:
-            if k not in state.p[2]:continue
+            if not permitted(k) or k not in state.p[2]:continue
             p=state.p[2][k];c=state.cases[k]
             out.append(rev.Review(k,p.fingerprint,digest(("fixture-sol",c.fingerprint,p.fingerprint,2)),
                                   variant=="corrected-agree",p.at+timedelta(seconds=30)))
