@@ -114,3 +114,13 @@ path substituted; other horizons explicitly blocked.
 regression; see PR. **Limitations:** No calibrated path probability, actual
 fill/profit, validated trailing/correlated capacity or real promotion.
 **Next:** trailing and correlated capacity, deterioration and restart.
+
+## 2026-12-25 — proposed integrated requirements audit (review required)
+**Added:** Updated 24-family requirement matrix sourced to pending PR evidence,
+static evidence hash/CLI inventory, dependency edges and drift tests.
+**Changed:** README links to the current review; earlier audit preserved.
+**Fixed:** Do not treat completed individual fixture commands as end-to-end candidate authorization.
+**Tests:** Focused static inventory, source change/removal, command drift and path validation; actual CLI and full offline regression required on this proposal.
+**Limitations:** All remain NOT_READY; this is not a new composed runtime,
+market validation, installer or spending authorization.
+**Next:** Bind forecast, plan, risk, deterioration, review and preview in one immutable fictional workflow.
