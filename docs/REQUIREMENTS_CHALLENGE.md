@@ -195,3 +195,20 @@ derived features, not random current context values. Earlier fixture
 schemas remain unchanged. Native historical training folds, real publisher
 rights/coverage, causal/calibrated features, actual independent AI, full
 workflow cost and latency still gated.
+
+### Sixth corrective proposal: historical source/label feasibility
+
+[Historical feasibility audit](HISTORICAL_FEASIBILITY.md) precommits
+the exact ten-year fictional calendar, horizon maturity/embargo, warm-up,
+theoretical chronological folds and source limitations. The 42-row
+nonoverlap toy minimum cannot fit a ten-year long-term horizon: at most
+10 elapsed annual durations before warm-up, eight with the conservative
+explicit calendar/gap/21-month toy warmup, shortfall 34. Grid opportunities
+are not independent observations. Rolling operational candle retrieval
+does not supply full historical shorter-horizon folds either. Three
+historical intraday snapshots now actually use distinct exact native
+prefix and LIVE context before issue, with exact matured price-derived
+labels and no toy random label synthesis; only one disjoint under gap
+and none fill the earlier precommitted folds. No fit, no promotion.
+Full history/rights/calibration benchmarks and production-quality
+long-horizon design are still blocked; no sample threshold reduced.
