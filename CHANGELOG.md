@@ -150,3 +150,11 @@ checks; actual module CLI and clean full-suite verification required.
 **Limitations:** Four synthetic intraday proposals only, other horizons
 blocked; all NOT_READY, no independent AI review or preview.
 **Next:** Mandatory same-candidate review, then restart/preview boundary.
+
+## 2026-12-25 — proposed governed fixture recovery (review required)
+**Added:** Separate encrypted rolling archive and exact restore of three sealed governed journals.
+**Changed:** No earlier backup stream or active journal changed.
+**Fixed:** Foreign scope, altered history, failed replacement or missing mandatory state cannot become a successful backup.
+**Tests:** Exact journal history, restored report/viewer projection, daily catch-up, corrupted archive, wrong key, source links and failed replacement; full regression and actual CLI checks required.
+**Limitations:** Fictional local-only state, no scheduled Drive or real data, native Windows acceptance pending.
+**Next:** Verify remaining packaging and recovery boundaries.
