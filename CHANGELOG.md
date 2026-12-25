@@ -179,3 +179,5 @@ blocked; all NOT_READY, no independent AI review or preview.
 **Added:** Source-only unsigned native Setup.exe build recipe, pinned official embeddable runtime, noncommercial standard Windows acceptance workflow, foreign-root and active-lock refusal, temporary package preflight, one-click current-user shortcuts and uninstall/deactivation.
 **Tests:** Three local staging guards; actual native compile, clean install, refused bad upgrade, verified update/rollback, uninstaller and preserved fixture state still require successful Windows run.
 **Limitations:** Lab fixture viewer only; no executable uploaded, signing, actual owner laptop, production deployment or runtime fees.
+
+**Native build follow-up:** Initial CI produced three genuine unsigned native PE Setup.exe files but the foreign-directory preservation assertion failed. Refuse the fixed unsafe root at the earliest initialization event before wizard processing; retain the later root check and independently verify the marker hash before/after refusal. Actual native lifecycle remains unaccepted pending retest.

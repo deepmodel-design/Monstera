@@ -93,15 +93,14 @@ begin
   Result := True;
 end;
 
-function SafeRoot: Boolean;
+function SafeRootPath(const P: string): Boolean;
 var
-  P, Parent: string;
+  Parent: string;
   Count: Integer;
   MarkerSize: Integer;
   Text: AnsiString;
 begin
   Result := False;
-  P := ExpandConstant('{app}');
   if CompareText(P, ExpandConstant('{localappdata}\MonsteraLabNativeFixture')) <> 0 then exit;
   Parent := P;
   while Length(Parent) > 3 do begin
@@ -120,6 +119,19 @@ begin
   end else if FileExists(P) then exit;
   if DirExists(AddBackslash(P) + 'program\activation.lock') then exit;
   Result := True;
+end;
+
+function SafeRoot: Boolean;
+begin
+  Result := SafeRootPath(ExpandConstant('{app}'));
+end;
+
+function InitializeSetup: Boolean;
+begin
+  { Refuse even before wizard initialization can create or clean paths.
+    PrepareToInstall checks the actual selected root again. }
+  Result := SafeRootPath(ExpandConstant('{localappdata}\MonsteraLabNativeFixture'));
+  if not Result then Log('Foreign, linked or active fixed fixture root refused at initialization.');
 end;
 
 function PrepareToInstall(var NeedsRestart: Boolean): string;

@@ -83,9 +83,13 @@ jobs:
           $keepHash = (Get-FileHash $keep -Algorithm SHA256).Hash
           function Setup([string]$variant, [bool]$success) {
             $path = Join-Path $root "out-$variant\Monstera-Setup.exe"
-            $p = Start-Process -FilePath $path -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/SP-') -PassThru -Wait
-            if (($p.ExitCode -eq 0) -ne $success) { throw "Unexpected installer outcome $variant exit=$($p.ExitCode)" }
+            $log = Join-Path $root ("setup-" + $variant + "-" + [guid]::NewGuid().ToString('N') + ".log")
+            $p = Start-Process -FilePath $path -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/SP-',"/LOG=`"$log`"") -PassThru -Wait
             Write-Output "native_setup_variant=$variant exit=$($p.ExitCode)"
+            if (Test-Path -LiteralPath $log -PathType Leaf) {
+              Get-Content -LiteralPath $log | Select-Object -Last 45 | Write-Output
+            }
+            if (($p.ExitCode -eq 0) -ne $success) { throw "Unexpected installer outcome $variant exit=$($p.ExitCode)" }
           }
           function Approved([string]$variant) {
             (Get-Content (Join-Path $root "stage-$variant\native-build-manifest.json") -Raw | ConvertFrom-Json).approved_fixture_package_sha256
@@ -105,9 +109,14 @@ jobs:
           }
           New-Item -ItemType Directory -Path $app -ErrorAction Stop | Out-Null
           $foreign = Join-Path $app 'foreign.txt'
-          Set-Content -NoNewline $foreign 'FOREIGN FIXTURE'
+          [IO.File]::WriteAllText($foreign,'FOREIGN FIXTURE')
+          if (-not (Test-Path -LiteralPath $foreign -PathType Leaf)) { throw 'Foreign guard fixture was not created' }
+          $foreignHash = (Get-FileHash -LiteralPath $foreign -Algorithm SHA256).Hash
+          Write-Output "foreign_guard_before=$foreignHash"
           Setup 'A' $false
-          if ((Get-Content $foreign -Raw) -ne 'FOREIGN FIXTURE' -or (Get-ChildItem $app -Force | Measure-Object).Count -ne 1) { throw 'Foreign directory was altered' }
+          if (-not (Test-Path -LiteralPath $foreign -PathType Leaf)) { throw 'Foreign directory marker disappeared after refusal' }
+          if ((Get-FileHash -LiteralPath $foreign -Algorithm SHA256).Hash -ne $foreignHash -or (Get-ChildItem $app -Force | Measure-Object).Count -ne 1) { throw 'Foreign directory was altered' }
+          Write-Output "foreign_guard_after=$foreignHash"
           Remove-Item -LiteralPath $foreign
           Remove-Item -LiteralPath $app
           Setup 'A' $true

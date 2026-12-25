@@ -50,3 +50,19 @@ is authorized. Exact successful observed build and native lifecycle result
 are needed before describing the Setup.exe as built or tested. This
 proposal is deliberately scoped to the Lab viewer, not the full real
 Monstera application.
+
+## Initial native build and further acceptance work
+
+[Run 51795327146](https://github.com/deepmodel-design/Monstera/actions/runs/51795327146)
+verified the official runtime checksum and built three real unsigned PE
+Setup.exe files (A: 25,278,191 bytes SHA-256
+`7da81ed838979097879220a78e77eaf80ccc888032da484d1ccdbaf9f596dd57`;
+B and deliberately broken fixture compiled as well). The first lifecycle
+test refused the foreign destination (exit 7), but the test's foreign
+marker was then absent, so this is **not safe-install acceptance**.
+Early fixed-directory refusal now runs at initialization before wizard
+or normal setup processing, with the later actual destination check
+unchanged. The next native run explicitly verifies foreign marker
+creation and checksum before and after refusal, and includes bounded
+installer diagnostics. No installer can be distributed or recommended
+from the initial failing run.
