@@ -1,5 +1,5 @@
 {
-  "amendment": "Cumulative review of the pending governed-recovery head. Earlier PR35 baseline preserved separately. Static evidence match is not deployment, real model quality, market authorization, or release approval. The first standard Windows CI run found a NUL/secret prompt timeout; native console precondition and package allowlist reviewed as the proposed correction. Actual Windows run 2 confirmed console correction, then found failed SQLite constructor handle retention; error-path cleanup correction reviewed for current proposal.",
+  "amendment": "Cumulative review of the pending governed-recovery head. Earlier PR35 baseline preserved separately. Static evidence match is not deployment, real model quality, market authorization, or release approval. The first standard Windows CI run found a NUL/secret prompt timeout; native console precondition and package allowlist reviewed as the proposed correction. Actual Windows run 2 confirmed console correction, then found failed SQLite constructor handle retention; error-path cleanup correction reviewed for current proposal. Exact actual Windows run 51793988826 passed the 30 targeted tests and real Edge responsive smoke; remaining signed native setup and owner-device gates are explicit.",
   "common": {
     "docs/CLOUD_AI_DATA_COSTS.md": "ebb3238025fb7532907e0678eef2825227d1da7515c16aa19111dab8493cc7c1",
     "docs/FORECAST_BOUNDARY.md": "151a8dd9cde682026e44c12b8fae248af591e8c0b63c31aa6a0f36011d001039",
@@ -399,7 +399,7 @@
         42,
         43
       ],
-      "remaining": "Private derived governed projection, actual fixture counters/reasons, resource coverage and NOT_READY; historical fictional paper MIS is separate. Actual portfolio UI/data and visual browser acceptance remain unproved.",
+      "remaining": "Private derived governed projection, exact fixture counters/reasons, resource coverage and NOT_READY; actual Windows automated Edge layout smoke passed. Actual portfolio UI/data and individual visual review remain unproved.",
       "title": "Full unique-stock workflow and source-linked MIS"
     },
     {
@@ -429,7 +429,7 @@
         10,
         43
       ],
-      "remaining": "Auth/read-only local snapshot and packaged viewer verify local HTTP; browser pixel/layout, actual India private TLS deployment, real uptime, operational revocation unproved.",
+      "remaining": "Auth/read-only local snapshot and packaged viewer verify local HTTP; actual Windows Edge responsive smoke passed. Actual India private TLS deployment, real uptime, operational revocation unproved.",
       "title": "Private Lab worker, read-only viewer, authenticated transport"
     },
     {
@@ -582,7 +582,7 @@
       "evidence": {
         ".github/workflows/windows-fixture-acceptance.yml": "cd2cc2d87b44c5af47c7ded5922c4529d4fc530fb36fc28e726a87cd0253be6b",
         "docs/GOVERNED_PRIVATE_VIEWER.md": "900c046470885e87cc218dd27c10f56d81d715d488be29c60f1591771ac20382",
-        "docs/WINDOWS_FIXTURE_ACCEPTANCE.md": "70c9a651ae557f7807a5007d3769df492614a4e5cf70068f17addee55ad23b33",
+        "docs/WINDOWS_FIXTURE_ACCEPTANCE.md": "5d16fb8b583f38e627507e0d173664965962a5d6f3c28b90fbe60b24c794ff16",
         "monstera/governed_snapshot.py": "e5f7564e29b00e6f83302032c1b541fadf06b57006b2d1f77bdd7dbdfde9d898",
         "monstera/governed_view.py": "804b7d40442e269949978c723b4a23d054db351e2981ace2310a509115d0c444",
         "monstera/journal.py": "b85ffa4436341b6ab94424210d3c8b8805cc6f398220f3ab28f53ac8cf165429",
@@ -608,7 +608,7 @@
         21,
         43
       ],
-      "remaining": "Actual Windows run 3 passed all 30 portable Lab/Trader/governed/console/journal tests, first two native defects corrected. Browser assertion failed; follow-up viewport/content width check pending. Native signed Setup.exe and owner device remain open.",
+      "remaining": "Portable Windows lifecycle, local HTTP and actual Edge desktop/narrow smoke passed exact run 51793988826; browser image digests verified without individual visual review. Native signed Setup.exe, true uninstall and owner device remain open.",
       "title": "Independent install/update/rollback/uninstall and GUI"
     },
     {

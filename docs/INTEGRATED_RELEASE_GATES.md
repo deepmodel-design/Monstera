@@ -20,7 +20,7 @@ edges are not runtime evidence by themselves.
 | [PR37](https://github.com/deepmodel-design/Monstera/pull/37) / [PR38](https://github.com/deepmodel-design/Monstera/pull/38) | Same historical sealed fit, actual fixture path and maturity evidence; fresh forecast issued without a newly opened maturity label; exact risk, capacity and deterioration vetoes | Actual market permission, independent production observations, meaningful sample and real model quality |
 | [PR39](https://github.com/deepmodel-design/Monstera/pull/39) / [PR40](https://github.com/deepmodel-design/Monstera/pull/40) | Mandatory typed review double bound to the exact candidate and actual sealed role state; clock, restart and stale/foreign/uncertain review vetoes | Real independent model review, actual delivery receipts or actionable notice |
 | [PR41](https://github.com/deepmodel-design/Monstera/pull/41) / [PR42](https://github.com/deepmodel-design/Monstera/pull/42) | Per-profile and shared hypothetical resource reservations, confirmed vs held/uncertain consumption, exact admitted role journal history, no reconstruction of omitted roles; genuine governed report | Real provider token meter, compute SLA, actual cost or budget authorization |
-| [PR43](https://github.com/deepmodel-design/Monstera/pull/43) | Authentic private read-only local HTTP route, per-profile coverage and reasons, no raw/private state leak, installed portable governed viewer route | Real browser-rendered layout/mobile acceptance, native Windows setup, actual external deployment |
+| [PR43](https://github.com/deepmodel-design/Monstera/pull/43) and cumulative Windows review | Authentic private read-only local HTTP route, per-profile coverage and reasons, installed portable viewer; actual Windows Edge automated desktop/narrow layout smoke verified | Individually reviewed screenshot, signed native Windows setup, owner-device installation and actual external deployment |
 | Governed recovery proposal | Separate authenticated encrypted archive on local storage, exact three journal histories and restored governed projection; existing fixture backup unchanged | Production-state inventory/migration, real key management, private Drive scheduling or restore on a Windows replacement laptop |
 
 All four active native profiles remain NOT_READY; 12 other profile/horizon
@@ -40,26 +40,18 @@ QA; they are not actual orders, signals, AI review, or returns.
    reviews scope, evidence and diffs and resolves contributor changes;
    merge only after explicit review. Retain the previous baseline and audit
    trail. Do not approve a strategy from offline QA.
-2. **Native Windows and visual acceptance.** The portable Python viewer and
-   Windows command wrappers are a verified Linux artifact, not
-   Monstera-Setup.exe. Build and validate a self-contained one-click
-   native package on an authorized Windows build/test machine. Test clean
-   install, upgrade, rollback, uninstall and recovery; verify publisher,
-   manifest and permissions. Verify actual desktop/mobile browser pixels,
-   responsiveness, latency, and nonoperational notices from authentic
-   private endpoints. Linux environment has no suitable Windows toolchain
-   or native acceptance endpoint. A proposed no-cost standard Windows
-   GitHub-hosted runner can test existing portable package lifecycle and
-   actual Edge layout using source-only synthetic fixtures. See
-   [Windows acceptance proposal](WINDOWS_FIXTURE_ACCEPTANCE.md); this
-   cannot be treated as passed until the exact workflow run has evidence.
-   The first real Windows run found a redirected secret prompt timeout;
-   the native console check passed its Windows retest, which then found a
-   corrupt journal handle cleanup defect. The new cleanup correction
-   passed the third Windows run (all 30 targeted tests); Edge layout
-   assertion still needs a retest with distinct viewport/content width.
-   A Windows VM check is not a production installer or physical owner
-   laptop acceptance. No fabricated screenshot or executable.
+2. **Native installer and owner-device acceptance.** Actual free standard
+   Windows Server 2025 runner [run 51793988826](https://github.com/deepmodel-design/Monstera/actions/runs/51793988826)
+   passed all 30 targeted platform tests and actual installed Edge desktop
+   (1280 CSS pixels) and narrow (390 CSS pixels) layout smoke. Two real
+   Windows defects were exposed, corrected and retested. Actual prior
+   evidence and image digests are in [Windows acceptance](WINDOWS_FIXTURE_ACCEPTANCE.md).
+   This is portable Python package activation, rollback/deactivation and
+   browser functional/layout smoke, not a native Setup.exe, signed release,
+   individual visual QA, or owner-device installation. Build and validate
+   a self-contained one-click native package with vetted dependency and
+   signing provenance; verify fresh install, update, rollback/uninstall
+   and recovery on authorized Windows. No purchase or fabricated artifact.
 3. **Source/rights feasibility before connecting anything.** Verify exact
    Zerodha license constraints, permitted temporary data derivation,
    per-interval historical coverage, corporate-action/delisted handling,

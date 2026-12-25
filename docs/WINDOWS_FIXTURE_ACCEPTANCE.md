@@ -81,3 +81,28 @@ browser smoke is not yet a pass. The follow-up distinguishes
 (usable content width excluding the vertical scrollbar), compares overflow
 to usable content width, and records bounded nonsecret measurements even
 on failure. It does not remove any verified fixture content assertions.
+
+## Fourth actual run: targeted Windows and browser smoke accepted
+
+[Run 51793988826](https://github.com/deepmodel-design/Monstera/actions/runs/51793988826)
+checked out head `8874354428aba1ab63d163baafdec5fdfecd650b`, exact tree
+`ce38fd6fb2ffbdfec7d26090fedfaa5e6a48d9a6`, on Windows Server 2025,
+Python 3.12.10, EdgeDriver 159.0.4402.55. Job 160121644749 was successful.
+All **30** targeted native tests passed (4 console, 2 database cleanup,
+12 Lab package, 7 Trader package, 5 governed). The actual installed viewer
+rendered both requested CSS viewports with all four cards, correct 7/8
+coverage, NOT_READY, unknown actual bill, no selected text leak and no
+horizontal overflow:
+
+| CSS viewport | Usable width | Scroll width | Actual rendered PNG bytes | SHA-256 |
+|---:|---:|---:|---:|---|
+| 1280 | 1265 | 1265 | 71,257 | `7e3630e2306601ea9036b54632e7c324f4214aaf0cd1ffd4be62f320aa4d20ee` |
+| 390 | 390 | 390 | 46,775 | `2637145fb3a5ad8a146589165711f3c93eed873ed11e97958f5a1fbdbe422bc8` |
+
+These are verified browser-generated image sizes and digests; no screenshot
+was uploaded or individually reviewed. This closes automated Windows
+portable lifecycle/local HTTP and actual Edge responsive smoke acceptance
+for this exact fictional source implementation. It does not close native
+Setup.exe, publisher signature, owner-device install, actual long-running
+deployment, real data rights or performance. This document records exact
+run evidence rather than inferring Windows acceptance from Linux.

@@ -172,3 +172,5 @@ blocked; all NOT_READY, no independent AI review or preview.
 **Second Windows follow-up:** Actual native console correction, all Lab and Trader package tests passed; corrupted governed journal revealed a Windows file handle retention error. Close failed SQLite initialization immediately, keep original error/veto, verify no corrupted source change and no temporary handle leak. Subsequent native and full regression required.
 
 **Third Windows follow-up:** All 30 targeted native Windows tests passed, including both earlier defects. The actual Edge desktop layout assertion failed; distinguish requested viewport from scrollbar-excluded content width and emit safe renderer metrics before assertion. Browser acceptance is not yet verified.
+
+**Fourth Windows run verified:** Exact Windows Server 2025 job passed all 30 targeted tests and real installed Edge responsive smoke at 1280/390 CSS pixels with no horizontal overflow and expected 7/8 fixture content. Browser PNG hashes recorded without upload. No native signed installer, individual image review, actual owner machine, deployment or market validation claimed.
