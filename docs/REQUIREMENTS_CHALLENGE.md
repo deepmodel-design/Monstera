@@ -395,3 +395,36 @@ historical observations. Final deterministic replay checks evidence
 fingerprints, not independent AI judgment. All results remain NOT_READY;
 prospective real evaluation, validated thresholds, independent challenge
 and supervised restart remain unproved.
+
+### Proposed local missed-alert and restart reconciliation (25 Dec)
+
+A separate `missed-alerts --state-dir ... --phase audit|status` fixture
+journal precommits 40 fictional notice identities (10 per active profile),
+explicit event order and an offline/restart boundary; it persists each
+event in order and verifies the hash-chained prefix on resume. The
+constructed identity binds profile, horizon, frozen forecast, event kind,
+fixture route and opaque recipient; issue, expiry and recent review are
+immutable. No real symbol, recipient, token, order, trade or external
+transport is present. Forecast-only local preview is the maximum capability.
+
+After offline/restart, old notices remain historical or missed. A fresh
+synthetic notice requires its own post-restart review and new forecast
+identity; an old forecast repackaged as a different event cannot pass.
+No attempt is permitted for expired, offline, stale-reviewed or pre-restart
+notices. An uncertain attempt is never retried. Exact replay is idempotent;
+changed, duplicate, reordered, premature and foreign evidence is rejected.
+
+The summary distinguishes missing issue evidence, missed/suppressed,
+uncertain attempt, accepted-but-delivery-unknown, delivered without
+acknowledgment, acknowledged historical and fresh local preview only.
+Receipt evidence is bound to the exact notice and transport ID with
+separate observed versus received timestamps. Late delivery receipts
+are historical; neither acceptance nor acknowledgment is a confirmed
+trade. All 40 summary records are non-actionable; no real integration
+or deployment is enabled. In the complete fixture, categories count
+4/12/8/4/4/4/4; 32 rejected attempts, no old resend. Six variants and
+a deliberate interrupted journal exercise unknown acceptance, delayed or
+foreign receipt, stale review, and duplicate retry. All fixtures are
+intraday, not evidence of live service or longer-horizon delivery,
+and are NOT_READY. Real device health, transport authorization,
+compliance, security, and prospective performance remain separately gated.

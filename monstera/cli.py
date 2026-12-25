@@ -30,6 +30,7 @@ def main():
     rs=s.add_parser("research-snapshot");rs.add_argument("--state-dir",required=True);rs.add_argument("--port",type=int,default=8786)
     rv=s.add_parser("research-viewer");rv.add_argument("--origin",default="http://127.0.0.1:8786");rv.add_argument("--port",type=int,default=8787);rv.add_argument("--open",action="store_true")
     fr=s.add_parser("forecast-research");fr.add_argument("--state-dir",required=True);fr.add_argument("--targets",type=int,default=3)
+    ma=s.add_parser("missed-alerts");ma.add_argument("--state-dir",required=True);ma.add_argument("--phase",choices=("audit","status"),default="audit");ma.add_argument("--variant",choices=("complete","missing-acceptance","late-receipt","foreign-receipt","stale-review","duplicate-replay"),default="complete")
     dg=s.add_parser("deterioration");dg.add_argument("--state-dir",required=True);dg.add_argument("--phase",choices=("audit","status"),default="audit");dg.add_argument("--variant",choices=("complete","missing-context","missing-minute","missing-label","late-label","foreign-label"),default="complete")
     tc=s.add_parser("trailing-capacity");tc.add_argument("--state-dir",required=True);tc.add_argument("--phase",choices=("audit","status"),default="audit")
     ps=s.add_parser("path-stress");ps.add_argument("--state-dir",required=True);ps.add_argument("--phase",choices=("audit","status"),default="audit");ps.add_argument("--variant",choices=("complete","missing-context","missing-minute","missing-label","late-label","foreign-label","path-gap","prefix-rewrite"),default="complete")
@@ -132,6 +133,9 @@ def main():
     elif a.command=="forecast-research":
         from .forecast_research import run_fixture
         print(canonical(run_fixture(a.state_dir,a.targets)))
+    elif a.command=="missed-alerts":
+        from .missed_alerts import run as missed_alerts_run
+        print(canonical(missed_alerts_run(a.state_dir,a.phase,a.variant)))
     elif a.command=="deterioration":
         from .deterioration import run as deterioration_run
         print(canonical(deterioration_run(a.state_dir,a.phase,a.variant)))
