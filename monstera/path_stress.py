@@ -52,11 +52,36 @@ def exact_bars(bars,issued,maturity):
     if tuple(b.at for b in bars)!=tuple(issued+i*STEP for i in range(30)):
         raise ValueError("missing, open, foreign or out-of-order path bars")
 
-def evaluate(plan,bars,issued,maturity):
+@dataclass(frozen=True,slots=True)
+class TrailingPolicy:
+    """Fictional precommitted normalized-price thresholds only."""
+    activation:D
+    distance:D
+    def __post_init__(self):
+        dec(self.activation,positive=True);dec(self.distance,positive=True)
+        if not D(0)<self.distance<self.activation<D(1):
+            raise ValueError("invalid trailing geometry")
+
+
+def evaluate(plan,bars,issued,maturity,*,trailing=None):
     """Observe barrier crossings, not fills, returns, quantities or proceeds."""
     if type(plan) is not Plan or not issued<plan.expiry<=maturity:raise ValueError("invalid precommitted path plan")
     exact_bars(bars,issued,maturity)
+    if trailing is not None and type(trailing) is not TrailingPolicy:raise ValueError("typed trailing policy required")
     entered=0;partial=0;events=[]
+    high_water=None;trailing_stop=None
+    def advance_trailing(b,known_high):
+        nonlocal high_water,trailing_stop
+        if trailing is None:return
+        high_water=max(high_water or known_high,known_high)
+        if high_water<plan.entry[0].price*(1+trailing.activation):return
+        candidate=high_water*(1-trailing.distance)
+        old=max([x.stop for x in plan.entry[:entered]]+([trailing_stop] if trailing_stop is not None else []))
+        if candidate<=old:return
+        trailing_stop=candidate
+        events.append({"kind":"trailing_protection_update","bar":b.at,"observed_at":b.at+STEP,
+                       "effective_from":b.at+STEP,"prior_stop_threshold":old,"stop_threshold":candidate,
+                       "completed_high_water":high_water,"actual_execution":False})
     def result(status,reason=None):
         return {"status":status,"reason":reason,"events":events,"entry_observed":entered>0,
                 "add_price_trigger_observed":entered>1,"partial_profit_trigger_observed":partial>0,
@@ -77,8 +102,11 @@ def evaluate(plan,bars,issued,maturity):
                 if b.low<=stop or b.high>=plan.exit[0].price or (len(plan.entry)>1 and b.high>=plan.entry[1].price):
                     return result("ambiguous","intrabar_entry_and_other_barrier")
                 entered=1;events.append({"kind":"entry_price_trigger","bar":b.at,"observed_at":event_time,"phase":"range_touch","normalized_price":entry.price})
+                # The high may precede a range-touch entry. Only the close
+                # is known to be at or after that observed touch.
+                advance_trailing(b,b.close)
                 continue
-        stop=max(x.stop for x in plan.entry[:entered])
+        stop=max([x.stop for x in plan.entry[:entered]]+([trailing_stop] if trailing_stop is not None else []))
         next_exit=plan.exit[partial]
         # A gap across an already active stop is observable at the open.
         if b.open<=stop:
@@ -122,6 +150,10 @@ def evaluate(plan,bars,issued,maturity):
             entered+=1;events.append({"kind":"favorable_add_price_trigger","bar":b.at,"observed_at":event_time,
                                      "phase":"open" if b.open>=add.price else "range_touch","normalized_price":max(b.open,add.price) if b.open>=add.price else add.price,
                                      "actual_add_confirmed":False})
+        # Never use this bar's high to manufacture a stop earlier in the
+        # same bar. After a completed entry-at-open or prior entry, the
+        # observed high is causally available for subsequent bars only.
+        advance_trailing(b,b.high)
     return result("neither" if entered else "no_entry","maturity_reached")
 
 def precommit(variant):

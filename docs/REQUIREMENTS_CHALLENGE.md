@@ -330,3 +330,37 @@ but neither final target nor stop by maturity for all 144 alternatives.
 Other sources, thresholds, trailing-stop and correlated capacity validation,
 adequate prospective samples and actual target-before-stop calibration
 remain unavailable. No promotion, no real source or execution.
+
+### Proposed trailing-protection and aggregate capacity stress (25 Dec)
+
+The separate `trailing-capacity --state-dir ... --phase audit|status`
+journal precommits ten deliberately constructed minute paths and fifteen
+capacity challenges separately for each of the four independent profiles
+(60 total). It contributes **zero** independent historical observations.
+The predeclared +4% activation and 2% distance are illustrative, not
+optimized. Only completed high-water may tighten the next bar's stop.
+A range-touch entry's earlier high is unknown, so only the known close
+qualifies on that bar. Highest active leg/trailing protection applies;
+no loosening, no retroactive stop, exact opening-gap observation and
+ambiguous intraminute ordering remain explicit. Existing path-stress
+behavior is unchanged unless the typed trailing policy is supplied.
+
+Capacity is a hypothetical dimensionless NAV snapshot, not an actual
+portfolio. Each candidate must bind to the same fresh profile-local
+snapshot, within one minute, with expiry and exact stock/sector identity.
+One selected alternative per stock/horizon; no combining mutually
+exclusive templates. Individual checks use the original snapshot; combined
+cash including fee reserves, stock across horizons, sector, position count,
+combined 1%-ADV, and gross stop loss are checked without assuming sale
+proceeds, offsets, favorable adds or actual positions. A distinct +3% of
+gross exposure synchronous gap scenario tests open risk and remaining
+daily/weekly/drawdown limits conservatively without diversification credit.
+This is not worst-case loss, a fitted correlation matrix, real liquidity,
+or a proposed allocation. Foreign/stale/unbound or inconsistent evidence
+vetoes the batch. Each profile is separate and Vidura is never active.
+One small distinct batch passes the arithmetic checks per profile; all
+other deliberately adversarial batches veto. All results remain
+NOT_READY, with no scores, fills, P&L, empirical probabilities or
+promotion. Realized-history trailing thresholds, projected liquidity,
+actual holder state, independent prospective horizon cohorts, and
+deterioration/failure review are still beyond this demonstration.
