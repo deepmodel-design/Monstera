@@ -87,3 +87,12 @@ valid short closing candle, incorrect timestamp, native routes and real access
 denial. This still uses complete synthetic bars with an explicit fixture
 coverage assertion, not actual Kite stream completeness, extended history
 coverage, source rights, or the 10-minute research SLA.
+
+The proposed [independent review protocol](INDEPENDENT_REVIEW_PROTOCOL.md)
+is a separate fixture-only executable for digest-bound per-case objective
+vetoes, mandated and separately sampled independent-role reviews, and a
+bounded correction/re-review audit. It uses fitted fictional report
+fingerprints and clearly labelled QA cases; it never calls actual AI,
+modifies the existing forecast journal, accesses real data or promotes a
+strategy. Actual validated priorities, separate AI reasoning quality,
+complete registry integration and measured production timing remain blocked.
