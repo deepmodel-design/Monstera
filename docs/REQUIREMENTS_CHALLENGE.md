@@ -166,3 +166,17 @@ addresses the universe integration and registry findings. Native candle
 composition and real source lookbacks, non-price context, calibrated
 regime/scenario/plan evidence, actual review quality, operational risk,
 throughput and permissions remain open.
+
+### Fourth corrective proposal: current candle evidence composition
+
+[Native current windows](NATIVE_CURRENT_WINDOWS.md) links the existing
+native-shaped fixture parser, explicit calendar, completed-prefix and
+calendar aggregation directly to fitted current feature windows in the
+new v2 registry. All seven intervals have 21 completed OHLCV bars and
+source/aggregation/current-window fingerprints with exact selected venue,
+token and cutoff. Missing minute, calendar gap, late receipt, reconnect,
+foreign identity, duplicates/future bars and conflicting overlapping
+daily/minute OHLCV fail closed, and blocked horizons remain visible.
+Prior v1 registry output remains unchanged. Historical folds and
+non-price context still toy; production lookback, source rights,
+actual independent review and latency/cost remain unresolved.

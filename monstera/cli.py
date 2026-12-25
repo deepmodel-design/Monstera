@@ -30,7 +30,7 @@ def main():
     rs=s.add_parser("research-snapshot");rs.add_argument("--state-dir",required=True);rs.add_argument("--port",type=int,default=8786)
     rv=s.add_parser("research-viewer");rv.add_argument("--origin",default="http://127.0.0.1:8786");rv.add_argument("--port",type=int,default=8787);rv.add_argument("--open",action="store_true")
     fr=s.add_parser("forecast-research");fr.add_argument("--state-dir",required=True);fr.add_argument("--targets",type=int,default=3)
-    ex=s.add_parser("experiment-fixture");ex.add_argument("--state-dir",required=True);ex.add_argument("--phase",choices=("freeze","review","mature","status"),required=True);ex.add_argument("--variant",choices=("complete","faults"),default="complete")
+    ex=s.add_parser("experiment-fixture");ex.add_argument("--state-dir",required=True);ex.add_argument("--phase",choices=("freeze","review","mature","status"),required=True);ex.add_argument("--variant",choices=("complete","faults","native-complete","native-gap","native-calendar-gap"),default="complete")
     rev=s.add_parser("review-fixture");rev.add_argument("--state-dir",required=True);rev.add_argument("--targets",type=int,default=3)
     revs=s.add_parser("review-status");revs.add_argument("--state-dir",required=True)
     cat=s.add_parser("strategy-catalog-fixture");cat.add_argument("--state-dir",required=True)
