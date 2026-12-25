@@ -16,6 +16,8 @@ jobs:
     env:
       PYTHONUNBUFFERED: '1'
       PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: 'utf-8'
       GIT_TERMINAL_PROMPT: '0'
     steps:
       - name: Exact public source, no credentials
@@ -59,3 +61,16 @@ jobs:
             if ($LASTEXITCODE) { $failed += $name; Write-Output "FAIL $name" } else { Write-Output "PASS $name" }
           }
           if ($failed.Count) { throw "Failed browser workflows: $failed" }
+      - name: Verify complete 60-session fixture dashboard in Windows browser
+        if: success() || failure()
+        shell: pwsh
+        run: |
+          $env:PYTHONPATH='.'
+          $state = Join-Path $env:MONSTERA_QA_OUTPUT 'extended-state'
+          New-Item -ItemType Directory -Path $state -Force | Out-Null
+          python tests/extended_runtime.py --state-dir (Join-Path $state 'league') --sessions 60
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tests/extended_runtime.py --state-dir (Join-Path $state 'league') --sessions 60 --audit-only
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tests/browser_extended_runtime.py --state-dir $state --sessions 60 --output (Join-Path $env:MONSTERA_QA_OUTPUT 'extended-view.png')
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
