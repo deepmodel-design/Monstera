@@ -123,6 +123,8 @@ jobs:
           $a = Approved 'A'
           $b = Approved 'B'
           if ($a -eq $b -or (Pointer).active -ne $a) { throw 'Initial activation mismatch' }
+          $registration = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{D0A3A9DB-39F3-4976-850B-E63D36A4D001}_is1'
+          if (-not (Test-Path -LiteralPath $registration)) { throw 'Native per-user uninstall registration missing' }
           InvokeInstalled 'launch'
           $py = Join-Path $app 'runtime\python.exe'
           & $py -I -S -c "import sys; assert sys.version_info[:3] == (3,14,11); print(sys.version)"
@@ -153,4 +155,17 @@ jobs:
           if ($null -ne (Pointer).active -or (Pointer).previous -ne $a) { throw 'Uninstall did not deactivate prior verified package' }
           if ((Get-FileHash $keep -Algorithm SHA256).Hash -ne $keepHash) { throw 'Separate fictional owner state changed' }
           if (-not (Test-Path (Join-Path $app "program\versions\$a.pyz"))) { throw 'Retained verified release missing' }
-          Write-Output 'Native Windows unsigned fixture Setup.exe install, refused foreign/active/broken upgrades, upgrade, rollback and uninstall passed; private fictional state preserved.'
+          if (Test-Path -LiteralPath $registration) { throw 'Uninstall registration remains' }
+          if (-not (Test-Path -LiteralPath (Join-Path $app 'native-install.marker') -PathType Leaf)) { throw 'Retained safe-root marker missing' }
+          # Reinstall after intentional program-history retention; no manual
+          # directory deletion or unsafe marker workaround.
+          Setup 'A' $true
+          if ((Pointer).active -ne $a -or -not (Test-Path -LiteralPath $registration)) { throw 'Reinstall activation or registration missing' }
+          if (-not (Test-Path (Join-Path $app "program\versions\$b.pyz"))) { throw 'Older verified release lost on reinstall' }
+          InvokeInstalled 'launch'
+          $uninstaller = @(Get-ChildItem $app -Filter 'unins*.exe' -File)
+          if ($uninstaller.Count -ne 1) { throw 'Expected one reinstalled native uninstaller' }
+          $p = Start-Process -FilePath $uninstaller[0].FullName -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART') -PassThru -Wait
+          if ($p.ExitCode -ne 0 -or (Test-Path $py) -or (Test-Path $shortcut) -or (Test-Path -LiteralPath $registration) -or $null -ne (Pointer).active) { throw 'Second native uninstall failed' }
+          if ((Get-FileHash $keep -Algorithm SHA256).Hash -ne $keepHash) { throw 'Separate fictional owner state changed after reinstall' }
+          Write-Output 'Native Windows unsigned fixture Setup.exe install, refused foreign/active/broken upgrades, upgrade, rollback, uninstall and reinstall passed; private fictional state preserved.'

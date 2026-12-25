@@ -42,7 +42,7 @@ Source: "{#StageDir}\runtime.zip"; Flags: dontcopy noencryption
 Source: "{#StageDir}\candidate.pyz"; Flags: dontcopy noencryption
 Source: "{#StageDir}\runtime\*"; DestDir: "{app}\runtime"; Flags: ignoreversion
 Source: "{#StageDir}\viewer_package.py"; DestDir: "{app}\tools"; Flags: ignoreversion
-Source: "{#StageDir}\native-install.marker"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#StageDir}\native-install.marker"; DestDir: "{app}"; Flags: ignoreversion uninsneveruninstall
 Source: "{#StageDir}\native-build-manifest.json"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]

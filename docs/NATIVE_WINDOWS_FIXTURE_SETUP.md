@@ -66,3 +66,32 @@ unchanged. The next native run explicitly verifies foreign marker
 creation and checksum before and after refusal, and includes bounded
 installer diagnostics. No installer can be distributed or recommended
 from the initial failing run.
+
+## Second native run: actual installation lifecycle accepted
+
+[Run 51795661778](https://github.com/deepmodel-design/Monstera/actions/runs/51795661778)
+job 160126968837 passed the exact source head
+`4405b75d75e0614406e1b4dce9c03b0ea6b4d3d6`, tree
+`657fa4042cac364378b79c22fb12737875dd2c4f`. Real unsigned fixture
+Setup.exe A was **25,278,267 bytes**, SHA-256
+`914aed3eb54f4ef131a18fb4565e9b0a86764953fcadfa1fc8bf1be16d9af721`;
+B was 25,280,901 bytes SHA-256
+`9a9b01e4b6dc2585cca434f619632966fc7f6037a7a72b99c15760833039a132`.
+The intentionally broken setup remained an acceptance test only.
+
+The before/after foreign marker hash matched exactly and initialization
+refused the foreign root. Actual clean A installed with exit 0, self-test
+launched bundled Python 3.14.11 x64, desktop shortcut and per-user
+uninstaller were present. The active-lock B attempt refused with exit 1,
+broken revision refused in staging with exit 7 leaving A active, B
+installed with exit 0, actual rollback reactivated A and the native
+uninstaller removed runtime/tools/shortcut and deactivated the retained
+approved history. Separate fictional owner state was unchanged.
+
+A follow-up retains the small safe-root recognition marker with the
+approved package history across uninstall, so a later clean reinstall
+can be independently tested without manually deleting historical
+releases. Verify actual registry removal and reinstallation, followed
+by a second uninstall on the standard disposable Windows runner.
+No artifacts uploaded, no signature, no owner-device install, no real
+market data or activated backend.

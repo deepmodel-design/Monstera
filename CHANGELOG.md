@@ -181,3 +181,5 @@ blocked; all NOT_READY, no independent AI review or preview.
 **Limitations:** Lab fixture viewer only; no executable uploaded, signing, actual owner laptop, production deployment or runtime fees.
 
 **Native build follow-up:** Initial CI produced three genuine unsigned native PE Setup.exe files but the foreign-directory preservation assertion failed. Refuse the fixed unsafe root at the earliest initialization event before wizard processing; retain the later root check and independently verify the marker hash before/after refusal. Actual native lifecycle remains unaccepted pending retest.
+
+**Native second run verified:** Real unsigned Lab fixture Setup.exe built and actual foreign/active/broken refusal, clean install with embedded Python, upgrade, rollback and Windows uninstall passed. Follow-up preserves the safe-root marker with retained approved package history and explicitly exercises native registration/reinstall plus second uninstall. No distribution or actual owner device claim.
