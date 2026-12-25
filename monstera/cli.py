@@ -30,6 +30,7 @@ def main():
     rs=s.add_parser("research-snapshot");rs.add_argument("--state-dir",required=True);rs.add_argument("--port",type=int,default=8786)
     rv=s.add_parser("research-viewer");rv.add_argument("--origin",default="http://127.0.0.1:8786");rv.add_argument("--port",type=int,default=8787);rv.add_argument("--open",action="store_true")
     fr=s.add_parser("forecast-research");fr.add_argument("--state-dir",required=True);fr.add_argument("--targets",type=int,default=3)
+    cg=s.add_parser("calibration-gate");cg.add_argument("--state-dir",required=True);cg.add_argument("--phase",choices=("audit","status"),default="audit");cg.add_argument("--variant",choices=("complete","missing-context","missing-minute","missing-label","late-label","foreign-label"),default="complete")
     cc=s.add_parser("candidate-contract");cc.add_argument("--state-dir",required=True);cc.add_argument("--phase",choices=("audit","status"),default="audit");cc.add_argument("--variant",choices=("complete","missing-benchmark","late-benchmark","volatile","context-missing","late-review"),default="complete")
     fold=s.add_parser("intraday-composed-fold");fold.add_argument("--state-dir",required=True);fold.add_argument("--phase",choices=("audit","status"),default="audit");fold.add_argument("--variant",choices=("complete","missing-minute","missing-context"),default="complete")
     ha=s.add_parser("historical-feasibility");ha.add_argument("--state-dir",required=True);ha.add_argument("--phase",choices=("audit","status"),default="audit")
@@ -128,6 +129,9 @@ def main():
     elif a.command=="forecast-research":
         from .forecast_research import run_fixture
         print(canonical(run_fixture(a.state_dir,a.targets)))
+    elif a.command=="calibration-gate":
+        from .calibration_gate import run as calibration_gate
+        print(canonical(calibration_gate(a.state_dir,a.phase,a.variant)))
     elif a.command=="candidate-contract":
         from .candidate_contract import run as candidate_contract
         print(canonical(candidate_contract(a.state_dir,a.phase,a.variant)))
