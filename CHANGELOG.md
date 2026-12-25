@@ -170,3 +170,5 @@ blocked; all NOT_READY, no independent AI review or preview.
 **Windows follow-up:** The first native CI run found a redirected NUL input timeout in the private viewer prompt. Add a genuine native console precondition before all existing private token/recovery prompts, keep no-echo behavior, and include actual redirected console/pipe regression. No false acceptance claims; independent full tests and Windows rerun required.
 
 **Second Windows follow-up:** Actual native console correction, all Lab and Trader package tests passed; corrupted governed journal revealed a Windows file handle retention error. Close failed SQLite initialization immediately, keep original error/veto, verify no corrupted source change and no temporary handle leak. Subsequent native and full regression required.
+
+**Third Windows follow-up:** All 30 targeted native Windows tests passed, including both earlier defects. The actual Edge desktop layout assertion failed; distinguish requested viewport from scrollbar-excluded content width and emit safe renderer metrics before assertion. Browser acceptance is not yet verified.

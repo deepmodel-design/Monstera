@@ -582,7 +582,7 @@
       "evidence": {
         ".github/workflows/windows-fixture-acceptance.yml": "cd2cc2d87b44c5af47c7ded5922c4529d4fc530fb36fc28e726a87cd0253be6b",
         "docs/GOVERNED_PRIVATE_VIEWER.md": "900c046470885e87cc218dd27c10f56d81d715d488be29c60f1591771ac20382",
-        "docs/WINDOWS_FIXTURE_ACCEPTANCE.md": "daba45c5f5a1f3d796c5c58f4f3a9f0e374017d2ed513e6263fe8bff63a6f4c0",
+        "docs/WINDOWS_FIXTURE_ACCEPTANCE.md": "70c9a651ae557f7807a5007d3769df492614a4e5cf70068f17addee55ad23b33",
         "monstera/governed_snapshot.py": "e5f7564e29b00e6f83302032c1b541fadf06b57006b2d1f77bdd7dbdfde9d898",
         "monstera/governed_view.py": "804b7d40442e269949978c723b4a23d054db351e2981ace2310a509115d0c444",
         "monstera/journal.py": "b85ffa4436341b6ab94424210d3c8b8805cc6f398220f3ab28f53ac8cf165429",
@@ -595,7 +595,7 @@
         "packaging/trader_package.py": "9ac2196be703a0207a88282957bc6f446e5eee5ecc67f2f81ccf57a1b495a90b",
         "packaging/viewer_entry.py": "f1421e841c58a2716d074087f3394d45daebc02604d2ff77de1c8fa724af1827",
         "packaging/viewer_package.py": "329365509586e6beeedf122b689b69d1d874e4d3adeac89187156b2bfd62bdcb",
-        "packaging/windows_browser_fixture.py": "6a2c2530c92818fe54efd1601ced5d0970eae8b6433a643416cb44baf7e52156",
+        "packaging/windows_browser_fixture.py": "236f98640df74eb6526c088298f5e7086a3b5243fc4436871d9201e4016eced3",
         "tests/test_governed_view.py": "87862d5d90e854228e3435df2727908690ea10403fa0c70ebeba9ed4f807da6e",
         "tests/test_journal_open_guard.py": "508eb02d9fdbc7f8f46b1c32bcb72822eb3dedda10eb3539c8de8fe090401919",
         "tests/test_terminal.py": "0589736d4120ea05b4f5169061005bb630ecffbe31c1c281d0698a963c11c3ee",
@@ -608,7 +608,7 @@
         21,
         43
       ],
-      "remaining": "Portable .pyz/.cmd Linux verified; real Windows console, Lab and Trader package tests passed after console correction. Corrupt governed SQLite constructor revealed cleanup defect; follow-up test and browser result pending. Native signed Setup.exe and owner device remain open.",
+      "remaining": "Actual Windows run 3 passed all 30 portable Lab/Trader/governed/console/journal tests, first two native defects corrected. Browser assertion failed; follow-up viewport/content width check pending. Native signed Setup.exe and owner device remain open.",
       "title": "Independent install/update/rollback/uninstall and GUI"
     },
     {

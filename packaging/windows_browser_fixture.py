@@ -111,7 +111,7 @@ def main():
                                   "mobile":name=="narrow"}})
                     metrics=call("POST",prefix+"/execute/sync",{"script":"""
 const body=document.body, root=document.documentElement;
-return {title:document.title, viewport:root.clientWidth, page:root.scrollWidth,
+return {title:document.title, viewport:window.innerWidth, content_width:root.clientWidth, page:root.scrollWidth,
         cards:document.querySelectorAll('section.card').length,
         hasCoverage:body.innerText.includes('7/8'),
         hasVeto:body.innerText.includes('NOT_READY') && body.innerText.includes('Coverage incomplete'),
@@ -119,9 +119,12 @@ return {title:document.title, viewport:root.clientWidth, page:root.scrollWidth,
         visible:body.getBoundingClientRect().height>200,
         textLeak:body.innerText.includes('MONSTERA_VIEW_TOKEN')};
 ""","args":[]})
+                    # Log narrowly allowlisted renderer measurements even
+                    # on a failing check, never the page URL or session token.
+                    print(json.dumps({"viewport_case":name,**metrics},sort_keys=True),flush=True)
                     if (not metrics["hasCoverage"] or not metrics["hasVeto"] or not metrics["hasNoBill"]
                         or not metrics["visible"] or metrics["textLeak"] or metrics["cards"]!=4
-                        or abs(metrics["viewport"]-width)>2 or metrics["page"]>metrics["viewport"]+2):
+                        or abs(metrics["viewport"]-width)>2 or metrics["page"]>metrics["content_width"]+2):
                         raise RuntimeError(f"Layout or verified fixture content failed: {name}")
                     # Screenshot is actual browser output, not a synthetic image.
                     # No PNG upload or artifact storage; log hash/length only.

@@ -68,3 +68,16 @@ rethrowing the original database error. A new actual corrupt-file test
 retains the connection/exception and proves the handle is closed and the
 file can be removed. The original failure and successful subtests remain
 recorded; full native browser verification still requires the next run.
+
+## Third actual run and layout measurement correction
+
+[Run 51793437733](https://github.com/deepmodel-design/Monstera/actions/runs/51793437733)
+passed all 30 Windows focused tests (four console, two journal, twelve
+Lab, seven Trader, and five governed). Both previously observed Windows
+faults passed their exact regressions. The browser step confirmed EdgeDriver
+159.0.4402.55 and reached actual desktop layout assertion, but failed;
+browser smoke is not yet a pass. The follow-up distinguishes
+`window.innerWidth` (requested viewport) from `documentElement.clientWidth`
+(usable content width excluding the vertical scrollbar), compares overflow
+to usable content width, and records bounded nonsecret measurements even
+on failure. It does not remove any verified fixture content assertions.
