@@ -124,3 +124,16 @@ static evidence hash/CLI inventory, dependency edges and drift tests.
 **Limitations:** All remain NOT_READY; this is not a new composed runtime,
 market validation, installer or spending authorization.
 **Next:** Bind forecast, plan, risk, deterioration, review and preview in one immutable fictional workflow.
+
+## 2026-12-25 — proposed shared historical evidence chain (review required)
+**Added:** One sealed native calibration, path and deterioration workflow
+with exact candidate identity, coverage checks and explicit veto reasons.
+**Changed:** No existing source modules or journals changed; previous
+requirements inventory remains a dated snapshot.
+**Fixed:** No separate mock candidate roster substituted for shared historical
+evidence, no path proof accepted for foreign labels or geometry.
+**Tests:** Focused identity, coverage, missing label and interruption regressions;
+actual separate module entry point and full offline suite required.
+**Limitations:** Historical fictional evidence only; all NOT_READY; risk,
+independent review and any fresh preview/notice remain unbound and prohibited.
+**Next:** Exact prospective risk/review identity contract and restart adapter.
