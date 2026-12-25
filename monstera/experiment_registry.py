@@ -18,10 +18,11 @@ from .ledger import rows, append
 from .runner import lease
 from .universe_demo import fixture_universe
 from .universe import screen, LiquidityPolicy
+from .native_windows import NATIVE_SCHEMA,NATIVE_VARIANTS,fixture_batch,compose
 
 SCHEMA="fixture-integrated-experiment-v1"
 PHASES=("manifest","fitted","frozen","reviewed","matured")
-VARIANTS=("complete","faults")
+VARIANTS=("complete","faults",*NATIVE_VARIANTS)
 
 def fixture_manifest(variant):
     if variant not in VARIANTS: raise ValueError("unknown fixture variant")
@@ -45,12 +46,18 @@ def fixture_manifest(variant):
     # Delisted symbols remain in historical source, not a currently listed case.
     retired=sorted({r.isin for r in u.records}-identities)
     grid=[(m["target"],h,p) for m in members for h in Horizon for p in PROFILES]
-    return plain({"schema":SCHEMA,"variant":variant,"cutoff":at,
+    manifest={"schema":SCHEMA,"variant":variant,"cutoff":at,
         "source_digest":digest((u.records,u.masters,u.restrictions,u.calendar.sessions,bars,LiquidityPolicy())),
         "screen_digest":digest(q),"venue_rows":len(q["rows"]),"members":members,
         "historical_excluded":retired,"grid":grid,"fold_counts":[TRAIN,CAL,VALID],
         "horizon_intervals":{h:INTERVALS[h] for h in Horizon},
-        "comparator":"fictional-passive-v1","actual_data":False,"promotion_allowed":False})
+        "comparator":"fictional-passive-v1","actual_data":False,"promotion_allowed":False}
+    if variant in NATIVE_VARIANTS:
+        manifest["schema"]=NATIVE_SCHEMA
+        manifest["native_sources"]={m["target"]:fixture_batch(m["isin"],m["selected_exchange"],m["selected_symbol"],at,variant).fingerprint
+                                    for m in members if m["eligible"]}
+        manifest["current_windows"]="native-fixture";manifest["historical_folds"]="toy-snapshot-v1";manifest["context"]="toy-context-v1"
+    return plain(manifest)
 
 def build(manifest):
     """Exact derived case grid, no prospective labels. Expected deterministic fixtures."""
@@ -58,7 +65,11 @@ def build(manifest):
     at=datetime.fromisoformat(manifest["cutoff"])
     cases=[]; predictions={}; observations={}; review_cases=[]
     for member in manifest["members"]:
-        target=member["target"]
+        target=member["target"];native=None
+        if member["eligible"] and manifest["variant"] in NATIVE_VARIANTS:
+            batch=fixture_batch(member["isin"],member["selected_exchange"],member["selected_symbol"],at,manifest["variant"])
+            if batch.fingerprint!=manifest["native_sources"][target]:raise ValueError("native precommit mismatch")
+            native=compose(batch)
         for h in Horizon:
             common=None;blocked=None;hist=None;s=None;seed=None
             if not member["eligible"]:
@@ -71,10 +82,20 @@ def build(manifest):
                     except ValueError:blocked="required_interval_missing"
                     else:raise AssertionError("incomplete snapshot accepted")
                 windows=s.windows[:-1] if blocked=="required_interval_missing" else s.windows
+                native_meta=None
+                if native is not None:
+                    available={w.interval:w for w in native.windows}
+                    windows=tuple(available[i] for i in INTERVALS[h] if i in available)
+                    gaps={i:reason for i,reason in native.issues if i in INTERVALS[h]}
+                    if tuple(w.interval for w in windows)!=INTERVALS[h] or gaps:
+                        blocked="native_evidence_invalid"
+                    else:s=replace(s,windows=windows)
+                    native_meta={"source_digest":native.source_digest,"proofs":[p for p in native.proofs if p["interval"] in INTERVALS[h]],"issues":gaps}
                 common={"snapshot":digest(s) if blocked is None else None,
                          "attempted_windows":digest(windows),"windows":{w.interval:w.evidence.content_sha256 for w in windows},
                          "context":s.context.content_sha256,"train":digest(hist[:TRAIN]),
                          "calibration":digest(hist[TRAIN:TRAIN+CAL]),"holdout":digest(hist[TRAIN+CAL:])}
+                if native_meta is not None:common["native"]=native_meta
             for p in PROFILES:
                 key=digest((p,target,h));f=None;m=None;reason=blocked;attempted_holdout=None
                 if reason is None:
@@ -100,7 +121,7 @@ def build(manifest):
                     model=f.model_version if f else "fixture-blocked"
                     c=Case(p,target,h,model,digest((digest(manifest),row)),at,
                            at+timedelta(minutes=10 if h==Horizon.INTRADAY else 120),
-                           (reason!="required_interval_missing",
+                           (reason not in ("required_interval_missing","native_evidence_invalid"),
                             reason!="fit_or_chronology_invalid",passed,reason!="universe_ineligible"),
                            "candidate" if passed else "uncertain" if reason and reason!="universe_ineligible" else "routine")
                     row["review_case_digest"]=c.fingerprint
@@ -113,7 +134,7 @@ def build(manifest):
 
 def expected_review(manifest,cases,review_cases):
     """Explicit fixture role doubles; no real AI or reviewer quality claim."""
-    seed=digest((SCHEMA,digest(manifest),"review-seed"))
+    seed=digest((manifest["schema"],digest(manifest),"review-seed"))
     spec=roster(review_cases,seed);st=State(spec)
     by_key={x["case"]:x for x in cases}
     primary=[];replies={}
@@ -286,7 +307,7 @@ class Experiment:
             total_h=len({r["target"] for r in selected})
             coverage.append({"horizon":h,"planned_cohorts":total_h,"matched":matched_h,"unscored":total_h-matched_h,
                 "blocked_cases":sum(r["blocked"] is not None for r in selected)})
-        return {"schema":SCHEMA,"phase":phase,"actual_data":False,"promotion_allowed":False,
+        return {"schema":manifest["schema"] if manifest else SCHEMA,"phase":phase,"actual_data":False,"promotion_allowed":False,
                 "manifest":manifest,"case_counts":dict(counts),"planned_cases":len(cases),
                 "expected_cohorts":expected_cohorts,"matched_cohorts":matched,"unscored_cohorts":expected_cohorts-matched,
                 "fixture_reviewed_candidates":len(reviewed),"real_approvals":0,"model_calls":0,
