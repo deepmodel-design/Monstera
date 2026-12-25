@@ -7,11 +7,13 @@ import sys
 import warnings
 
 from monstera.research_viewer import ResearchClient, ResearchViewer, serve_viewer
+from monstera.governed_view import GovernedClient, GovernedViewer, serve_viewer as serve_governed_viewer
 
 
 def main():
     parser = argparse.ArgumentParser(description="Monstera fictional research viewer")
-    parser.add_argument("--origin", default="http://127.0.0.1:8786")
+    parser.add_argument("--mode",choices=("research","governed"),default="research")
+    parser.add_argument("--origin")
     parser.add_argument("--port", type=int, default=8787)
     parser.add_argument("--open", action="store_true")
     parser.add_argument("--self-test", action="store_true")
@@ -20,7 +22,7 @@ def main():
         # Validate imports, loopback restrictions and server construction without
         # connecting to a remote endpoint, reading data or asking for a token.
         client = ResearchClient("http://127.0.0.1:8786", secrets.token_urlsafe(40))
-        with ResearchViewer(client, 0):
+        with ResearchViewer(client, 0), GovernedViewer(GovernedClient("http://127.0.0.1:8796", secrets.token_urlsafe(40)),0):
             print("Monstera fictional viewer self-test OK")
         return
     if not os.environ.get("MONSTERA_VIEW_TOKEN"):
@@ -30,7 +32,8 @@ def main():
         with warnings.catch_warnings():
             warnings.simplefilter("error", getpass.GetPassWarning)
             os.environ["MONSTERA_VIEW_TOKEN"] = getpass.getpass("Private viewer token: ")
-    serve_viewer(args.origin, args.port, args.open)
+    if args.mode=="governed":serve_governed_viewer(args.origin or "http://127.0.0.1:8796",args.port,args.open)
+    else:serve_viewer(args.origin or "http://127.0.0.1:8786",args.port,args.open)
 
 
 if __name__ == "__main__":

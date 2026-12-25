@@ -29,6 +29,9 @@ def main():
     fv=s.add_parser("forecast-viewer");fv.add_argument("--origin",default="http://127.0.0.1:8776");fv.add_argument("--port",type=int,default=8777);fv.add_argument("--open",action="store_true")
     rs=s.add_parser("research-snapshot");rs.add_argument("--state-dir",required=True);rs.add_argument("--port",type=int,default=8786)
     rv=s.add_parser("research-viewer");rv.add_argument("--origin",default="http://127.0.0.1:8786");rv.add_argument("--port",type=int,default=8787);rv.add_argument("--open",action="store_true")
+    gs=s.add_parser("governed-snapshot");gs.add_argument("--state-dir",required=True);gs.add_argument("--port",type=int,default=8796)
+    gs.add_argument("--budget-variant",default="complete");gs.add_argument("--review-variant",default="agree");gs.add_argument("--upstream-variant",default="complete");gs.add_argument("--restart-variant",default="restart-before-issue")
+    gv=s.add_parser("governed-viewer");gv.add_argument("--origin",default="http://127.0.0.1:8796");gv.add_argument("--port",type=int,default=8797);gv.add_argument("--open",action="store_true")
     fr=s.add_parser("forecast-research");fr.add_argument("--state-dir",required=True);fr.add_argument("--targets",type=int,default=3)
     ma=s.add_parser("missed-alerts");ma.add_argument("--state-dir",required=True);ma.add_argument("--phase",choices=("audit","status"),default="audit");ma.add_argument("--variant",choices=("complete","missing-acceptance","late-receipt","foreign-receipt","stale-review","duplicate-replay"),default="complete")
     dg=s.add_parser("deterioration");dg.add_argument("--state-dir",required=True);dg.add_argument("--phase",choices=("audit","status"),default="audit");dg.add_argument("--variant",choices=("complete","missing-context","missing-minute","missing-label","late-label","foreign-label"),default="complete")
@@ -129,6 +132,12 @@ def main():
         serve_snapshot(a.state_dir,a.port)
     elif a.command=="research-viewer":
         from .research_viewer import serve_viewer
+        serve_viewer(a.origin,a.port,a.open)
+    elif a.command=="governed-snapshot":
+        from .governed_snapshot import serve_snapshot
+        serve_snapshot(a.state_dir,a.port,budget_variant=a.budget_variant,review_variant=a.review_variant,upstream_variant=a.upstream_variant,restart_variant=a.restart_variant)
+    elif a.command=="governed-viewer":
+        from .governed_view import serve_viewer
         serve_viewer(a.origin,a.port,a.open)
     elif a.command=="forecast-research":
         from .forecast_research import run_fixture

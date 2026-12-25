@@ -1,11 +1,12 @@
 {
+  "amendment": "Governed viewer route and package evidence updated in the pending proposal; original reviewed_head and reviewed_main describe the prior audit baseline. No readiness change.",
   "common": {
     "docs/CLOUD_AI_DATA_COSTS.md": "ebb3238025fb7532907e0678eef2825227d1da7515c16aa19111dab8493cc7c1",
     "docs/FORECAST_BOUNDARY.md": "151a8dd9cde682026e44c12b8fae248af591e8c0b63c31aa6a0f36011d001039",
     "docs/LAB_TRADER_SPEC.md": "ddb16875e108b754e158419c7157658ec6ceccead8b51cee6bba1d6d73c23b76",
     "docs/NEXT_GENERATION_SPEC.md": "28580da6682a0d7c7716038283433acce4ad9e7dd1b76ae78a6bd46bcf6b04e5",
     "docs/REQUIREMENTS_CHALLENGE.md": "d8c0c585aed1abe0d75a4bb3a939b911ebc436c40168da58d054e34c43b7d8d2",
-    "monstera/cli.py": "58d562988abe4501a7358e89472e4d6f0caa9f69cb10205e45d7c7c424ee4658"
+    "monstera/cli.py": "0539bd636d37f9200e14157c29ac03b93f2fd671e4fb026fdcfba00001fb3a2f"
   },
   "reviewed_head": "9d465aef6ece988834b49c58234b8cec98e602fa",
   "reviewed_main": "123b642da2ff3e1dc306e6ff4af9399830b9a935",
@@ -460,15 +461,22 @@
       "classification": "F/P/B",
       "commands": [
         "trader-viewer",
-        "research-viewer"
+        "research-viewer",
+        "governed-snapshot",
+        "governed-viewer"
       ],
       "evidence": {
+        "docs/GOVERNED_PRIVATE_VIEWER.md": "900c046470885e87cc218dd27c10f56d81d715d488be29c60f1591771ac20382",
+        "monstera/governed_snapshot.py": "e5f7564e29b00e6f83302032c1b541fadf06b57006b2d1f77bdd7dbdfde9d898",
+        "monstera/governed_view.py": "804b7d40442e269949978c723b4a23d054db351e2981ace2310a509115d0c444",
         "monstera/research_viewer.py": "6618e6c9a7be354a488986d77e62d805ce5800a5ac8e2042b5d81a74d80a27a9",
         "monstera/trader_viewer.py": "e4ecb5be93b48f9b98727f0f06a3e488f8d4cb8bc1d638760435e54c64cd2df7",
         "packaging/Setup.cmd": "c371a867f74f0b9ab4cc00ed74eab4701278ab3530c3f920cb2f838883ed9586",
         "packaging/TraderSetup.cmd": "e26c62eb2d67606f8410f6d4c7de168559febd1b10378d91dafc63cbde750384",
         "packaging/trader_package.py": "05c234e4cc25b9f64ea7532ede53bb92d366b0d66f9b7e00c7059016673055fc",
-        "packaging/viewer_package.py": "99aa6d4626402bac3d75a356787dc81b9b4f3c3b8f13e149fcce46459f84fd47",
+        "packaging/viewer_entry.py": "e0b90da3a36be5b191d9a4d3723bb4c4b762b2f60365b5a6fcea704f896ab4c7",
+        "packaging/viewer_package.py": "f6f738a0e6f477f75627e3f5806dea8b556b7a7d1547acd5c36f9b8c6123ace2",
+        "tests/test_governed_view.py": "87862d5d90e854228e3435df2727908690ea10403fa0c70ebeba9ed4f807da6e",
         "tests/test_trader_package.py": "f4ef3ee17ea9c67805090f6f5a4b2933b8d6f71bcbacb9426112ea1104aa137d",
         "tests/test_viewer_package.py": "da04940d3ec643716b559cc98a15ec0641eb978dbf7b4e59068a32fe294cec3c"
       },
@@ -477,7 +485,7 @@
         11,
         21
       ],
-      "remaining": "Portable .pyz and .cmd verified in Linux; no signed native Setup.exe or actual Windows acceptance.",
+      "remaining": "Portable .pyz and .cmd plus governed read-only route verified in Linux; no signed native Setup.exe or actual Windows acceptance. Browser rendering verification remains separate.",
       "title": "Independent install/update/rollback/uninstall and GUI"
     },
     {
