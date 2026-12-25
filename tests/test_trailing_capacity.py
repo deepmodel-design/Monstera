@@ -1,4 +1,7 @@
 import tempfile
+import subprocess
+import sys
+import json
 import unittest
 from dataclasses import replace
 from datetime import timedelta
@@ -66,6 +69,13 @@ class TrailingCapacityTest(unittest.TestCase):
                 self.assertEqual(original["issues"],other["issues"],n)
                 self.assertEqual(original["gates"],other["gates"],n)
                 self.assertEqual(original["correlated_gap_stress"],other["correlated_gap_stress"],n)
+    def test_cli_dispatch_and_legacy_demo(self):
+        def cli(*args):
+            p=subprocess.run([sys.executable,"-m","monstera.cli",*args],capture_output=True,text=True,check=True)
+            return json.loads(p.stdout)
+        with tempfile.TemporaryDirectory() as r, tempfile.TemporaryDirectory() as demo:
+            self.assertEqual(cli("trailing-capacity","--state-dir",r),cli("trailing-capacity","--state-dir",r,"--phase","status"))
+            self.assertTrue(cli("demo","--state-dir",demo))
     def test_sealed_plan_before_evaluation_and_resume(self):
         with tempfile.TemporaryDirectory() as r:
             with patch("monstera.trailing_capacity.evaluate",side_effect=RuntimeError("interrupted")):

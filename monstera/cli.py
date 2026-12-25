@@ -132,8 +132,8 @@ def main():
         from .forecast_research import run_fixture
         print(canonical(run_fixture(a.state_dir,a.targets)))
     elif a.command=="trailing-capacity":
-        from .trailing_capacity import run
-        print(canonical(run(a.state_dir,a.phase)))
+        from .trailing_capacity import run as trailing_capacity
+        print(canonical(trailing_capacity(a.state_dir,a.phase)))
     elif a.command=="path-stress":
         from .path_stress import run as path_stress
         print(canonical(path_stress(a.state_dir,a.phase,a.variant)))
