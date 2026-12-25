@@ -19,10 +19,13 @@ from .runner import lease
 from .universe_demo import fixture_universe
 from .universe import screen, LiquidityPolicy
 from .native_windows import NATIVE_SCHEMA,NATIVE_VARIANTS,fixture_batch,compose
+from .current_context import CONTEXT_SCHEMA,CONTEXT_VARIANTS,fixture_batch as context_batch,compose as compose_context,apply as apply_context
 
 SCHEMA="fixture-integrated-experiment-v1"
 PHASES=("manifest","fitted","frozen","reviewed","matured")
-VARIANTS=("complete","faults",*NATIVE_VARIANTS)
+VARIANTS=("complete","faults",*NATIVE_VARIANTS,*CONTEXT_VARIANTS)
+
+def native_variant(variant):return "native-complete" if variant in CONTEXT_VARIANTS else variant
 
 def fixture_manifest(variant):
     if variant not in VARIANTS: raise ValueError("unknown fixture variant")
@@ -52,11 +55,14 @@ def fixture_manifest(variant):
         "historical_excluded":retired,"grid":grid,"fold_counts":[TRAIN,CAL,VALID],
         "horizon_intervals":{h:INTERVALS[h] for h in Horizon},
         "comparator":"fictional-passive-v1","actual_data":False,"promotion_allowed":False}
-    if variant in NATIVE_VARIANTS:
+    if variant in (*NATIVE_VARIANTS,*CONTEXT_VARIANTS):
         manifest["schema"]=NATIVE_SCHEMA
-        manifest["native_sources"]={m["target"]:fixture_batch(m["isin"],m["selected_exchange"],m["selected_symbol"],at,variant).fingerprint
+        manifest["native_sources"]={m["target"]:fixture_batch(m["isin"],m["selected_exchange"],m["selected_symbol"],at,native_variant(variant)).fingerprint
                                     for m in members if m["eligible"]}
         manifest["current_windows"]="native-fixture";manifest["historical_folds"]="toy-snapshot-v1";manifest["context"]="toy-context-v1"
+    if variant in CONTEXT_VARIANTS:
+        manifest["schema"]=CONTEXT_SCHEMA;manifest["context"]="point-in-time-fixture-v1"
+        manifest["context_sources"]={m["target"]:context_batch(m["isin"],at,variant).fingerprint for m in members if m["eligible"]}
     return plain(manifest)
 
 def build(manifest):
@@ -65,11 +71,15 @@ def build(manifest):
     at=datetime.fromisoformat(manifest["cutoff"])
     cases=[]; predictions={}; observations={}; review_cases=[]
     for member in manifest["members"]:
-        target=member["target"];native=None
-        if member["eligible"] and manifest["variant"] in NATIVE_VARIANTS:
-            batch=fixture_batch(member["isin"],member["selected_exchange"],member["selected_symbol"],at,manifest["variant"])
+        target=member["target"];native=None;context=None
+        if member["eligible"] and manifest["variant"] in (*NATIVE_VARIANTS,*CONTEXT_VARIANTS):
+            batch=fixture_batch(member["isin"],member["selected_exchange"],member["selected_symbol"],at,native_variant(manifest["variant"]))
             if batch.fingerprint!=manifest["native_sources"][target]:raise ValueError("native precommit mismatch")
             native=compose(batch)
+        if member["eligible"] and manifest["variant"] in CONTEXT_VARIANTS:
+            raw=context_batch(member["isin"],at,manifest["variant"])
+            if raw.fingerprint!=manifest["context_sources"][target]:raise ValueError("context precommit mismatch")
+            context=compose_context(raw)
         for h in Horizon:
             common=None;blocked=None;hist=None;s=None;seed=None
             if not member["eligible"]:
@@ -91,11 +101,17 @@ def build(manifest):
                         blocked="native_evidence_invalid"
                     else:s=replace(s,windows=windows)
                     native_meta={"source_digest":native.source_digest,"proofs":[p for p in native.proofs if p["interval"] in INTERVALS[h]],"issues":gaps}
+                if context is not None:
+                    if context.features is None or context.issues:blocked=blocked or "context_evidence_invalid"
+                    elif blocked is None:s=apply_context(s,context)
                 common={"snapshot":digest(s) if blocked is None else None,
                          "attempted_windows":digest(windows),"windows":{w.interval:w.evidence.content_sha256 for w in windows},
                          "context":s.context.content_sha256,"train":digest(hist[:TRAIN]),
                          "calibration":digest(hist[TRAIN:TRAIN+CAL]),"holdout":digest(hist[TRAIN+CAL:])}
                 if native_meta is not None:common["native"]=native_meta
+                if context is not None:
+                    common["context_proof"]={"proof":context.proof,"issues":context.issues}
+                    if blocked is not None:common["context"]=None
             for p in PROFILES:
                 key=digest((p,target,h));f=None;m=None;reason=blocked;attempted_holdout=None
                 if reason is None:
@@ -121,7 +137,7 @@ def build(manifest):
                     model=f.model_version if f else "fixture-blocked"
                     c=Case(p,target,h,model,digest((digest(manifest),row)),at,
                            at+timedelta(minutes=10 if h==Horizon.INTRADAY else 120),
-                           (reason not in ("required_interval_missing","native_evidence_invalid"),
+                           (reason not in ("required_interval_missing","native_evidence_invalid","context_evidence_invalid"),
                             reason!="fit_or_chronology_invalid",passed,reason!="universe_ineligible"),
                            "candidate" if passed else "uncertain" if reason and reason!="universe_ineligible" else "routine")
                     row["review_case_digest"]=c.fingerprint

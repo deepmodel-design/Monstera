@@ -180,3 +180,18 @@ daily/minute OHLCV fail closed, and blocked horizons remain visible.
 Prior v1 registry output remains unchanged. Historical folds and
 non-price context still toy; production lookback, source rights,
 actual independent review and latency/cost remain unresolved.
+
+### Fifth corrective proposal: point-in-time context composition
+
+[Current context](CURRENT_CONTEXT.md) binds the existing EvidenceStore and
+ResearchView to current native-shaped candle features under a versioned
+v3 fixture manifest. Explicit exact source coverage, LIVE receipts,
+comparable normalized financials, required dated domestic/global macro,
+filing/news event identity deduplication and inert document text are
+enforced. Future/late records cannot alter earlier source/feature hashes;
+absent/withdrawn/conflicting/stale evidence is a blocked case, distinct
+from completely observed no-news. Model actually consumes bounded toy
+derived features, not random current context values. Earlier fixture
+schemas remain unchanged. Native historical training folds, real publisher
+rights/coverage, causal/calibrated features, actual independent AI, full
+workflow cost and latency still gated.
