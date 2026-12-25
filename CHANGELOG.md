@@ -185,3 +185,8 @@ blocked; all NOT_READY, no independent AI review or preview.
 **Native second run verified:** Real unsigned Lab fixture Setup.exe built and actual foreign/active/broken refusal, clean install with embedded Python, upgrade, rollback and Windows uninstall passed. Follow-up preserves the safe-root marker with retained approved package history and explicitly exercises native registration/reinstall plus second uninstall. No distribution or actual owner device claim.
 
 **Native third run verified:** Actual Windows unsigned Lab fixture Setup.exe clean install, foreign/active/broken refusal, upgrade, rollback, real uninstall registration removal, clean reinstallation and second uninstall passed; official embedded Python checksum and actual PE digests recorded. Retained prior verified package history and separate fictional state unchanged. Requirements audit now distinguishes native Lab fixture acceptance from remaining native Trader, signing, physical owner device and all production gates.
+
+## 2026-12-25 — proposed distinct native Trader fixture installer (review required)
+**Added:** Separate native Trader current-user Setup.exe source, official pinned embedded runtime, explicit local fictional-state folder chooser and exact sibling installer import, native lifecycle and ten-tab private HTTP QA, independent Lab coexistence check.
+**Tests:** Three offline package and safe command staging checks; actual Windows native build and lifecycle pending.
+**Limitations:** Unsigned read-only fictional viewer; no real data, credentials, live execution, owner-device or public binary upload.
