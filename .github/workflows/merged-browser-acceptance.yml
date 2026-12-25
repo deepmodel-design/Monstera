@@ -1,0 +1,61 @@
+name: Merged offline applications browser acceptance
+on:
+  push:
+    branches:
+      - proposal/merged-e2e-browser-qa
+permissions:
+  contents: read
+concurrency:
+  group: merged-offline-browser-acceptance-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  windows-browser:
+    if: github.repository == 'deepmodel-design/Monstera' && github.event.repository.private == false
+    runs-on: windows-2025
+    timeout-minutes: 25
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - name: Exact public source, no credentials
+        shell: pwsh
+        run: |
+          git init .
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          git fetch --depth 1 https://github.com/deepmodel-design/Monstera.git $env:GITHUB_SHA
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          git checkout --detach FETCH_HEAD
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if ((git rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'Unexpected source' }
+          git rev-parse HEAD
+          git rev-parse 'HEAD^{tree}'
+          python --version
+      - name: Verify actual preinstalled Edge and install only free test driver
+        shell: pwsh
+        run: |
+          $edge = Join-Path ${env:ProgramFiles(x86)} 'Microsoft\Edge\Application\msedge.exe'
+          if (-not (Test-Path $edge -PathType Leaf)) { throw 'Preinstalled Edge unavailable' }
+          (Get-Item $edge).VersionInfo.FileVersion
+          "MONSTERA_TEST_CHROMIUM=$edge" >> $env:GITHUB_ENV
+          "MONSTERA_QA_OUTPUT=$(Join-Path $env:RUNNER_TEMP 'monstera-browser-evidence')" >> $env:GITHUB_ENV
+          python -m pip install --disable-pip-version-check playwright==1.62.0
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Exercise actual installed Lab and Trader UI
+        shell: pwsh
+        run: |
+          $env:PYTHONPATH='.'
+          python packaging/windows_merged_ui.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Exercise existing interactive fixture workflows in browser
+        if: success() || failure()
+        shell: pwsh
+        run: |
+          $env:PYTHONPATH='.'
+          $failed = @()
+          foreach ($name in @('browser_smoke','browser_strategy_lab','browser_reporting','browser_private_worker','browser_forecast_worker')) {
+            Write-Output "START $name"
+            python "tests/$name.py"
+            if ($LASTEXITCODE) { $failed += $name; Write-Output "FAIL $name" } else { Write-Output "PASS $name" }
+          }
+          if ($failed.Count) { throw "Failed browser workflows: $failed" }
