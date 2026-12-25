@@ -95,3 +95,32 @@ releases. Verify actual registry removal and reinstallation, followed
 by a second uninstall on the standard disposable Windows runner.
 No artifacts uploaded, no signature, no owner-device install, no real
 market data or activated backend.
+
+## Third native run: actual clean reinstallation accepted
+
+[Run 51795982665](https://github.com/deepmodel-design/Monstera/actions/runs/51795982665)
+job 160128012610 passed on the exact source head
+`58e1e07660f3fda2396213c9cfa6f143172b72c2`, tree
+`0b523ddfa8a4a0b2155250993dec6d11d187ff9b`.
+The official embeddable x64 runtime checksum was verified. Actual unsigned
+PE artifacts were compiled and their hashes measured:
+
+| Fixture | Bytes | SHA-256 |
+|---|---:|---|
+| A (initial install) | 25,278,276 | `3264982b2bafc4b0ec2752ca05fe2f3c239be5e8fc388293f3c0cc3cf462409c` |
+| B (compatible upgrade) | 25,280,816 | `6ef0142f3a9aa53fda892e1dd0b8889234eaad20a13e8e84856a78b4ff3360d4` |
+| Broken (negative QA only) | 25,276,962 | `8d437733717af04e80024cb82d813e9ef71a6f2c554ce96a6673d655bf97bbcc` |
+
+Foreign marker hash equal before/after the refused setup; clean A install
+exit 0; actual bundled self-test passed; active B refused; broken preflight
+refused; compatible B update passed; exact A rollback passed; actual native
+uninstall removed runtime, executable tools, shortcut and per-user
+registration, deactivating but retaining approved fixture package history.
+A clean reinstallation without deleting the retained directory and a second
+uninstall passed, preserving separate fictional owner-state bytes. No user
+laptop, external backend, order/market data, actual keys or costs were used.
+This closes the narrow unsigned **Lab viewer fixture installer** lifecycle
+gate on a standard Windows VM. The native Trader installer, signing,
+authorization/distribution, owner-device acceptance and all production
+gates remain separate. The artifact was not uploaded; do not provide a
+download link or claim binary delivery from a checksum alone.

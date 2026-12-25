@@ -8,7 +8,7 @@ at `123b642da2ff3e1dc306e6ff4af9399830b9a935`; the evaluated governed-recovery
 proposal head is `6d18431231882dc81449d28a37a5b34af1fdc30e`.
 The earlier [integrated review](INTEGRATED_REQUIREMENTS_AUDIT.md) and its
 [pre-review inventory](requirements_inventory_PR43_before_review.json)
-are preserved. The [current evidence inventory](requirements_inventory.json)
+are preserved. The [portable acceptance evidence inventory](requirements_inventory_PR45_before_native.json)
 covers all 24 requirement families, with exact file hashes, earlier and
 newer PR references, and remaining gaps. Hashes and direct static import
 edges are not runtime evidence by themselves.
@@ -92,6 +92,15 @@ more fictional iterations for external evidence. The current approved
 scope remains signals-only and forecast-only, with owner performing any
 actual trade. No actual data/model/provider/cost/order/deployment action
 was taken by this cumulative review.
+
+## Subsequent native Lab fixture installer review
+
+See [native Windows fixture setup](NATIVE_WINDOWS_FIXTURE_SETUP.md) for the
+later genuine unsigned Setup.exe build and native installation/reinstallation
+tests. Its amended [current inventory](requirements_inventory.json) records
+the closed Lab fixture installer boundary separately from the native
+Trader, signing, physical owner-device and actual production gates.
+This preceding portable review remains dated evidence.
 
 ## Recheck static evidence
 
