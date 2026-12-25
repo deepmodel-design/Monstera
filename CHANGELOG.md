@@ -137,3 +137,16 @@ actual separate module entry point and full offline suite required.
 **Limitations:** Historical fictional evidence only; all NOT_READY; risk,
 independent review and any fresh preview/notice remain unbound and prohibited.
 **Next:** Exact prospective risk/review identity contract and restart adapter.
+
+## 2026-12-25 — proposed fresh fictional risk binding (review required)
+**Added:** Fresh issue from the same sealed fit and new prefix, exact
+historical/monitor version linkage, independently constructed risk snapshots,
+risk and capacity proof per profile.
+**Changed:** No existing source modules or journals altered.
+**Fixed:** No reuse of a scored historical forecast as a current forecast;
+missing, stale or foreign capacity and expired proposals remain vetoed.
+**Tests:** Focused identity, sample-floor, expiry, data hold and recovery
+checks; actual module CLI and clean full-suite verification required.
+**Limitations:** Four synthetic intraday proposals only, other horizons
+blocked; all NOT_READY, no independent AI review or preview.
+**Next:** Mandatory same-candidate review, then restart/preview boundary.
