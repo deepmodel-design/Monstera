@@ -102,3 +102,15 @@ replacement; no future labels needed to freeze fitted distributions.
 see PR evidence. **Limitations:** Twelve historical fixture cases only, no
 validated statistical independence or real comparator; no inference or
 promotion. **Next:** deterministic price-path evidence, then deterioration.
+
+## 2026-12-25 — proposed native price-path stress (review required)
+**Added:** Separate sealed historical fixture path roster and candidate issue
+geometry, exact minute continuity and maturity-label match, conservative
+barrier/gap/ambiguity observations; nine distinct stress-only edge paths.
+**Changed:** No prior registry or calibration journal changed.
+**Fixed:** No favorable ordering assumed on ambiguous OHLC, no missing
+path substituted; other horizons explicitly blocked.
+**Tests:** Actual CLI, source/recovery/geometry mutation and full offline
+regression; see PR. **Limitations:** No calibrated path probability, actual
+fill/profit, validated trailing/correlated capacity or real promotion.
+**Next:** trailing and correlated capacity, deterioration and restart.

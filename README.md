@@ -163,3 +163,12 @@ Use separate directories for `--variant missing-context`, `missing-minute`,
 `missing-label`, `late-label` or `foreign-label`.
 See the [requirements challenge](docs/REQUIREMENTS_CHALLENGE.md) for sample,
 score and inference boundaries; this does not validate performance.
+
+### Proposed exact native barrier/path observation (fictional)
+```powershell
+py -3.13 -m monstera.cli path-stress --state-dir path_fixture
+py -3.13 -m monstera.cli path-stress --state-dir path_fixture --phase status
+```
+Use separate directories per variant: `missing-context`, `missing-minute`,
+`missing-label`, `late-label`, `foreign-label`, `path-gap`, `prefix-rewrite`.
+This reports OHLC barrier observations, not trades, profits or probabilities.
