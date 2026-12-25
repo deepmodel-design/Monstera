@@ -137,3 +137,17 @@ and tests/test_closed_candle_prefix.py. No real transport or eligibility
 changes. Correctness on fixture prefixes still does not prove complete native
 real-time candles. Remaining P0: per-case independent review coverage and
 experiment/forecast-input integration.
+
+### Second corrective proposal: case review protocol
+
+See [Independent review protocol](INDEPENDENT_REVIEW_PROTOCOL.md).
+`review_protocol.Cycle` seals a digest-bound roster and four exact typed phases,
+with independently precommitted candidate/uncertainty priorities, hard objective
+vetoes, separate reproducible per-profile/horizon 10% routine/ordinary-reject
+pools, exact reviewer/correction linkage, a two-attempt maximum and explicit
+unresolved/invalid/missing cases. The new fixture CLI consumes fingerprints of
+the existing fitted model outputs and separate labelled QA cases. Role
+identities are test doubles; no actual Luna/Sol invocation, actual reviewer
+quality, production objective risk validation, full pipeline qualification,
+real data or approval. This remedies the offline orchestration gap partially;
+real integration, source permission, cost, throughput and quality remain gates.
