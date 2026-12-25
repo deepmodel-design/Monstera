@@ -10,6 +10,9 @@ class Use(StrEnum):
     PAPER = "paper"
     DISPLAY = "private_display"
     TELEGRAM = "telegram"
+    FORECAST = "forecast"
+    OUTCOME = "forecast_outcome"
+    EXTERNAL_AI = "external_ai"
 
 @dataclass(frozen=True,slots=True)
 class Rights:
@@ -17,7 +20,15 @@ class Rights:
     provider: str
     permitted: frozenset[Use]
     verified: bool = False
-    def allows(self,use: Use) -> bool: return self.verified and use in self.permitted
+    def allows(self,use: Use) -> bool:
+        # These are software-enforced v1 restrictions, not a license grant.
+        # A permissive configuration cannot override prohibited uses of real data.
+        if self.provider != "synthetic" and use in (
+            Use.PAPER, Use.STORAGE, Use.DISPLAY, Use.TELEGRAM,
+            Use.FORECAST, Use.OUTCOME, Use.EXTERNAL_AI
+        ):
+            return False
+        return self.verified is True and isinstance(use,Use) and use in self.permitted
 
 class ReadOnlyPolicy:
     # Documentation-based path whitelist; no HTTP implementation in module 1.

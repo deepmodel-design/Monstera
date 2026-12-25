@@ -1,0 +1,171 @@
+name: Windows native fictional Setup acceptance
+on:
+  push:
+    branches:
+      - proposal/native-windows-fixture-installer
+
+permissions:
+  contents: read
+concurrency:
+  group: native-fixture-setup-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  native-fixture:
+    if: github.repository == 'deepmodel-design/Monstera' && github.event.repository.private == false
+    runs-on: windows-2025
+    timeout-minutes: 25
+    env:
+      GIT_TERMINAL_PROMPT: '0'
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Exact public checkout (no token)
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_SHA -notmatch '^[a-f0-9]{40}$') { throw 'Invalid source SHA' }
+          git init .
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          git fetch --depth 1 https://github.com/deepmodel-design/Monstera.git $env:GITHUB_SHA
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          git checkout --detach FETCH_HEAD
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if ((git rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'Unexpected source revision' }
+          git rev-parse HEAD
+          git rev-parse 'HEAD^{tree}'
+          python --version
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Build unsigned noncommercial fixture installers with pinned official runtime
+        shell: pwsh
+        run: |
+          $root = Join-Path $env:RUNNER_TEMP 'monstera-native-evidence'
+          New-Item -ItemType Directory -Path $root -ErrorAction Stop | Out-Null
+          $runtime = Join-Path $root 'python-3.14.11-embed-amd64.zip'
+          $url = 'https://www.python.org/ftp/python/3.14.11/python-3.14.11-embed-amd64.zip'
+          Invoke-WebRequest -Uri $url -OutFile $runtime
+          $expected = '52b9775fe08eb7344068fb2ea161482cd78fdccbbe921603271cd60aaaec5964'
+          if ((Get-FileHash $runtime -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expected) { throw 'Pinned Python runtime mismatch' }
+          Write-Output "official_runtime_sha256=$expected"
+          $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+          if (-not (Test-Path $iscc -PathType Leaf)) { throw 'Preinstalled Inno Setup 6 compiler unavailable' }
+          $compiler = Get-Item $iscc
+          Write-Output "inno_version=$($compiler.VersionInfo.FileVersion)"
+          foreach ($variant in @('A','B','BROKEN')) {
+            $stage = Join-Path $root "stage-$variant"
+            $output = Join-Path $root "out-$variant"
+            New-Item -ItemType Directory -Path $output -ErrorAction Stop | Out-Null
+            python packaging/native_windows/build_fixture.py --runtime-zip $runtime --stage $stage --variant $variant
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            $manifest = Get-Content (Join-Path $stage 'native-build-manifest.json') -Raw | ConvertFrom-Json
+            $approved = $manifest.approved_fixture_package_sha256
+            if ($approved -notmatch '^[0-9a-f]{64}$' -or -not $manifest.fixture_only) { throw 'Invalid approved fixture digest' }
+            $version = @{A='0.0.1';B='0.0.2';BROKEN='0.0.3'}[$variant]
+            & $iscc "/DStageDir=$stage" "/DOutputPath=$output" "/DApprovedHash=$approved" "/DFixtureVersion=$version" packaging/native_windows/fixture_setup.iss
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            $setup = Join-Path $output 'Monstera-Setup.exe'
+            if (-not (Test-Path $setup -PathType Leaf)) { throw 'Native setup was not built' }
+            $file = [IO.File]::OpenRead($setup)
+            try { if ($file.ReadByte() -ne 77 -or $file.ReadByte() -ne 90) { throw 'Invalid PE header' } } finally { $file.Dispose() }
+            $signature = (Get-AuthenticodeSignature $setup).Status.ToString()
+            if ($signature -ne 'NotSigned') { throw 'Unexpected fixture signature status' }
+            Write-Output ("variant=$variant bytes=" + (Get-Item $setup).Length + " setup_sha256=" + (Get-FileHash $setup -Algorithm SHA256).Hash.ToLowerInvariant() + " signature=$signature approved_package=$approved")
+          }
+      - name: Install, reject failed upgrade, upgrade, rollback and uninstall on Windows
+        shell: pwsh
+        run: |
+          $root = Join-Path $env:RUNNER_TEMP 'monstera-native-evidence'
+          $app = Join-Path $env:LOCALAPPDATA 'MonsteraLabNativeFixture'
+          $state = Join-Path $env:RUNNER_TEMP 'monstera-native-owner-state-fixture'
+          if ((Test-Path $app) -or (Test-Path $state)) { throw 'Fixture acceptance requires clean sandbox' }
+          New-Item -ItemType Directory -Path $state -ErrorAction Stop | Out-Null
+          $keep = Join-Path $state 'fictional-state.txt'
+          Set-Content -NoNewline -Path $keep -Value 'Example owner state must survive install, update, rollback and uninstall.'
+          $keepHash = (Get-FileHash $keep -Algorithm SHA256).Hash
+          function Setup([string]$variant, [bool]$success) {
+            $path = Join-Path $root "out-$variant\Monstera-Setup.exe"
+            $log = Join-Path $root ("setup-" + $variant + "-" + [guid]::NewGuid().ToString('N') + ".log")
+            $p = Start-Process -FilePath $path -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/SP-',"/LOG=`"$log`"") -PassThru -Wait
+            Write-Output "native_setup_variant=$variant exit=$($p.ExitCode)"
+            if (Test-Path -LiteralPath $log -PathType Leaf) {
+              Get-Content -LiteralPath $log | Select-Object -Last 45 | Write-Output
+            }
+            if (($p.ExitCode -eq 0) -ne $success) { throw "Unexpected installer outcome $variant exit=$($p.ExitCode)" }
+          }
+          function Approved([string]$variant) {
+            (Get-Content (Join-Path $root "stage-$variant\native-build-manifest.json") -Raw | ConvertFrom-Json).approved_fixture_package_sha256
+          }
+          function Pointer {
+            Get-Content (Join-Path $app 'program\activation.json') -Raw | ConvertFrom-Json
+          }
+          function InvokeInstalled([string]$action) {
+            $py = Join-Path $app 'runtime\python.exe'
+            $script = Join-Path $app 'tools\viewer_package.py'
+            if ($action -eq 'launch') {
+              & $py $script launch --root (Join-Path $app 'program') -- --self-test
+            } else {
+              & $py $script $action --root (Join-Path $app 'program')
+            }
+            if ($LASTEXITCODE) { throw "Installed native action failed: $action" }
+          }
+          New-Item -ItemType Directory -Path $app -ErrorAction Stop | Out-Null
+          $foreign = Join-Path $app 'foreign.txt'
+          [IO.File]::WriteAllText($foreign,'FOREIGN FIXTURE')
+          if (-not (Test-Path -LiteralPath $foreign -PathType Leaf)) { throw 'Foreign guard fixture was not created' }
+          $foreignHash = (Get-FileHash -LiteralPath $foreign -Algorithm SHA256).Hash
+          Write-Output "foreign_guard_before=$foreignHash"
+          Setup 'A' $false
+          if (-not (Test-Path -LiteralPath $foreign -PathType Leaf)) { throw 'Foreign directory marker disappeared after refusal' }
+          if ((Get-FileHash -LiteralPath $foreign -Algorithm SHA256).Hash -ne $foreignHash -or (Get-ChildItem $app -Force | Measure-Object).Count -ne 1) { throw 'Foreign directory was altered' }
+          Write-Output "foreign_guard_after=$foreignHash"
+          Remove-Item -LiteralPath $foreign
+          Remove-Item -LiteralPath $app
+          Setup 'A' $true
+          $a = Approved 'A'
+          $b = Approved 'B'
+          if ($a -eq $b -or (Pointer).active -ne $a) { throw 'Initial activation mismatch' }
+          $registration = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{D0A3A9DB-39F3-4976-850B-E63D36A4D001}_is1'
+          if (-not (Test-Path -LiteralPath $registration)) { throw 'Native per-user uninstall registration missing' }
+          InvokeInstalled 'launch'
+          $py = Join-Path $app 'runtime\python.exe'
+          & $py -I -S -c "import sys; assert sys.version_info[:3] == (3,14,11); print(sys.version)"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $desktop = [Environment]::GetFolderPath('DesktopDirectory')
+          $shortcut = Join-Path $desktop 'Monstera Lab Fixture.lnk'
+          if (-not (Test-Path $shortcut -PathType Leaf)) { throw 'Desktop shortcut missing' }
+          # Existing activation lease cannot be stolen.
+          $lock = Join-Path $app 'program\activation.lock'
+          New-Item -ItemType Directory -Path $lock -ErrorAction Stop | Out-Null
+          Setup 'B' $false
+          if ((Pointer).active -ne $a -or -not (Test-Path $lock -PathType Container)) { throw 'Existing lock or activation changed' }
+          Remove-Item -LiteralPath $lock
+          Setup 'BROKEN' $false
+          if ((Pointer).active -ne $a) { throw 'Bad candidate displaced approved release' }
+          InvokeInstalled 'launch'
+          Setup 'B' $true
+          if ((Pointer).active -ne $b -or (Pointer).previous -ne $a) { throw 'Upgrade activation mismatch' }
+          InvokeInstalled 'launch'
+          InvokeInstalled 'rollback'
+          if ((Pointer).active -ne $a -or (Pointer).previous -ne $b) { throw 'Rollback mismatch' }
+          InvokeInstalled 'launch'
+          $uninstaller = @(Get-ChildItem $app -Filter 'unins*.exe' -File)
+          if ($uninstaller.Count -ne 1) { throw 'Expected one native uninstaller' }
+          $p = Start-Process -FilePath $uninstaller[0].FullName -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART') -PassThru -Wait
+          if ($p.ExitCode -ne 0) { throw "Native uninstall failed $($p.ExitCode)" }
+          if ((Test-Path $py) -or (Test-Path (Join-Path $app 'tools\viewer_package.py')) -or (Test-Path $shortcut)) { throw 'Uninstall left executable or shortcut behind' }
+          if ($null -ne (Pointer).active -or (Pointer).previous -ne $a) { throw 'Uninstall did not deactivate prior verified package' }
+          if ((Get-FileHash $keep -Algorithm SHA256).Hash -ne $keepHash) { throw 'Separate fictional owner state changed' }
+          if (-not (Test-Path (Join-Path $app "program\versions\$a.pyz"))) { throw 'Retained verified release missing' }
+          if (Test-Path -LiteralPath $registration) { throw 'Uninstall registration remains' }
+          if (-not (Test-Path -LiteralPath (Join-Path $app 'native-install.marker') -PathType Leaf)) { throw 'Retained safe-root marker missing' }
+          # Reinstall after intentional program-history retention; no manual
+          # directory deletion or unsafe marker workaround.
+          Setup 'A' $true
+          if ((Pointer).active -ne $a -or -not (Test-Path -LiteralPath $registration)) { throw 'Reinstall activation or registration missing' }
+          if (-not (Test-Path (Join-Path $app "program\versions\$b.pyz"))) { throw 'Older verified release lost on reinstall' }
+          InvokeInstalled 'launch'
+          $uninstaller = @(Get-ChildItem $app -Filter 'unins*.exe' -File)
+          if ($uninstaller.Count -ne 1) { throw 'Expected one reinstalled native uninstaller' }
+          $p = Start-Process -FilePath $uninstaller[0].FullName -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART') -PassThru -Wait
+          if ($p.ExitCode -ne 0 -or (Test-Path $py) -or (Test-Path $shortcut) -or (Test-Path -LiteralPath $registration) -or $null -ne (Pointer).active) { throw 'Second native uninstall failed' }
+          if ((Get-FileHash $keep -Algorithm SHA256).Hash -ne $keepHash) { throw 'Separate fictional owner state changed after reinstall' }
+          Write-Output 'Native Windows unsigned fixture Setup.exe install, refused foreign/active/broken upgrades, upgrade, rollback, uninstall and reinstall passed; private fictional state preserved.'

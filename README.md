@@ -1,4 +1,10 @@
-# Monstera v2 — Modules 1–7 (version 2.7.0)
+# Monstera — multi-profile research laboratory
+
+> **Current production-scope amendment (24 Dec 2026):** [Forecast-only data-purpose boundary](docs/FORECAST_BOUNDARY.md) supersedes earlier real-market paper competition, virtual capital/returns and alternate-feed assumptions. All paper artifacts below are historical or fictional software QA only. No real Kite data may enter a paper ledger. The production Lab remains blocked pending data rights, exact source quality and real workflow timing; no strategy promotion is authorized.
+
+**Current pending-branch scope audit:** [Integrated requirements and remaining gates](docs/INTEGRATED_REQUIREMENTS_AUDIT.md).
+
+**Team:** [Start here](docs/TEAM_START_HERE.md) · [Progress log](CHANGELOG.md) · [Approved next-generation design](docs/NEXT_GENERATION_SPEC.md)
 
 Signals-only Indian equity research laboratory. This is a new cumulative baseline for the five-profile research architecture. The previous v0.1/v0.2 ZIP packages are superseded prototypes; do not merge them. There is no active broker connection, transaction endpoint, order automation, paid service, AI API or real stock data. An optional gated raw-read interface exists, but is not activated by this release.
 
@@ -24,6 +30,30 @@ Signals-only Indian equity research laboratory. This is a new cumulative baselin
 5. You can test without creating persistent demo files by omitting `--state-dir`. Do not edit an old SQLite journal to change configuration; use a new experiment and keep the old record.
 
 **Start with [Module 7 installation and operational guide](MODULE_07.md).** Real data and live alerts are disabled. Use `py -3.13 -m monstera.cli doctor` for preflight and `py -3.13 -m monstera.cli paper-runner --once` for a fictional persistent league cycle.
+
+## Workflow and MIS reporting (proposal)
+
+See [Workflow and MIS guide](docs/WORKFLOW_MIS.md) for actual recorded fictional stock funnels, drill-down, daily P&L, trade history and CSV export.
+
+## Strategy Research Lab (proposed next-generation feature)
+
+See [Strategy Lab guide and verification](docs/STRATEGY_LAB.md). Choose the new Strategy lab tab in the local dashboard, or use the bounded CLI research coordinator. Every card, frozen test, and rejection remains profile-local. Synthetic shadow only; no live model promotion.
+
+## Independent forecast-only model research (proposal)
+
+Use the separate [fictional fitted research viewer](docs/FORECAST_BOUNDARY.md#private-fitted-research-viewer-fictional-only) for real recorded toy screen decisions and calibrated forecast comparisons. The archived paper dashboard is not a real-market validation tool.
+
+## Portable viewer package (proposal)
+
+[Offline viewer package and upgrade/rollback](docs/VIEWER_PACKAGING.md) describes the reviewed source-only installer candidate. Windows execution and signed Setup.exe remain pending.
+
+## Strategy catalog (offline contract proposal)
+
+[Fixture-only package and approval contract](docs/STRATEGY_CATALOG_CONTRACT.md) rehearses versioned rejection history; no candidate is ready or approved.
+
+## Local Trader risk contract (offline proposal)
+
+[Fixture-only suitability and common-pool impact](docs/TRADER_RISK_CONTRACT.md) rehearses profile selection and exposure limits without any real portfolio or order authority.
 
 ## Extended QA
 
@@ -71,4 +101,76 @@ Rights gate: [Kite WebSocket](https://kite.trade/docs/connect/v3/websocket/) doc
 ## Evidence
 `evidence/test_results.txt` and `evidence/demo.json` are actual offline generated results. Test count includes no live source, network, actual broker or Windows test. The actual environment was Linux Python 3.12; Windows commands are provided but not independently tested on Windows. Test output confirms controls, not strategy performance.
 
+New paper-runner leagues default to equal ₹5 crore virtual capital. To choose a different fictional amount use `python -m monstera.cli paper-runner --state-dir runtime/new-league --capital 1000000 --once`. Capital is sealed in the original journal; reopening auto-detects it and rejects a different value. Archived ₹10 lakh fixture evidence remains unchanged. The isolated one-shot demo above remains the old ₹10 lakh fixture. The paper scoreboard now also shows net marked profit and rank among active profiles that have not reached their max drawdown, with Vidura excluded from active ranking. No real capital is configured.
+
 See [Module 2](MODULE_02.md), [Module 3](MODULE_03.md), [Module 4](MODULE_04.md), [Module 5](MODULE_05.md), [Module 6](MODULE_06.md), [Module 7](MODULE_07.md) and [GUI roadmap](docs/GUI_ROADMAP.md). Public repository is code and synthetic fixtures only. Never commit real data, account files, passwords, API tokens or journal databases.
+
+### Private Lab worker / viewer (proposed offline proof)
+
+See [private worker and viewer setup](docs/PRIVATE_WORKER_VIEWER.md) for bounded fictional research/paper batches and authenticated read-only loopback transport. This does not deploy cloud infrastructure, access real market data or enable trading.
+
+## Central risk and strategy conflict (offline proposal)
+
+[Fixture-only central veto and conflict contract](docs/CENTRAL_RISK_CONTRACT.md) rehearses
+freshness, shared capital, crisis/recovery and conflict attribution without
+creating trades or approving strategies.
+
+## Allocation and scaling (offline proposal)
+
+[Deterministic fixture allocation and tranche contract](docs/ALLOCATION_SCALING_CONTRACT.md)
+compares four illustrative shared capital policies, enforces central risk
+limits, and rehearses explicit partial confirmation without creating trades.
+
+## Durable fictional reconciliation (offline proposal)
+
+[Separate reconciliation ledger](docs/FIXTURE_RECONCILIATION.md) rehearses
+explicit fill confirmation, delayed imports, conflicts, accounting,
+corrections and restart recovery, without touching real accounts.
+
+## Durable allocation and scaling integration (offline proposal)
+
+[Integrated fictional plan and fill reconciliation](docs/DURABLE_SCALE_ALLOCATION.md)
+binds allocation and tranche decisions to the single durable ledger and
+explicit unique synthetic fill evidence.
+
+## Encrypted rolling fixture backup (offline proposal)
+
+[Encrypted backup and replacement-device restore](docs/FIXTURE_BACKUP.md)
+rehearses an authenticated single-latest archive of three allowlisted
+synthetic journals and verifies complete recovery before replacement.
+
+## Private local Trader viewer (offline proposal)
+
+[Private Trader control desk](docs/PRIVATE_TRADER_VIEWER.md) is a separate
+read-only local surface for verified synthetic portfolio, risk, strategy,
+allocation, reconciliation, MIS and backup state. Default approved-only
+view remains empty; no live trading or real accounts.
+
+### Proposed forecast-only candidate contract (fictional software QA)
+```powershell
+py -3.13 -m monstera.cli candidate-contract --state-dir candidate_fixture
+py -3.13 -m monstera.cli candidate-contract --state-dir candidate_fixture --phase status
+```
+Use a fresh directory per variant. `--variant missing-benchmark`,
+`late-benchmark`, `volatile`, `context-missing` and `late-review`
+exercise failure paths. All alternatives remain NOT_READY. See
+[requirements challenge](docs/REQUIREMENTS_CHALLENGE.md) for precise limitations.
+
+### Proposed historical distribution scoring (fictional)
+```powershell
+py -3.13 -m monstera.cli calibration-gate --state-dir calibration_fixture
+py -3.13 -m monstera.cli calibration-gate --state-dir calibration_fixture --phase status
+```
+Use separate directories for `--variant missing-context`, `missing-minute`,
+`missing-label`, `late-label` or `foreign-label`.
+See the [requirements challenge](docs/REQUIREMENTS_CHALLENGE.md) for sample,
+score and inference boundaries; this does not validate performance.
+
+### Proposed exact native barrier/path observation (fictional)
+```powershell
+py -3.13 -m monstera.cli path-stress --state-dir path_fixture
+py -3.13 -m monstera.cli path-stress --state-dir path_fixture --phase status
+```
+Use separate directories per variant: `missing-context`, `missing-minute`,
+`missing-label`, `late-label`, `foreign-label`, `path-gap`, `prefix-rewrite`.
+This reports OHLC barrier observations, not trades, profits or probabilities.

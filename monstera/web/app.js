@@ -22,7 +22,7 @@ function badge(value,kind="muted"){return el("span","badge "+kind,value);}
 function cell(tr,v){tr.append(el("td","",v??"—"));}
 function empty(container,txt){container.append(el("div","empty",txt));}
 function tableEmpty(t,n,txt){let tr=el("tr"),td=el("td","",txt);td.colSpan=n;tr.append(td);t.append(tr);}
-function show(page){document.querySelectorAll(".page").forEach(n=>n.classList.toggle("hidden",n.id!==page));document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("selected",n.dataset.page===page));if(page==="arena")drawChart();if(page==="workflow")renderGraph();if(page==="league")refreshLeague();}
+function show(page){document.querySelectorAll(".page").forEach(n=>n.classList.toggle("hidden",n.id!==page));document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("selected",n.dataset.page===page));if(page==="arena")drawChart();if(page==="workflow")renderGraph();if(page==="league")refreshLeague();if(page==="lab")refreshLab();if(page==="funnel")refreshFunnel();if(page==="mis")loadMIS();}
 document.querySelectorAll(".nav").forEach(n=>n.addEventListener("click",()=>show(n.dataset.page)));
 async function refresh(){
   if(loading)return;loading=true;
@@ -70,7 +70,7 @@ window.addEventListener("resize",()=>requestAnimationFrame(()=>{drawChart();if(l
 function renderJobs(){
   if(!state)return;let select=$("run-history"),previous=selectedJob||select.value;clear(select);
   select.append(el("option","","Select archived run"));select.firstChild.value="";
-  for(let j of state.jobs){let o=el("option","",names[j.profile]+" · "+horizons[j.horizon]+" · "+j.kind+" · "+j.status+" · "+dt(j.created_at));o.value=j.id;select.append(o);}
+  for(let j of state.jobs.filter(j=>j.kind!=="strategy")){let o=el("option","",names[j.profile]+" · "+horizons[j.horizon]+" · "+j.kind+" · "+j.status+" · "+dt(j.created_at));o.value=j.id;select.append(o);}
   if(previous&&state.jobs.some(j=>j.id===previous))select.value=previous;
   const busy=state.jobs.some(j=>["queued","running"].includes(j.status));let h=$("run-horizon").value;let blocked=state.controls.demo_paused||!state.controls.demo_horizons.includes(h);
   $("run").disabled=busy||blocked;$("replay").disabled=busy||blocked;
@@ -120,7 +120,7 @@ function renderControls(){let c=state.controls;$("pause").textContent=c.demo_pau
  for(let [h,name] of Object.entries(horizons)){let n=el("div","control"),d=el("div");d.append(el("strong","",name),el("p","","Fixture research only; real signals disabled."));let b=el("button","secondary",c.demo_horizons.includes(h)?"Disable demo":"Enable demo");b.addEventListener("click",async()=>{try{ok();await api("/api/control",{horizon:h,enabled:!c.demo_horizons.includes(h)});await refresh();}catch(e){err(e)}});n.append(d,b);root.append(n);}
 }
 $("pause").addEventListener("click",async()=>{try{ok();await api("/api/control",{paused:!state.controls.demo_paused});await refresh();}catch(e){err(e)}});
-(async()=>{renderGraph();await refresh();await loadBoard();if(state?.jobs.length){let recent=state.jobs[0];await chooseJob(recent.id);$("run-history").value=recent.id;}setInterval(refresh,2500);})();
+(async()=>{renderGraph();await refresh();await loadBoard();if(state?.jobs.some(j=>j.kind!=="strategy")){let recent=state.jobs.find(j=>j.kind!=="strategy");await chooseJob(recent.id);$("run-history").value=recent.id;}setInterval(refresh,2500);})();
 
 let league=null,leagueBusy=false;
 async function refreshLeague(){
@@ -135,14 +135,14 @@ function renderLeague(){
   $("league-tick").disabled=l.control.paused||(["processing","waiting"].includes(status)&&!l.status.stale)||status==="fixture_exhausted"||leagueBusy;
   $("league-pause").textContent=l.control.paused?"Resume runner":"Pause runner";
   let meta=clear($("league-meta"));
-  for(let [label,v] of [["Complete sessions",l.completed],["Partial session",l.partial_cycle||"—"],["Actual elapsed observation days",Number(l.wall_observed_days).toFixed(3)],["Last receipt (IST)",dt(l.last_receipt)],["Heartbeat (IST)",dt(l.status.heartbeat)],["Real paper requirement","NOT MET"]]){
+  for(let [label,v] of [["Virtual starting capital",money(l.virtual_capital)],["Complete sessions",l.completed],["Partial session",l.partial_cycle||"—"],["Actual elapsed observation days",Number(l.wall_observed_days).toFixed(3)],["Last receipt (IST)",dt(l.last_receipt)],["Heartbeat (IST)",dt(l.status.heartbeat)],["Real paper requirement","NOT MET"]]){
     let n=el("span");n.append(document.createTextNode(label+"  "),el("strong","",v));meta.append(n);
   }
   let hc=clear($("league-control-horizons"));for(let [h,name] of Object.entries(horizons)){let b=el("button","secondary",name+": "+(l.control.horizons.includes(h)?"enabled":"disabled"));b.addEventListener("click",()=>leagueControl({horizon:h,enabled:!l.control.horizons.includes(h)}));hc.append(b);}
   let cards=clear($("league-cards")),table=clear($("league-table")),ex=clear($("league-exposures")),positions=clear($("league-positions"));
   for(let p of l.profiles){
     let c=el("article","card profile-"+p.profile);c.append(el("h3","",names[p.profile]),el("div","style",styles[p.profile]),el("div","value",money(p.value)),el("strong",Number(p.net_return)>=0?"positive":"negative",percent(p.net_return)+" marked"),el("div","loss","Max fall "+percent(p.max_drawdown)),badge(p.stage,p.profile==="vidura"?"muted":"locked"));cards.append(c);
-    let tr=el("tr");[names[p.profile],money(p.cash),percent(p.net_return),percent(p.max_drawdown),p.trades,percent(p.win_rate),money(p.average_win,1)+" / "+money(p.average_loss,1),p.risk_adjusted_rank,p.open_positions.length+" / "+p.pending].forEach(v=>cell(tr,v));table.append(tr);
+    let tr=el("tr");[names[p.profile],money(p.cash),money(p.net_profit),p.profit_rank??(p.competition_status==="benchmark"?"Benchmark":p.competition_status==="drawdown_limit_reached"?"Ineligible":"—"),percent(p.net_return),percent(p.max_drawdown),p.trades,percent(p.win_rate),money(p.average_win,1)+" / "+money(p.average_loss,1),p.risk_adjusted_rank,p.open_positions.length+" / "+p.pending].forEach(v=>cell(tr,v));table.append(tr);
     let xt=el("tr");[names[p.profile],...Object.keys(horizons).map(h=>money(p.horizon_exposure[h]))].forEach(v=>cell(xt,v));ex.append(xt);
     for(let v of p.open_positions){let row=el("tr");[names[p.profile],v.symbol,horizons[v.horizon],v.qty,money(v.entry,1),money(v.mark,1),money(v.stop,1),money(v.target,1)].forEach(x=>cell(row,x));positions.append(row);}
   }
@@ -159,3 +159,147 @@ $("league-audit").addEventListener("click",async()=>{try{ok();const profile=$("l
   for(let s of r.scans){let d=el("details","validation-entry");d.append(el("summary","",horizons[s.horizon]+" · "+s.symbol+" · "+(s.result?.disposition||"REJECTED")));for(let e of s.events)d.append(el("p","fine",e.seq+" · "+e.agent+" · "+e.status+" · "+e.reason+" · "+dt(e.processed_at)));root.append(d);}
  }catch(e){err(e)}});
 setInterval(()=>{if(!$("league").classList.contains("hidden"))refreshLeague()},3000);
+
+let labRequested=false,labLoading=false;
+async function refreshLab(){
+  if(labLoading)return;labLoading=true;
+  const profile=$("lab-profile").value,horizon=$("lab-horizon").value;
+  try{
+    const l=await api("/api/strategy-lab?profile="+encodeURIComponent(profile)+"&horizon="+encodeURIComponent(horizon));
+    if(profile===$("lab-profile").value&&horizon===$("lab-horizon").value)renderLab(l);
+  }catch(e){err(e)}finally{labLoading=false;}
+}
+function renderLab(l){
+  const status=l.job?.status||"not_started";
+  $("lab-job-status").textContent=status.toUpperCase();
+  $("lab-job-status").className="badge "+(status==="complete"?"ok":status==="error"||status==="interrupted"?"locked":status==="running"?"warn":"muted");
+  $("lab-run").disabled=labRequested||l.busy||l.paused||l.next_generation>5;
+  $("lab-run").textContent=l.next_generation>5?"Fictional generations exhausted":"Run fictional generation "+l.next_generation;
+  let meta=clear($("lab-meta"));
+  for(let [label,v] of [["Completed batches",l.completed.length],["Reserved / incomplete",l.pending],["Archived failures",l.graveyard.length],["Operational promotion","BLOCKED"],["Recent receipt (IST)",dt(l.job?.finished_at)]]){
+    let n=el("span");n.append(document.createTextNode(label+"  "),el("strong","",v));meta.append(n);
+  }
+  if(l.job?.error)meta.append(el("span","fine",l.job.error));
+  let root=clear($("lab-results")),grave=clear($("lab-graveyard"));
+  if(!l.completed.length)empty(root,"No completed strategy trial for this competitor and horizon. Run a fictional generation to begin.");
+  for(let batch of l.completed.slice().reverse()){
+    const block=el("article","validation-entry");
+    block.append(el("h3","", "Generation "+(batch.trial_plan.fixture_generation??"custom")+" · "+dt(batch.completed_at)),
+      el("p","fine","Batch "+batch.batch_id.slice(0,16)+" · dataset "+batch.trial_plan.dataset_hash.slice(0,16)+" · capital "+money(batch.trial_plan.capital)+" · fresh confirmation required"));
+    for(let result of batch.results){
+      const c=result.card,decision=batch.selection.decisions.find(d=>d.card_id===c.card_id);
+      let d=el("details","validation-entry");
+      d.append(el("summary","",c.title+" · "+decision.status+(batch.selection.research_leader===c.card_id?" · research reference":"")),
+        el("p","fine","Version "+c.version+" · "+c.card_id.slice(0,16)+(c.parent?" · parent "+c.parent.slice(0,16):"")+" · "+c.hypothesis),
+        el("p","fine",c.data_source+" · "+c.limitations),
+        el("p","fine",c.entry_rule+" · threshold "+percent(c.threshold)+" · stop ATR "+c.stop_atr+" · reward/risk "+c.target_reward_risk+" · max "+c.max_duration_bars+" bars"),
+        el("p","fine","Base weights: "+Object.entries(c.features).map(([k,v])=>k+"="+v).join(" · ")),
+        el("p","fine","Regimes: "+c.regimes.join(", ")+" · overrides "+(Object.keys(c.regime_overrides).length?JSON.stringify(c.regime_overrides):"none")),
+        el("p","fine","Risk/trade "+percent(c.risk_limits.risk_trade)+" · max fall "+percent(c.risk_limits.drawdown)+" · stock cap "+percent(c.risk_limits.stock_cap)+" · "+c.exit_rule));
+      for(let f of result.folds){
+        const m=f.result,n=f.calibration;
+        d.append(el("p","fine","Test "+dt(f.fold.test_start)+" to "+dt(f.fold.test_end)+" · trained labels "+f.training_samples+" · net "+percent(m.net_return)+" · benchmark "+percent(m.benchmark_net_return)+" · drawdown "+percent(m.max_drawdown)+" · stressed "+percent(f.stress_net_return)+" · trades "+m.trades+" · costs "+money(m.cost,1)+" · taxes "+money(m.tax,1)+" · calibrated "+n.count+" · Brier "+(n.brier==null?"unavailable":Number(n.brier).toFixed(4))+" · calibration error "+percent(n.ece)));
+        for(let [reg,v] of Object.entries(f.regime_results))d.append(el("p","fine",reg+": "+v.feature_observations+" observed, "+v.resolved+" resolved trades, "+money(v.net_trade_pnl,1)+" net trade P&L (entry regime)"));
+      }
+      let list=el("ul");for(let reason of decision.reasons)list.append(el("li","",reason));d.append(list);block.append(d);
+    }
+    root.append(block);
+  }
+  if(!l.graveyard.length)empty(grave,"No archived failures in this selection.");
+  for(let g of l.graveyard.slice().reverse()){
+    let card=l.completed.find(b=>b.batch_id===g.batch_id)?.results.find(r=>r.card_id===g.card_id)?.card;
+    let d=el("details","validation-entry");d.append(el("summary","", (card?.title||g.card_id.slice(0,16))+" · "+g.status),el("p","fine","Batch "+g.batch_id.slice(0,16)));
+    let ul=el("ul");for(let reason of g.reasons)ul.append(el("li","",reason));d.append(ul);grave.append(d);
+  }
+}
+$("lab-profile").addEventListener("change",refreshLab);$("lab-horizon").addEventListener("change",refreshLab);$("lab-refresh").addEventListener("click",refreshLab);
+$("lab-run").addEventListener("click",async()=>{if(labRequested)return;labRequested=true;$("lab-run").disabled=true;
+ try{ok();await api("/api/run",{profile:$("lab-profile").value,horizon:$("lab-horizon").value,kind:"strategy"});}
+ catch(e){err(e)}finally{labRequested=false;await refreshLab();}
+});
+setInterval(()=>{if(!$("lab").classList.contains("hidden"))refreshLab()},2500);
+
+let funnelLoading=false,funnelQueued=false;
+const gateNames={input:"Observed input",enabled:"Enabled horizons",data:"Data & eligibility",news:"News",fundamental:"Fundamentals",technical:"Technical",macro_sector:"Macro / sector",quant:"Quant",bear_case:"Bear case",risk:"Risk veto",committee:"Committee"};
+async function refreshFunnel(){
+  if(funnelLoading){funnelQueued=true;return;}funnelLoading=true;
+  const profile=$("funnel-profile").value,mode=$("funnel-mode").value,cycle=mode==="archive"?$("funnel-cycle").value:mode;
+  $("funnel-cycle").disabled=mode!=="archive";
+  try{
+    const f=await api("/api/funnel?profile="+encodeURIComponent(profile)+"&cycle="+encodeURIComponent(cycle));
+    if(profile===$("funnel-profile").value&&mode===$("funnel-mode").value)renderFunnel(f);
+  }catch(e){err(e)}finally{funnelLoading=false;if(funnelQueued){funnelQueued=false;refreshFunnel();}}
+}
+function renderFunnel(f){
+  $("funnel-status").textContent=f.status.toUpperCase();
+  $("funnel-status").className="badge "+(f.committed?"ok":f.status==="processing"?"warn":"muted");
+  let openKeys=new Set([...$("funnel-candidates").querySelectorAll("details[open]")].map(d=>d.dataset.candidate));
+  let meta=clear($("funnel-meta")),bars=clear($("funnel-bars")),table=clear($("funnel-table")),details=clear($("funnel-candidates"));
+  for(let [label,v] of [["Cycle",f.cycle??"—"],["Commit",f.committed?"Verified":"Not committed"],["Fixture date",f.fixture_day??"—"],["Last observed active callback",names[f.last_observed_profile]??"—"],["Last receipt",dt(f.updated_at)],["Coverage",f.coverage]]){
+    let n=el("span");n.append(document.createTextNode(label+"  "),el("strong","",v));meta.append(n);
+  }
+  if(!f.gates.length){empty(bars,"No recorded fixture cycle. Advance a fictional session in Paper operations.");tableEmpty(table,6,"No counts recorded.");return;}
+  const max=Math.max(1,f.gates[0].candidate_count);
+  for(let g of f.gates){
+    let item=el("div","funnel-step"),p=el("progress","");p.max=max;p.value=g.candidate_count;p.setAttribute("aria-label",gateNames[g.stage]+" surviving candidates");
+    item.append(el("strong","",gateNames[g.stage]),p,el("span","",g.unique_stock_count+" stocks / "+g.candidate_count+" candidates"));bars.append(item);
+    let tr=el("tr");[gateNames[g.stage],g.unique_stock_count,g.candidate_count,g.evaluated,g.pending,g.failures].forEach(x=>cell(tr,x));table.append(tr);
+  }
+  for(let c of f.candidates){
+    const d=el("details","validation-entry");d.dataset.candidate=c.key;d.open=openKeys.has(c.key);d.append(el("summary","",c.symbol+" · "+horizons[c.horizon]+" · "+c.state),
+      el("p","fine",c.isin+" · "+c.sector+" · "+c.source+" · run "+(c.run_id??"not started")));
+    if(c.first_nonpass)d.append(el("p","fine","First non-pass: "+gateNames[c.first_nonpass.agent]+" · "+c.first_nonpass.status+" · "+c.first_nonpass.reason));
+    if(!c.events.length)d.append(el("p","fine","No recorded agent events."));
+    for(let e of c.events)d.append(el("p","fine",e.seq+" · "+gateNames[e.agent]+" · "+e.status+" · "+dt(e.processed_at)+" · "+e.reason+" · evidence "+(e.evidence_hashes.length?e.evidence_hashes.map(h=>h.slice(0,12)).join(", "):"none recorded")));
+    details.append(d);
+  }
+}
+for(let id of ["funnel-profile","funnel-mode","funnel-cycle"])$(id).addEventListener("change",refreshFunnel);
+$("funnel-refresh").addEventListener("click",refreshFunnel);
+setInterval(()=>{if(!$("funnel").classList.contains("hidden")&&$("funnel-mode").value==="live")refreshFunnel()},3000);
+
+let misLoading=false,misQueued=false,misQuery=null,misVersion=0;
+function makeMISQuery(){
+  let q=new URLSearchParams({profile:$("mis-profile").value,horizon:$("mis-horizon").value,sector:$("mis-sector").value,model:$("mis-model").value});
+  const dateMode=$("mis-from-date").value||$("mis-to-date").value;
+  if(dateMode){if($("mis-from-date").value)q.set("from_date",$("mis-from-date").value);if($("mis-to-date").value)q.set("to_date",$("mis-to-date").value);}
+  else{q.set("start",$("mis-start").value||"1");if($("mis-end").value)q.set("end",$("mis-end").value);}
+  return q;
+}
+async function loadMIS(){
+  if(misLoading){misQueued=true;return;}misLoading=true;misQuery=null;$("mis-export").disabled=true;const version=misVersion;
+  try{ok();const q=makeMISQuery(),m=await api("/api/mis?"+q.toString());
+    if(version===misVersion){renderMIS(m);misQuery=q;$("mis-export").disabled=!m.reconciled;}
+  }catch(e){err(e);$("mis-status").textContent="NOT VERIFIED";}finally{misLoading=false;if(misQueued){misQueued=false;loadMIS();}}
+}
+function selectOptions(id,values){
+  let s=$(id),prev=s.value;clear(s);let all=el("option","","All");all.value="all";s.append(all);
+  for(let v of values){let o=el("option","",v);o.value=v;s.append(o);}
+  if(prev!=="all"&&!values.includes(prev)){let o=el("option","",prev+" (no matches in period)");o.value=prev;s.append(o);}
+  s.value=prev||"all";
+}
+function renderMIS(m){
+  $("mis-status").textContent=m.reconciled?"RECONCILED":"NO COMPLETED SESSIONS";
+  $("mis-status").className="badge "+(m.reconciled?"ok":"muted");
+  selectOptions("mis-sector",m.options.sectors);selectOptions("mis-model",m.options.models);
+  const k=clear($("mis-kpis"));
+  for(let [name,value] of [["Open NAV",money(m.opening_nav,1)],["Closing NAV",money(m.closing_nav,1)],["Total marked P&L",money(m.totals?.net_pnl,1)],["Selected P&L",money(m.selected_totals?.net_pnl,1)],["Recorded fees",money(m.totals?.fees,1)],["Recorded taxes",money(m.totals?.taxes,1)]]){
+    let box=el("div","kpi",name);box.append(el("strong","",value));k.append(box);
+  }
+  let daily=clear($("mis-daily")),trades=clear($("mis-trades")),breakdown=clear($("mis-breakdown")),positions=clear($("mis-positions"));
+  for(let d of m.daily){let tr=el("tr");[d.cycle+" / "+d.fixture_day,money(d.opening_nav,1),money(d.closing_nav,1),money(d.opening_cash,1),money(d.closing_cash,1),money(d.realized,1),money(d.unrealized_change,1),money(d.portfolio_nav_change,1),money(d.selected?.net_pnl,1),money(d.fees,1),money(d.taxes,1),money(d.reconciliation_residual,1)].forEach(v=>cell(tr,v));daily.append(tr);}
+  for(let x of m.breakdown){let tr=el("tr");[x.symbol,x.sector,horizons[x.horizon],x.model_id,money(x.realized,1),money(x.unrealized_change,1),money(x.net_pnl,1),money(x.fees,1),money(x.taxes,1),x.entries+" / "+x.exits].forEach(v=>cell(tr,v));breakdown.append(tr);}
+  for(let x of m.trades){let tr=el("tr");[x.cycle,dt(x.at),x.symbol,x.side,x.qty,money(x.price,1),money(x.fee,1),money(x.tax,1),money(x.realized_net_trade_pnl,1),horizons[x.horizon]+" / "+x.model_id,x.reason,x.run_id.slice(0,12)+" / "+x.idea_id.slice(0,12)].forEach(v=>cell(tr,v));trades.append(tr);}
+  for(let x of m.positions){let tr=el("tr");[x.symbol,x.sector,horizons[x.horizon],x.model_id,x.qty,money(x.entry,1),money(x.mark,1),money(x.value,1),money(x.unrealized,1)].forEach(v=>cell(tr,v));positions.append(tr);}
+  if(!daily.children.length)tableEmpty(daily,12,m.notice);
+  if(!trades.children.length)tableEmpty(trades,12,"No selected virtual fills in this period.");
+  if(!breakdown.children.length)tableEmpty(breakdown,10,"No selected strategy attribution.");
+  if(!positions.children.length)tableEmpty(positions,9,"No selected open virtual positions.");
+}
+$("mis-profile").addEventListener("change",()=>{misVersion++;$("mis-horizon").value="all";$("mis-sector").value="all";$("mis-model").value="all";loadMIS();});
+$("mis-load").addEventListener("click",loadMIS);
+for(let id of ["mis-start","mis-end","mis-from-date","mis-to-date","mis-horizon","mis-sector","mis-model"])$(id).addEventListener("change",()=>{misVersion++;misQuery=null;$("mis-export").disabled=true;});
+$("mis-export").addEventListener("click",()=>{
+ if(!misQuery)return;let q=new URLSearchParams(misQuery);q.set("format","csv");q.set("report",$("mis-export-kind").value);
+ let a=el("a");a.href="/api/mis?"+q.toString();a.download="monstera-fictional-"+$("mis-export-kind").value+".csv";document.body.append(a);a.click();a.remove();
+});

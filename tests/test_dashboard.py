@@ -205,3 +205,51 @@ class HttpTests(unittest.TestCase):
         with self.op.open(self.base+"/api/events?id="+j["id"],timeout=10) as r:
             s=r.read().decode();self.assertEqual(s.count("event: workflow"),17);self.assertIn("event: done",s)
         with self.op.open(self.base+"/api/events?id="+j["id"]+"&after=16",timeout=10) as r:self.assertEqual(r.read().decode().count("event: workflow"),1)
+
+    def test_strategy_lab_http_auth_isolation_and_pause(self):
+        path="/api/strategy-lab?profile=bheema&horizon=swing"
+        with self.assertRaises(HTTPError) as ctx:self.op.open(self.base+path)
+        self.assertEqual(ctx.exception.code,403)
+        self.login()
+        r=json.load(self.op.open(self.base+path));self.assertFalse(r["completed"]);self.assertFalse(r["actual_data"])
+        body={"profile":"bheema","horizon":"swing","kind":"strategy"}
+        with self.assertRaises(HTTPError) as ctx:self.post("/api/run",body,csrf=False)
+        self.assertEqual(ctx.exception.code,403)
+        with self.post("/api/run",body) as res:
+            self.assertEqual(res.status,202);j=json.load(res)
+        deadline=time.monotonic()+15
+        while time.monotonic()<deadline:
+            job=json.load(self.op.open(self.base+"/api/job?id="+j["id"]))
+            if job["status"] in ("error","complete"):break
+            time.sleep(.1)
+        self.assertEqual(job["status"],"complete",job)
+        s=json.load(self.op.open(self.base+path));self.assertEqual(len(s["completed"]),1)
+        self.assertTrue(s["graveyard"])
+        self.assertFalse(s["completed"][0]["selection"]["operational_model_replaced"])
+        other=json.load(self.op.open(self.base+"/api/strategy-lab?profile=arjuna&horizon=swing"))
+        self.assertFalse(other["completed"])
+        with self.assertRaises(HTTPError) as ctx:self.op.open(self.base+"/api/strategy-lab?profile=vidura&horizon=swing")
+        self.assertEqual(ctx.exception.code,400)
+        with self.post("/api/control",{"paused":True}):pass
+        with self.assertRaises(HTTPError) as ctx:self.post("/api/run",body)
+        self.assertEqual(ctx.exception.code,403)
+
+    def test_funnel_and_mis_http_verified_and_private(self):
+        for path in ("/api/funnel?profile=bheema","/api/mis?profile=bheema","/api/mis?profile=bheema&format=csv"):
+            with self.assertRaises(HTTPError) as ctx:self.op.open(self.base+path)
+            self.assertEqual(ctx.exception.code,403)
+        self.login()
+        path="/api/mis?profile=bheema"
+        empty=json.load(self.op.open(self.base+path));self.assertFalse(empty["reconciled"])
+        for _ in range(2):
+            with self.post("/api/league/tick",{}) as r:self.assertEqual(r.status,200)
+        f=json.load(self.op.open(self.base+"/api/funnel?profile=bheema&cycle=2"))
+        self.assertTrue(f["committed"]);self.assertEqual(f["gates"][0]["unique_stock_count"],4)
+        m=json.load(self.op.open(self.base+path));self.assertTrue(m["reconciled"]);self.assertFalse(m["actual_market"])
+        self.assertEqual(len(m["daily"]),2);self.assertTrue(m["trades"])
+        with self.op.open(self.base+path+"&format=csv&report=trades") as r:
+            self.assertIn("attachment",r.headers["Content-Disposition"]);self.assertIn(b"FICTIONAL_NOT_READY",r.read())
+        with self.assertRaises(HTTPError) as ctx:self.op.open(self.base+path+"&end=3")
+        self.assertEqual(ctx.exception.code,404)
+        with self.assertRaises(HTTPError) as ctx:self.op.open(self.base+"/api/funnel?profile=vidura")
+        self.assertEqual(ctx.exception.code,400)

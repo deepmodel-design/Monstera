@@ -1,0 +1,517 @@
+{
+  "amendment": "Governed viewer route and package evidence updated in the pending proposal; original reviewed_head and reviewed_main describe the prior audit baseline. No readiness change.",
+  "common": {
+    "docs/CLOUD_AI_DATA_COSTS.md": "ebb3238025fb7532907e0678eef2825227d1da7515c16aa19111dab8493cc7c1",
+    "docs/FORECAST_BOUNDARY.md": "151a8dd9cde682026e44c12b8fae248af591e8c0b63c31aa6a0f36011d001039",
+    "docs/LAB_TRADER_SPEC.md": "ddb16875e108b754e158419c7157658ec6ceccead8b51cee6bba1d6d73c23b76",
+    "docs/NEXT_GENERATION_SPEC.md": "28580da6682a0d7c7716038283433acce4ad9e7dd1b76ae78a6bd46bcf6b04e5",
+    "docs/REQUIREMENTS_CHALLENGE.md": "d8c0c585aed1abe0d75a4bb3a939b911ebc436c40168da58d054e34c43b7d8d2",
+    "monstera/cli.py": "0539bd636d37f9200e14157c29ac03b93f2fd671e4fb026fdcfba00001fb3a2f"
+  },
+  "reviewed_head": "9d465aef6ece988834b49c58234b8cec98e602fa",
+  "reviewed_main": "123b642da2ff3e1dc306e6ff4af9399830b9a935",
+  "rows": [
+    {
+      "classification": "P/B",
+      "commands": [
+        "forecast-fixture"
+      ],
+      "evidence": {
+        "monstera/access.py": "266d973b5949fc274236ac410ff10faf7e54d3cb299ec9841a2265139fd16f97",
+        "monstera/feed.py": "6f719ece5d7030bfd97830e616883a49afa9c1687dd9aa8160f259a1ec2b97e7",
+        "monstera/provider.py": "da16a160db280c38ff1fe05b077974f44aee90cdd90f853ccce0f70f3497c634",
+        "tests/test_forecast.py": "23644cea88b5ef699bfb5061c1172fbfd279c30badd0df7ed0d67837dcc072c6",
+        "tests/test_runner_execution.py": "95d7a2f3a383a5204dbb45536a435b06a2d46b840ae5bf7084275a121553532f"
+      },
+      "id": "rights",
+      "prs": [
+        7
+      ],
+      "remaining": "Real data access and authorized derivative retention must be verified; no permissions inferred from software.",
+      "title": "Source rights and hard-deny boundary"
+    },
+    {
+      "classification": "F/P/B",
+      "commands": [
+        "forecast-worker"
+      ],
+      "evidence": {
+        "monstera/forecast.py": "57f29f56a9dbcaa91b8243680d1da66a23518666f8f7d124e05c57a175af3b66",
+        "monstera/forecast_research.py": "5ae3dbbe17283e0db0827bb418a6aef0f9758babd94463d7418f0e88580a43d2",
+        "monstera/forecast_worker.py": "953b3227f7aa463023b938e990a3ceb3a9b36e90872b2f4d009d9b87925c6ad8",
+        "monstera/profiles.py": "233715513723a5b6506e38556d30eaed9164a3dad729a0771f44c5d0f54ce78f",
+        "tests/test_forecast.py": "23644cea88b5ef699bfb5061c1172fbfd279c30badd0df7ed0d67837dcc072c6",
+        "tests/test_forecast_worker.py": "cbe0bdf6b9843e6a7ddbc0f39df97366bb73230bb7b9cb29d28aa7bbc55f52a2",
+        "tests/test_league_capital.py": "2f3dda0b57ca1f47fb92846ddfdae0a24e0df59e4ea0720a4b2d49e9c7c329e1"
+      },
+      "id": "profiles",
+      "prs": [
+        1,
+        8,
+        9
+      ],
+      "remaining": "Separate strategy/fit state on actual deployment and real Nifty comparator remain unproved.",
+      "title": "Four active competitors, passive Vidura, fictional league capital"
+    },
+    {
+      "classification": "F/P/B",
+      "commands": [
+        "intraday-composed-fold"
+      ],
+      "evidence": {
+        "monstera/experiment_registry.py": "638c33b0bc2933223570b76429f6008e77b32d3e0395d7ef351bd297caa77e51",
+        "monstera/intraday_fold.py": "4192efccb494668d1a9cf497b8c1f40e452196f64c04b818c6b3b90b068a31ea",
+        "monstera/universe.py": "bb07d41265e32f5a21dad3e623c5c21b88f3a5a6ba9a0c15ec96624b02cd90e0",
+        "tests/test_experiment_registry.py": "6a69d9aec6e5b3e5c7ad270450616efa43553209f3b999201c7c2dc01f8f9a39",
+        "tests/test_intraday_fold.py": "1ba8cffe9110313e692e521b0078161cd7c7bfc91944fe322a57b6c743ce2a60",
+        "tests/test_universe.py": "a55666c2c1b8efbe03642aea303c3ae7ec10c66805bd6b91d08e40637da75110"
+      },
+      "id": "universe",
+      "prs": [
+        6,
+        25,
+        29
+      ],
+      "remaining": "One-symbol historical composition is not four thousand symbols; verify complete source roster, history, delistings and coverage.",
+      "title": "Point-in-time universe, restrictions, six-month turnover"
+    },
+    {
+      "classification": "F/P/B",
+      "commands": [
+        "intraday-composed-fold"
+      ],
+      "evidence": {
+        "monstera/candle_quality.py": "25a330b2b96960cc5660a188b18821b5752a118e5a41e1da6ceaefee6f934a35",
+        "monstera/feed.py": "6f719ece5d7030bfd97830e616883a49afa9c1687dd9aa8160f259a1ec2b97e7",
+        "monstera/intraday_fold.py": "4192efccb494668d1a9cf497b8c1f40e452196f64c04b818c6b3b90b068a31ea",
+        "monstera/native_windows.py": "c027389620dd51bd71eff0cb83bb9d0209dc3e69376758bc0dfed0f4c5714756",
+        "tests/test_closed_candle_prefix.py": "bafe283ea1280973e8f072e8faf59758d185e3e35db8b6e70e1a65741603212e",
+        "tests/test_intraday_fold.py": "1ba8cffe9110313e692e521b0078161cd7c7bfc91944fe322a57b6c743ce2a60",
+        "tests/test_native_windows.py": "3069ec12e8ff8a329a10299a2de4b4c34d3de6036f530d4d713183f19c8cb793"
+      },
+      "id": "candles",
+      "prs": [
+        23,
+        26,
+        29
+      ],
+      "remaining": "Native fixture windows now include seven intervals; only intraday historical composition verified, full permitted live reference and longer-horizon data unproved.",
+      "title": "Exact current candle matrices and closed-bar rules"
+    },
+    {
+      "classification": "F/P/B",
+      "commands": [
+        "experiment-fixture"
+      ],
+      "evidence": {
+        "monstera/current_context.py": "8f8df0768843a0feef73c5ff672b78d5399f13db4edfb9f3c02029aa55ec09c9",
+        "monstera/evidence.py": "884712338482852f83e5f36340a58ba31417efd0ce78c574fd23e5b2abd76b0d",
+        "monstera/intraday_fold.py": "4192efccb494668d1a9cf497b8c1f40e452196f64c04b818c6b3b90b068a31ea",
+        "tests/test_current_context.py": "02e27c31e91968ef56e7f106d5fa0a1a99fb47249e9d9f5cb898deda8942b981",
+        "tests/test_evidence.py": "1804c1181d312777061f3745c78af700ed678901ef95a0436db43ef1f22696b7",
+        "tests/test_intraday_fold.py": "1ba8cffe9110313e692e521b0078161cd7c7bfc91944fe322a57b6c743ce2a60"
+      },
+      "id": "context",
+      "prs": [
+        27,
+        29
+      ],
+      "remaining": "Typed fictional context joined to current and intraday histories; no official source completeness or actual language-model research.",
+      "title": "Publication-time financial, macro and news evidence"
+    },
+    {
+      "classification": "F/P",
+      "commands": [
+        "experiment-fixture"
+      ],
+      "evidence": {
+        "monstera/experiment_registry.py": "638c33b0bc2933223570b76429f6008e77b32d3e0395d7ef351bd297caa77e51",
+        "monstera/intraday_fold.py": "4192efccb494668d1a9cf497b8c1f40e452196f64c04b818c6b3b90b068a31ea",
+        "monstera/strategy_lab.py": "91dc55f6810ec9f8d582b01055616baf457669ede9bca63be6e7ed1c34ffe35b",
+        "tests/test_experiment_registry.py": "6a69d9aec6e5b3e5c7ad270450616efa43553209f3b999201c7c2dc01f8f9a39",
+        "tests/test_intraday_fold.py": "1ba8cffe9110313e692e521b0078161cd7c7bfc91944fe322a57b6c743ce2a60",
+        "tests/test_strategy_lab.py": "1e9dbde44ee739bb7765520450a8ccb90c5242b513836d3d2427427309f652fe"
+      },
+      "id": "registry",
+      "prs": [
+        2,
+        25,
+        26,
+        27,
+        29
+      ],
+      "remaining": "Several fixture registries exist, but a single full-cycle immutable identity across all downstream gates is absent.",
+      "title": "Immutable cases, failures, lineage and strategy versions"
+    },
+    {
+      "classification": "F/P/B",
+      "commands": [
+        "historical-feasibility"
+      ],
+      "evidence": {
+        "monstera/historical_feasibility.py": "04bb94af03e975727cccec5b42625bc6355a9df2f835fc2f6492bf0675ac4ce2",
+        "monstera/intraday_fold.py": "4192efccb494668d1a9cf497b8c1f40e452196f64c04b818c6b3b90b068a31ea",
+        "tests/test_historical_feasibility.py": "8f34d8c3b64ca0ce6bdd0adf01ee0571be4b62b0622ae68bd3946345b2d7b6af",
+        "tests/test_intraday_fold.py": "1ba8cffe9110313e692e521b0078161cd7c7bfc91944fe322a57b6c743ce2a60"
+      },
+      "id": "historical",
+      "prs": [
+        28,
+        29
+      ],
+      "remaining": "12 intraday holdouts are not a sufficient prospective sample; longer horizons remain explicitly blocked without real history.",
+      "title": "Chronological sample feasibility, embargo and actual lookbacks"
+    },
+    {
+      "classification": "F/P/B",
+      "commands": [
+        "review-fixture",
+        "candidate-contract"
+      ],
+      "evidence": {
+        "monstera/candidate_contract.py": "dc1a0f1b2ac2a57ec54a3a6cafe53a6df69d9418f6c160f6c3b36d89b0650b0d",
+        "monstera/experiment_registry.py": "638c33b0bc2933223570b76429f6008e77b32d3e0395d7ef351bd297caa77e51",
+        "monstera/review_protocol.py": "1f4a58f2d7f33b51ddc5a8d4d318f8e368e5f58850b58db09c030b87782cf80f",
+        "tests/test_candidate_contract.py": "96ae532c607d160f53d96faa65f32b02ceb8ea9f259737b2804a43ff24922ca0",
+        "tests/test_experiment_registry.py": "6a69d9aec6e5b3e5c7ad270450616efa43553209f3b999201c7c2dc01f8f9a39",
+        "tests/test_review_protocol.py": "c813074486ce7ce1e64d91882c0e36739b38c0ce33bfd682e262595a380a9868"
+      },
+      "id": "review",
+      "prs": [
+        24,
+        25,
+        30
+      ],
+      "remaining": "Deterministic fixture role evidence is not actual independent AI; integrate final candidate and safe review identities, preserve every reject.",
+      "title": "Luna primary, Sol mandatory/sampled independent review"
+    },
+    {
+      "classification": "F/P/B",
+      "commands": [
+        "calibration-gate"
+      ],
+      "evidence": {
+        "monstera/calibration_gate.py": "0b16f5f713bfff6525cdaa7e269dcda36d5a8041681b517b17a98138048f6cc1",
+        "monstera/forecast_research.py": "5ae3dbbe17283e0db0827bb418a6aef0f9758babd94463d7418f0e88580a43d2",
+        "tests/test_calibration_gate.py": "e6012b1ba2ad39abd5c5ed174f36624f245263070982a48aa910881bb0494de4"
+      },
+      "id": "calibration",
+      "prs": [
+        31
+      ],
+      "remaining": "12 matched intraday fixture labels, no significance inference or independence; 48 other horizon comparisons blocked; real Nifty and prospective quality gate absent.",
+      "title": "Distribution scoring, reliability, baseline and multiple testing"
+    },
+    {
+      "classification": "F/P",
+      "commands": [
+        "candidate-contract",
+        "path-stress"
+      ],
+      "evidence": {
+        "monstera/candidate_contract.py": "dc1a0f1b2ac2a57ec54a3a6cafe53a6df69d9418f6c160f6c3b36d89b0650b0d",
+        "monstera/path_stress.py": "07024595f99a41faf69caad5de0a3b1a099919d1909bf866e0d8cc39138c440f",
+        "tests/test_candidate_contract.py": "96ae532c607d160f53d96faa65f32b02ceb8ea9f259737b2804a43ff24922ca0",
+        "tests/test_path_stress.py": "bc2975b97994a30ba0f8dd0eef972d95f37c4d205aa7e043a4da0aeb6332f259"
+      },
+      "id": "candidate",
+      "prs": [
+        30,
+        32
+      ],
+      "remaining": "Candidate contract and native path stress use distinct precommits; do not equate their calculated candidates without exact cross-run identity.",
+      "title": "Regime, scenarios and alternative candidate geometry"
+    },
+    {
+      "classification": "F/P",
+      "commands": [
+        "trailing-capacity"
+      ],
+      "evidence": {
+        "monstera/candidate_contract.py": "dc1a0f1b2ac2a57ec54a3a6cafe53a6df69d9418f6c160f6c3b36d89b0650b0d",
+        "monstera/path_stress.py": "07024595f99a41faf69caad5de0a3b1a099919d1909bf866e0d8cc39138c440f",
+        "monstera/trailing_capacity.py": "c6bbf4c7a494a858f12d0cd0b576b2451a35d471ba2a6705fbd71d536ff26ecd",
+        "tests/test_path_stress.py": "bc2975b97994a30ba0f8dd0eef972d95f37c4d205aa7e043a4da0aeb6332f259",
+        "tests/test_trailing_capacity.py": "3c53a27270fd4f6841beeb46230c8b352a4cd1e839441041ce131021d90443ff"
+      },
+      "id": "capacity",
+      "prs": [
+        33
+      ],
+      "remaining": "Constructed paths and correlated capacity alternatives, no fitted path likelihood, actual positions/fills or joined prospective plan-risk proof.",
+      "title": "Trailing, aggregate and gap-risk limits"
+    },
+    {
+      "classification": "F/P/B",
+      "commands": [
+        "deterioration"
+      ],
+      "evidence": {
+        "monstera/calibration_gate.py": "0b16f5f713bfff6525cdaa7e269dcda36d5a8041681b517b17a98138048f6cc1",
+        "monstera/deterioration.py": "62a82d64440958ccf0078788e5864d13ca4b5129736d4307986a5a8797bef432",
+        "tests/test_deterioration.py": "90bdbc4c481c87d750476224f75f74ddf7e26892953b8a53f3a5b502dc0c8d6d"
+      },
+      "id": "deterioration",
+      "prs": [
+        34
+      ],
+      "remaining": "Same calibration source routines, separately replayed fixture; actual threshold validation and candidate-veto linkage missing.",
+      "title": "Persistent deterioration and evidence-hold latch"
+    },
+    {
+      "classification": "F/P/B",
+      "commands": [
+        "missed-alerts"
+      ],
+      "evidence": {
+        "monstera/delivery.py": "bbdee08d9093b3d929b30a52811b4d8d41aed2529765aadcf37d3ef6e45d82b7",
+        "monstera/missed_alerts.py": "e02958a9aa01266dc928e2a103dd4ad9c08f84a6aee7618934de8269ebe53c33",
+        "tests/test_missed_alerts.py": "6a4ec4a9fb0a7a4b787ee3e505250083475126d8e1c9e3e6575b8bbf8bc4505a",
+        "tests/test_runner.py": "b40202be7e69e3238419c11bbed5470ba321a74c10010a39980492db3beace08"
+      },
+      "id": "restart",
+      "prs": [
+        35
+      ],
+      "remaining": "Separate mock notice roster does not consume calibrated model/capacity/deterioration journal; real device health, route and owner consent blocked.",
+      "title": "Missed alerts, separate delivery evidence, no stale resend"
+    },
+    {
+      "classification": "F/P/B",
+      "commands": [
+        "strategy-catalog-fixture"
+      ],
+      "evidence": {
+        "monstera/strategy_catalog.py": "cc34b77785354e8bc72ca6f62fecbefd35df4f6db2f12d9a494824a853fc1c0f",
+        "tests/test_strategy_catalog.py": "2392f2d4825eca710035a143f9052a5df764943e2ab667ce82cc02caec5e9562"
+      },
+      "id": "catalog",
+      "prs": [
+        12
+      ],
+      "remaining": "No approved real strategies; final selection cannot infer performance from forecasts or toy QA.",
+      "title": "Independent version approval, expiry and rollback"
+    },
+    {
+      "classification": "F/P",
+      "commands": [
+        "mis",
+        "research-snapshot",
+        "trader-viewer"
+      ],
+      "evidence": {
+        "monstera/reporting.py": "422294079fca5e8fc0ae4c9832afc15ce30cc6ae19337012940103a9bd94e6e3",
+        "monstera/research_viewer.py": "6618e6c9a7be354a488986d77e62d805ce5800a5ac8e2042b5d81a74d80a27a9",
+        "monstera/trader_viewer.py": "e4ecb5be93b48f9b98727f0f06a3e488f8d4cb8bc1d638760435e54c64cd2df7",
+        "tests/test_reporting.py": "df31a2024ab29e9a50bcba4aa55addbfd249455b9be46d9fe36e00a7cfdcc7a0",
+        "tests/test_research_viewer.py": "d01abce047fa3b30930cb7ab665cc045ec9dbb8b48e452396c556e0d55541288",
+        "tests/test_trader_viewer.py": "ac31399af5d2a59d234978751654a67d6509e73532ccc84f3676497d7da64e27"
+      },
+      "id": "mis",
+      "prs": [
+        3,
+        10,
+        19
+      ],
+      "remaining": "Historic paper MIS is synthetic; integrated forecast lineage and real portfolio UI remain missing.",
+      "title": "Full unique-stock workflow and source-linked MIS"
+    },
+    {
+      "classification": "F/P/B",
+      "commands": [
+        "private-worker",
+        "research-viewer"
+      ],
+      "evidence": {
+        "monstera/forecast_worker.py": "953b3227f7aa463023b938e990a3ceb3a9b36e90872b2f4d009d9b87925c6ad8",
+        "monstera/private_worker.py": "fc73e02ecc6964fb8d5e29c14e78ab370820751c78f9b32d87e02fb6777ad424",
+        "monstera/research_viewer.py": "6618e6c9a7be354a488986d77e62d805ce5800a5ac8e2042b5d81a74d80a27a9",
+        "tests/test_forecast_worker.py": "cbe0bdf6b9843e6a7ddbc0f39df97366bb73230bb7b9cb29d28aa7bbc55f52a2",
+        "tests/test_private_worker.py": "1879e6f1d66cb86dc8842cad5d5f22bd71e0edcaf258d0a692fe6bce9a5c6c23",
+        "tests/test_research_viewer.py": "d01abce047fa3b30930cb7ab665cc045ec9dbb8b48e452396c556e0d55541288"
+      },
+      "id": "cloud",
+      "prs": [
+        5,
+        8,
+        10
+      ],
+      "remaining": "Loopback only; TLS, India deployment, revocation, operational availability and platform acceptance unproved.",
+      "title": "Private Lab worker, read-only viewer, authenticated transport"
+    },
+    {
+      "classification": "P/B",
+      "commands": [
+        "historical-feasibility"
+      ],
+      "evidence": {
+        "monstera/historical_feasibility.py": "04bb94af03e975727cccec5b42625bc6355a9df2f835fc2f6492bf0675ac4ce2",
+        "monstera/intraday_fold.py": "4192efccb494668d1a9cf497b8c1f40e452196f64c04b818c6b3b90b068a31ea",
+        "monstera/native_windows.py": "c027389620dd51bd71eff0cb83bb9d0209dc3e69376758bc0dfed0f4c5714756",
+        "tests/test_historical_feasibility.py": "8f34d8c3b64ca0ce6bdd0adf01ee0571be4b62b0622ae68bd3946345b2d7b6af",
+        "tests/test_native_windows.py": "3069ec12e8ff8a329a10299a2de4b4c34d3de6036f530d4d713183f19c8cb793"
+      },
+      "id": "latency",
+      "prs": [
+        17,
+        22
+      ],
+      "remaining": "Full actual universe, broker requests, CPU, evidence, independent reviews and queues need timed coverage; no production SLA demonstrated.",
+      "title": "10-minute intraday, two-hour longer horizons, protected discovery"
+    },
+    {
+      "classification": "P/M/B",
+      "commands": [
+        "experiment-fixture"
+      ],
+      "evidence": {
+        "monstera/experiment_registry.py": "638c33b0bc2933223570b76429f6008e77b32d3e0395d7ef351bd297caa77e51",
+        "monstera/review_protocol.py": "1f4a58f2d7f33b51ddc5a8d4d318f8e368e5f58850b58db09c030b87782cf80f",
+        "tests/test_experiment_registry.py": "6a69d9aec6e5b3e5c7ad270450616efa43553209f3b999201c7c2dc01f8f9a39",
+        "tests/test_review_protocol.py": "c813074486ce7ce1e64d91882c0e36739b38c0ce33bfd682e262595a380a9868"
+      },
+      "id": "cost",
+      "prs": [
+        22
+      ],
+      "remaining": "No real token meter or runtime budget governor; conditional cost model is a planning estimate only.",
+      "title": "Cost telemetry, mandatory coverage, budget enforcement"
+    },
+    {
+      "classification": "F/P/B",
+      "commands": [
+        "trader-risk-fixture"
+      ],
+      "evidence": {
+        "monstera/central_risk.py": "7034a46acf51fab7cf2f52f588c22ffcedef055fc720141b2b9cd539ef1f79cc",
+        "monstera/trader_risk.py": "a9794b1936360c514a8028291b50e8d67d8c6c196e326897353fc2ddbd71bdb6",
+        "tests/test_central_risk.py": "40912c8a8944fe0bca0ad8521065c0d75d44a4c1d76ee8a1a2c453d4b06e5e82",
+        "tests/test_trader_risk.py": "5dcf29505cf1a9861fdcf87b3836e5793f6a846bc3dbf8a451e90aabd313d528"
+      },
+      "id": "traderprofile",
+      "prs": [
+        13
+      ],
+      "remaining": "Fixture-only decisions; actual suitability, capital and owner-approved release remain separate.",
+      "title": "Seven suitability profiles and separate actual account constraints"
+    },
+    {
+      "classification": "F/P",
+      "commands": [
+        "integrated-fixture"
+      ],
+      "evidence": {
+        "monstera/allocation.py": "4c4c756f363fe1afecfe7ce572cfddf19378778462e754c560b471b018587e21",
+        "monstera/central_risk.py": "7034a46acf51fab7cf2f52f588c22ffcedef055fc720141b2b9cd539ef1f79cc",
+        "monstera/scale_book.py": "a777ea4a91655a617f5968f8480eb99ca3a742d7d5ca1786e7a6339b33e6c7da",
+        "monstera/scaling.py": "170a13ee1692ac03428d6fb0c87bf2b579cafc14480a6258422d7c141620f385",
+        "tests/test_allocation_scaling.py": "03671c8d1b66b2e85ee8817e423bd65f75eb0a92ddeea42e22972ef42beb382d",
+        "tests/test_central_risk.py": "40912c8a8944fe0bca0ad8521065c0d75d44a4c1d76ee8a1a2c453d4b06e5e82",
+        "tests/test_durable_scale_allocation.py": "e4e90438bf21ff10a1383eac00ff34046212a76f8b6a924f41dbb213d5096f5e"
+      },
+      "id": "allocation",
+      "prs": [
+        14,
+        15,
+        17
+      ],
+      "remaining": "Only fictional arithmetic/risk; real holdings and approved prices/costs absent, no risk transfer or averaging down.",
+      "title": "Common pool, risk veto, scaling and leg attribution"
+    },
+    {
+      "classification": "F/P/B",
+      "commands": [
+        "reconciliation-fixture",
+        "integrated-fixture"
+      ],
+      "evidence": {
+        "monstera/reconciliation.py": "f173f34e828914ced742ef69ef60d375a18be1d02db9ee0e0aca59ea14f4ca8a",
+        "monstera/scale_book.py": "a777ea4a91655a617f5968f8480eb99ca3a742d7d5ca1786e7a6339b33e6c7da",
+        "tests/test_durable_scale_allocation.py": "e4e90438bf21ff10a1383eac00ff34046212a76f8b6a924f41dbb213d5096f5e",
+        "tests/test_reconciliation.py": "a3c4f8acb4aa13468c3ad0d6f787a060cb566074c5c7fcd0858d690ae1ddeb52"
+      },
+      "id": "reconcile",
+      "prs": [
+        16,
+        17
+      ],
+      "remaining": "Fictional ledger only; actual read-only import, owner controls and broker match not built.",
+      "title": "Explicit actual fills, conflicts and immutable corrections"
+    },
+    {
+      "classification": "F/P/B",
+      "commands": [
+        "fixture-backup-daily",
+        "fixture-backup-restore"
+      ],
+      "evidence": {
+        "monstera/fixture_backup.py": "df6f7a5e90b8eab4b82d083c4ab97ce6a2d5d0e6c69a462980b3ff3eb92c84f8",
+        "tests/test_daily_fixture_backup.py": "74b3dde28e0f8cee0cdb287672d88b664c300f4fc598a9e95f2f878c9ee1a398",
+        "tests/test_fixture_backup.py": "ac5cde548da0fc383aa435367fd98e7bca49d37019e56f40ad4e3264e9ccd7ad"
+      },
+      "id": "backup",
+      "prs": [
+        18,
+        20
+      ],
+      "remaining": "Only allowlisted fixture streams; full-state inventory, private Drive overwrite, migration and Windows restore remain open.",
+      "title": "Daily encrypted rolling archive and clean replacement recovery"
+    },
+    {
+      "classification": "F/P/B",
+      "commands": [
+        "trader-viewer",
+        "research-viewer",
+        "governed-snapshot",
+        "governed-viewer"
+      ],
+      "evidence": {
+        "docs/GOVERNED_PRIVATE_VIEWER.md": "900c046470885e87cc218dd27c10f56d81d715d488be29c60f1591771ac20382",
+        "monstera/governed_snapshot.py": "e5f7564e29b00e6f83302032c1b541fadf06b57006b2d1f77bdd7dbdfde9d898",
+        "monstera/governed_view.py": "804b7d40442e269949978c723b4a23d054db351e2981ace2310a509115d0c444",
+        "monstera/research_viewer.py": "6618e6c9a7be354a488986d77e62d805ce5800a5ac8e2042b5d81a74d80a27a9",
+        "monstera/trader_viewer.py": "e4ecb5be93b48f9b98727f0f06a3e488f8d4cb8bc1d638760435e54c64cd2df7",
+        "packaging/Setup.cmd": "c371a867f74f0b9ab4cc00ed74eab4701278ab3530c3f920cb2f838883ed9586",
+        "packaging/TraderSetup.cmd": "e26c62eb2d67606f8410f6d4c7de168559febd1b10378d91dafc63cbde750384",
+        "packaging/trader_package.py": "05c234e4cc25b9f64ea7532ede53bb92d366b0d66f9b7e00c7059016673055fc",
+        "packaging/viewer_entry.py": "e0b90da3a36be5b191d9a4d3723bb4c4b762b2f60365b5a6fcea704f896ab4c7",
+        "packaging/viewer_package.py": "f6f738a0e6f477f75627e3f5806dea8b556b7a7d1547acd5c36f9b8c6123ace2",
+        "tests/test_governed_view.py": "87862d5d90e854228e3435df2727908690ea10403fa0c70ebeba9ed4f807da6e",
+        "tests/test_trader_package.py": "f4ef3ee17ea9c67805090f6f5a4b2933b8d6f71bcbacb9426112ea1104aa137d",
+        "tests/test_viewer_package.py": "da04940d3ec643716b559cc98a15ec0641eb978dbf7b4e59068a32fe294cec3c"
+      },
+      "id": "windows",
+      "prs": [
+        11,
+        21
+      ],
+      "remaining": "Portable .pyz and .cmd plus governed read-only route verified in Linux; no signed native Setup.exe or actual Windows acceptance. Browser rendering verification remains separate.",
+      "title": "Independent install/update/rollback/uninstall and GUI"
+    },
+    {
+      "classification": "M/B",
+      "commands": [
+        "calibration-gate",
+        "path-stress"
+      ],
+      "evidence": {
+        "monstera/calibration_gate.py": "0b16f5f713bfff6525cdaa7e269dcda36d5a8041681b517b17a98138048f6cc1",
+        "monstera/forecast.py": "57f29f56a9dbcaa91b8243680d1da66a23518666f8f7d124e05c57a175af3b66",
+        "monstera/path_stress.py": "07024595f99a41faf69caad5de0a3b1a099919d1909bf866e0d8cc39138c440f",
+        "tests/test_calibration_gate.py": "e6012b1ba2ad39abd5c5ed174f36624f245263070982a48aa910881bb0494de4",
+        "tests/test_forecast.py": "23644cea88b5ef699bfb5061c1172fbfd279c30badd0df7ed0d67837dcc072c6",
+        "tests/test_path_stress.py": "bc2975b97994a30ba0f8dd0eef972d95f37c4d205aa7e043a4da0aeb6332f259"
+      },
+      "id": "performance",
+      "prs": [
+        7,
+        28,
+        31,
+        32
+      ],
+      "remaining": "No real-money signals, simulated real-data trades, empirical barrier probabilities or return proof. Risk-adjusted and cost/tax return validation requires lawful separate design.",
+      "title": "Real prospective forecast accuracy and exceptional net return ambition"
+    }
+  ],
+  "schema": 1
+}

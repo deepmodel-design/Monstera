@@ -14,7 +14,7 @@ from monstera.journal import Journal
 class LeagueTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp=TemporaryDirectory();cls.league=League(cls.tmp.name)
+        cls.tmp=TemporaryDirectory();cls.league=League(cls.tmp.name,CAPITAL)
         cls.first=cls.league.tick();cls.second=cls.league.tick()
         cls.snapshot=cls.league.status()
     @classmethod
@@ -125,6 +125,11 @@ class ProviderTests(unittest.TestCase):
         a=KiteReadAdapter(self.transport,replace(self.rights,verified=False),lambda:self.t)
         with self.assertRaises(PermissionError):a.quotes(("NSE:FIXTURE",))
         self.assertFalse(self.transport.calls)
+    def test_real_adapter_rejected_before_transport(self):
+        r=Rights("kite","kite",frozenset(Use),True)
+        a=KiteReadAdapter(self.transport,r,lambda:self.t)
+        with self.assertRaises(PermissionError):a.quotes(("NSE:FIXTURE",))
+        self.assertFalse(self.transport.calls)
     def test_real_raw_disabled(self):
         grant=ProviderGrant(Rights("kite","kite",frozenset({Use.RESEARCH}),True),True,True,"fictional verification reference",self.t,self.t+timedelta(days=1))
         with self.assertRaises(PermissionError):KiteRawHTTP(grant,"fakekey123","faketoken123",clock=lambda:self.t)
@@ -132,9 +137,8 @@ class ProviderTests(unittest.TestCase):
         with self.assertRaises(PermissionError):grant.authorize(self.t+timedelta(days=2))
     def test_no_credential_repr(self):
         grant=ProviderGrant(Rights("kite","kite",frozenset({Use.RESEARCH}),True),True,True,"fictional verification reference",self.t,self.t+timedelta(days=1))
-        t=KiteRawHTTP(grant,"fakekey123","faketoken123",clock=lambda:self.t,explicit_enable=True)
-        self.assertNotIn("faketoken123",repr(t))
-        with self.assertRaises(PermissionError):t.read("https://example.com/data")
+        with self.assertRaises(PermissionError) as error:KiteRawHTTP(grant,"fakekey123","faketoken123",clock=lambda:self.t,explicit_enable=True)
+        self.assertNotIn("faketoken123",str(error.exception))
     def test_readiness_disabled(self):
         self.assertFalse(integration_readiness()["live_alerts"])
 

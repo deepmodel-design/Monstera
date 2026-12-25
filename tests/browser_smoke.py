@@ -39,6 +39,9 @@ def main():
                 page.locator('[data-page="workflow"]').click();assert page.locator("#run").is_disabled()
                 page.locator('[data-page="league"]').click()
                 expect(page.locator("#league-cards .card")).to_have_count(5)
+                expect(page.locator("#league-meta")).to_contain_text("Virtual starting capital")
+                expect(page.locator("#league-table").locator("tr").last).to_contain_text("Benchmark")
+                assert page.locator("#league-table").locator("tr").first.locator("td").count()==11
                 page.locator("#league-tick").click()
                 expect(page.locator("#league-meta")).to_contain_text("Complete sessions  1",timeout=30000)
                 page.locator("#league-tick").click()

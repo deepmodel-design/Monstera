@@ -7,11 +7,18 @@ GENESIS="0"*64
 class Journal:
     def __init__(self,path):
         self.db=sqlite3.connect(path)
-        self.db.execute("PRAGMA foreign_keys=ON")
-        self.db.execute("CREATE TABLE IF NOT EXISTS journal(seq INTEGER PRIMARY KEY, ts TEXT NOT NULL, kind TEXT NOT NULL, payload TEXT NOT NULL, prev TEXT NOT NULL, hash TEXT NOT NULL UNIQUE)")
-        for op in ("UPDATE","DELETE"):
-            self.db.execute(f"CREATE TRIGGER IF NOT EXISTS journal_no_{op.lower()} BEFORE {op} ON journal BEGIN SELECT RAISE(ABORT, 'append only'); END")
-        self.db.commit()
+        try:
+            self.db.execute("PRAGMA foreign_keys=ON")
+            self.db.execute("CREATE TABLE IF NOT EXISTS journal(seq INTEGER PRIMARY KEY, ts TEXT NOT NULL, kind TEXT NOT NULL, payload TEXT NOT NULL, prev TEXT NOT NULL, hash TEXT NOT NULL UNIQUE)")
+            for op in ("UPDATE","DELETE"):
+                self.db.execute(f"CREATE TRIGGER IF NOT EXISTS journal_no_{op.lower()} BEFORE {op} ON journal BEGIN SELECT RAISE(ABORT, 'append only'); END")
+            self.db.commit()
+        except BaseException:
+            # A constructor failure has no caller-owned Journal to close.
+            # Windows retains the database handle while the traceback lives;
+            # release it before rethrowing so private staging can be removed.
+            self.db.close()
+            raise
     @staticmethod
     def _hash(seq,ts,kind,payload,prev):
         return hashlib.sha256(canonical([seq,ts,kind,payload,prev]).encode()).hexdigest()
