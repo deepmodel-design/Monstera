@@ -158,3 +158,11 @@ blocked; all NOT_READY, no independent AI review or preview.
 **Tests:** Exact journal history, restored report/viewer projection, daily catch-up, corrupted archive, wrong key, source links and failed replacement; full regression and actual CLI checks required.
 **Limitations:** Fictional local-only state, no scheduled Drive or real data, native Windows acceptance pending.
 **Next:** Verify remaining packaging and recovery boundaries.
+
+## 2026-12-25 — proposed cumulative release-gate review (review required)
+**Added:** Updated 24-requirement audit through the exact governed recovery proposal, previously reviewed inventory preserved; scoped standard public Windows fixture-only CI and real Edge layout smoke entrypoint.
+**Changed:** Direct static import audit recognizes aliased relative imports; previous readiness and all bounded constraints retained.
+**Fixed:** Prior separate-stage gap now accurately reflects the composed fictional journal chain rather than promising real evidence.
+**Tests:** Current hash inventory and focused static audit; actual Windows workflow and full regression required before claiming their results.
+**Limitations:** No native signed Setup.exe or user-device acceptance, actual market/model/data/cost/deployment, or real Drive/key activation.
+**Next:** Check actual workflow permission/result; no paid runner or workaround if disallowed.

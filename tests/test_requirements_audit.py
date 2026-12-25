@@ -30,6 +30,19 @@ class RequirementsAudit(unittest.TestCase):
         self.assertEqual(r["readiness"],"NOT_READY")
         self.assertIn(("path_stress","calibration_gate"), r["direct_import_edges"])
         self.assertNotIn(("missed_alerts","deterioration"),r["direct_import_edges"])
+        for edge in (
+            ("bound_evidence","path_stress"),
+            ("fresh_risk_binding","bound_evidence"),
+            ("bound_review","fresh_risk_binding"),
+            ("budget_governor","bound_review"),
+            ("governed_report","budget_governor"),
+            ("governed_report","restart_binding"),
+            ("governed_snapshot","governed_report"),
+            ("governed_backup","governed_report"),
+        ):
+            self.assertIn(edge,r["direct_import_edges"])
+        self.assertEqual(r["reviewed_head"],"6d18431231882dc81449d28a37a5b34af1fdc30e")
+        self.assertEqual(next(x for x in r["rows"] if x["id"]=="cost")["reviewed_classification"],"F/P/B")
 
     def test_changed_and_removed_evidence(self):
         p=self.root/"monstera/missed_alerts.py"

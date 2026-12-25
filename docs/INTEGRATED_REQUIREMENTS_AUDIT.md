@@ -22,7 +22,7 @@ processing is allowed without a verified applicable rights basis.
 
 F = implemented/tested for fictional or local QA only; P = partial;
 M = missing; B = real-world/external gate. All categories remain NOT_READY.
-The adjacent [machine-readable inventory](requirements_inventory.json)
+The adjacent [machine-readable inventory at the end of PR43](requirements_inventory_PR43_before_review.json)
 records exact code, tests, command names and reviewed hashes per row;
 PR references are evidence for changes on pending branches, not approvals.
 

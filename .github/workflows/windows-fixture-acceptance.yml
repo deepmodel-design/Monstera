@@ -1,0 +1,58 @@
+name: Windows fictional viewer acceptance
+
+# This is deliberately scoped to the proposal branch and its code only.
+# No pull_request_target, release, artifact uploads, or scheduled runners.
+on:
+  push:
+    branches:
+      - proposal/integrated-release-gates
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-fixture-acceptance-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  windows-fixture:
+    if: github.repository == 'deepmodel-design/Monstera' && github.event.repository.private == false
+    runs-on: windows-2025
+    timeout-minutes: 25
+    env:
+      GIT_TERMINAL_PROMPT: '0'
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact public source without credentials
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_SHA -notmatch '^[a-f0-9]{40}$') { throw 'Invalid source SHA' }
+          git init .
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          git fetch --depth 1 https://github.com/deepmodel-design/Monstera.git $env:GITHUB_SHA
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          git checkout --detach FETCH_HEAD
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if ((git rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'Unexpected source revision' }
+          git rev-parse HEAD
+          git rev-parse 'HEAD^{tree}'
+          python --version
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -c "import sys,platform; assert sys.platform == 'win32' and (3,12) <= sys.version_info[:2] <= (3,13); print(platform.platform())"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Test exact packaged viewer lifecycle and native loopback HTTP
+        shell: pwsh
+        run: |
+          foreach ($pattern in @('test_viewer_package.py', 'test_trader_package.py', 'test_governed_view.py')) {
+            python -m unittest discover -s tests -p $pattern -v
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+      - name: Inspect native browser capabilities without installing anything
+        shell: pwsh
+        run: |
+          Get-Command msedgedriver.exe -ErrorAction Stop | Select-Object -ExpandProperty Source
+          & msedgedriver.exe --version
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python packaging/windows_browser_fixture.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }

@@ -21,9 +21,10 @@ def inspect(root):
         raise ValueError("invalid requirement inventory")
     def evidence_path(name):
         rel = Path(name)
-        if rel.is_absolute() or ".." in rel.parts or not rel.parts or rel.parts[0] not in {
-            "monstera", "tests", "docs", "packaging"
-        }:
+        if rel.is_absolute() or ".." in rel.parts or not rel.parts or (
+            rel.parts[0] not in {"monstera", "tests", "docs", "packaging"}
+            and rel.as_posix() != ".github/workflows/windows-fixture-acceptance.yml"
+        ):
             raise ValueError("invalid evidence path")
         path = (root / rel).resolve()
         if not path.is_relative_to(root):
@@ -57,14 +58,24 @@ def inspect(root):
                         "remaining":row["remaining"]})
     # These are direct static imports, not assertions of runtime orchestration.
     modules = ("intraday_fold","candidate_contract","calibration_gate","path_stress",
-               "trailing_capacity","deterioration","missed_alerts")
+               "trailing_capacity","deterioration","missed_alerts", "review_protocol",
+               "bound_evidence","fresh_risk_binding","bound_review","restart_binding",
+               "budget_governor","governed_report","governed_snapshot","governed_view","governed_backup")
     edges = []
     for mod in modules:
         p = root / f"monstera/{mod}.py"
         if not p.is_file():
             continue
-        edges.extend((mod,n.module) for n in ast.walk(ast.parse(p.read_text()))
-                     if isinstance(n,ast.ImportFrom) and n.level == 1 and n.module in modules)
+        for node in ast.walk(ast.parse(p.read_text())):
+            if not isinstance(node, ast.ImportFrom) or node.level != 1:
+                continue
+            if node.module in modules:
+                edges.append((mod, node.module))
+            elif node.module is None:
+                # Also capture `from . import module as alias` without
+                # interpreting runtime behavior or treating import as proof.
+                edges.extend((mod, alias.name) for alias in node.names
+                             if alias.name in modules)
     return {"schema":1,"reviewed_head":manifest["reviewed_head"],
             "reviewed_main":manifest["reviewed_main"],
             "readiness":"NOT_READY","meaning":"Static hashes and declared commands only; no new performance, execution, or end-to-end proof.",

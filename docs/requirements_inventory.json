@@ -1,5 +1,5 @@
 {
-  "amendment": "Governed viewer route and package evidence updated in the pending proposal; original reviewed_head and reviewed_main describe the prior audit baseline. No readiness change.",
+  "amendment": "Cumulative review of the pending governed-recovery head. Earlier PR35 baseline preserved separately. Static evidence match is not deployment, real model quality, market authorization, or release approval.",
   "common": {
     "docs/CLOUD_AI_DATA_COSTS.md": "ebb3238025fb7532907e0678eef2825227d1da7515c16aa19111dab8493cc7c1",
     "docs/FORECAST_BOUNDARY.md": "151a8dd9cde682026e44c12b8fae248af591e8c0b63c31aa6a0f36011d001039",
@@ -8,7 +8,7 @@
     "docs/REQUIREMENTS_CHALLENGE.md": "d8c0c585aed1abe0d75a4bb3a939b911ebc436c40168da58d054e34c43b7d8d2",
     "monstera/cli.py": "0539bd636d37f9200e14157c29ac03b93f2fd671e4fb026fdcfba00001fb3a2f"
   },
-  "reviewed_head": "9d465aef6ece988834b49c58234b8cec98e602fa",
+  "reviewed_head": "6d18431231882dc81449d28a37a5b34af1fdc30e",
   "reviewed_main": "123b642da2ff3e1dc306e6ff4af9399830b9a935",
   "rows": [
     {
@@ -125,10 +125,19 @@
         "experiment-fixture"
       ],
       "evidence": {
+        "docs/BOUND_NATIVE_EVIDENCE.md": "f3499b595e7a876ad5c09d8fd1e7812e2c730240fca834e75bb1b4e1cbe00daf",
+        "docs/FRESH_RISK_BINDING.md": "f6edae78ec5460a207803c126b4816116a0b6bbb3a012be3d1042205c9650355",
+        "docs/GOVERNED_NATIVE_REPORT.md": "4d3f01983e71ef13de6f4c80d49f014baa1132028e6562ef803e88eff98162e2",
+        "monstera/bound_evidence.py": "826af026ff596d97d495ee7ac8ab78d4ed2e30c2cc18ded6e5ebac8d17395081",
         "monstera/experiment_registry.py": "638c33b0bc2933223570b76429f6008e77b32d3e0395d7ef351bd297caa77e51",
+        "monstera/fresh_risk_binding.py": "1445c53a63108e40eeb68e1afb2179a74e8832af56957d466aa6fa8808ce7490",
+        "monstera/governed_report.py": "0366fc741e4d3ca0dff761b69afa4ec5727011d88ec96602d2ac08b90d6981e3",
         "monstera/intraday_fold.py": "4192efccb494668d1a9cf497b8c1f40e452196f64c04b818c6b3b90b068a31ea",
         "monstera/strategy_lab.py": "91dc55f6810ec9f8d582b01055616baf457669ede9bca63be6e7ed1c34ffe35b",
+        "tests/test_bound_evidence.py": "4c658f30c7dd124d288c3221cca09de5443993e397a0ddd61a3f53562ad01bfe",
         "tests/test_experiment_registry.py": "6a69d9aec6e5b3e5c7ad270450616efa43553209f3b999201c7c2dc01f8f9a39",
+        "tests/test_fresh_risk_binding.py": "b1fab2bf1b7be5a756561f9e440a4e21cd82af278a7d0e323f0e1ad98304e8d2",
+        "tests/test_governed_report.py": "900e6821aa12a4fa7c87e6c8eac9688067b82f62e68c713a96afe45e810fa360",
         "tests/test_intraday_fold.py": "1ba8cffe9110313e692e521b0078161cd7c7bfc91944fe322a57b6c743ce2a60",
         "tests/test_strategy_lab.py": "1e9dbde44ee739bb7765520450a8ccb90c5242b513836d3d2427427309f652fe"
       },
@@ -138,9 +147,12 @@
         25,
         26,
         27,
-        29
+        29,
+        37,
+        38,
+        42
       ],
-      "remaining": "Several fixture registries exist, but a single full-cycle immutable identity across all downstream gates is absent.",
+      "remaining": "Exact immutable historical/fresh governed chain verified on fixtures; no production evidence, actual provider identities or full-universe state.",
       "title": "Immutable cases, failures, lineage and strategy versions"
     },
     {
@@ -169,20 +181,32 @@
         "candidate-contract"
       ],
       "evidence": {
+        "docs/BOUND_FICTIONAL_REVIEW.md": "f25522232b309fbf4a88786493d55c4cfa8a810ff78b2faabe74bab5a0d4ab1e",
+        "docs/FICTIONAL_BUDGET_GOVERNOR.md": "9ed9c98297e665bf34eb9fee2cab7e74c6ed1591690fcb5d3a50664c60613fea",
+        "docs/GOVERNED_NATIVE_REPORT.md": "4d3f01983e71ef13de6f4c80d49f014baa1132028e6562ef803e88eff98162e2",
+        "monstera/bound_review.py": "038c43c4e76c2b025612e2fcd274eabb3c15841539214aa9f1b1230b72f79f6e",
+        "monstera/budget_governor.py": "c22397e111468c752540fba85d4b197e1da097bacf745bfeb5f7712ae7ec3c42",
         "monstera/candidate_contract.py": "dc1a0f1b2ac2a57ec54a3a6cafe53a6df69d9418f6c160f6c3b36d89b0650b0d",
         "monstera/experiment_registry.py": "638c33b0bc2933223570b76429f6008e77b32d3e0395d7ef351bd297caa77e51",
+        "monstera/governed_report.py": "0366fc741e4d3ca0dff761b69afa4ec5727011d88ec96602d2ac08b90d6981e3",
         "monstera/review_protocol.py": "1f4a58f2d7f33b51ddc5a8d4d318f8e368e5f58850b58db09c030b87782cf80f",
+        "tests/test_bound_review.py": "ef55fec1e1f819ac61a07b0493d65210f14951a9400af5a574a642d5513d9a75",
+        "tests/test_budget_governor.py": "c85ca0b4f5c2777718a04dd6bc8da6ef18a2afe82a899afb457cdc5cf6064b75",
         "tests/test_candidate_contract.py": "96ae532c607d160f53d96faa65f32b02ceb8ea9f259737b2804a43ff24922ca0",
         "tests/test_experiment_registry.py": "6a69d9aec6e5b3e5c7ad270450616efa43553209f3b999201c7c2dc01f8f9a39",
+        "tests/test_governed_report.py": "900e6821aa12a4fa7c87e6c8eac9688067b82f62e68c713a96afe45e810fa360",
         "tests/test_review_protocol.py": "c813074486ce7ce1e64d91882c0e36739b38c0ce33bfd682e262595a380a9868"
       },
       "id": "review",
       "prs": [
         24,
         25,
-        30
+        30,
+        39,
+        41,
+        42
       ],
-      "remaining": "Deterministic fixture role evidence is not actual independent AI; integrate final candidate and safe review identities, preserve every reject.",
+      "remaining": "Exact typed metered Luna/Sol fixture work and mandatory coverage verified; real independent model execution, reliability and permission not established.",
       "title": "Luna primary, Sol mandatory/sampled independent review"
     },
     {
@@ -191,15 +215,23 @@
         "calibration-gate"
       ],
       "evidence": {
+        "docs/BOUND_NATIVE_EVIDENCE.md": "f3499b595e7a876ad5c09d8fd1e7812e2c730240fca834e75bb1b4e1cbe00daf",
+        "docs/FRESH_RISK_BINDING.md": "f6edae78ec5460a207803c126b4816116a0b6bbb3a012be3d1042205c9650355",
+        "monstera/bound_evidence.py": "826af026ff596d97d495ee7ac8ab78d4ed2e30c2cc18ded6e5ebac8d17395081",
         "monstera/calibration_gate.py": "0b16f5f713bfff6525cdaa7e269dcda36d5a8041681b517b17a98138048f6cc1",
         "monstera/forecast_research.py": "5ae3dbbe17283e0db0827bb418a6aef0f9758babd94463d7418f0e88580a43d2",
-        "tests/test_calibration_gate.py": "e6012b1ba2ad39abd5c5ed174f36624f245263070982a48aa910881bb0494de4"
+        "monstera/fresh_risk_binding.py": "1445c53a63108e40eeb68e1afb2179a74e8832af56957d466aa6fa8808ce7490",
+        "tests/test_bound_evidence.py": "4c658f30c7dd124d288c3221cca09de5443993e397a0ddd61a3f53562ad01bfe",
+        "tests/test_calibration_gate.py": "e6012b1ba2ad39abd5c5ed174f36624f245263070982a48aa910881bb0494de4",
+        "tests/test_fresh_risk_binding.py": "b1fab2bf1b7be5a756561f9e440a4e21cd82af278a7d0e323f0e1ad98304e8d2"
       },
       "id": "calibration",
       "prs": [
-        31
+        31,
+        37,
+        38
       ],
-      "remaining": "12 matched intraday fixture labels, no significance inference or independence; 48 other horizon comparisons blocked; real Nifty and prospective quality gate absent.",
+      "remaining": "Same sealed historical fit and labels, then fresh issue without new maturity labels. Twelve matched fixture outcomes remain below the 60-outcome floor; real prospective calibration, comparator and longer horizons blocked.",
       "title": "Distribution scoring, reliability, baseline and multiple testing"
     },
     {
@@ -209,17 +241,32 @@
         "path-stress"
       ],
       "evidence": {
+        "docs/FRESH_RISK_BINDING.md": "f6edae78ec5460a207803c126b4816116a0b6bbb3a012be3d1042205c9650355",
+        "docs/GOVERNED_NATIVE_REPORT.md": "4d3f01983e71ef13de6f4c80d49f014baa1132028e6562ef803e88eff98162e2",
+        "docs/NATIVE_RESTART_BINDING.md": "64dd140f127f618f8aafd2fc9c596e1073fc46c294d8bdea27ceefaf8c3a32a3",
+        "monstera/bound_evidence.py": "826af026ff596d97d495ee7ac8ab78d4ed2e30c2cc18ded6e5ebac8d17395081",
         "monstera/candidate_contract.py": "dc1a0f1b2ac2a57ec54a3a6cafe53a6df69d9418f6c160f6c3b36d89b0650b0d",
+        "monstera/fresh_risk_binding.py": "1445c53a63108e40eeb68e1afb2179a74e8832af56957d466aa6fa8808ce7490",
+        "monstera/governed_report.py": "0366fc741e4d3ca0dff761b69afa4ec5727011d88ec96602d2ac08b90d6981e3",
         "monstera/path_stress.py": "07024595f99a41faf69caad5de0a3b1a099919d1909bf866e0d8cc39138c440f",
+        "monstera/restart_binding.py": "0ca0f9c9d936c68f4b990723f4e52b8e479419e77431450aa41ac5e2026c4d48",
+        "tests/test_bound_evidence.py": "4c658f30c7dd124d288c3221cca09de5443993e397a0ddd61a3f53562ad01bfe",
         "tests/test_candidate_contract.py": "96ae532c607d160f53d96faa65f32b02ceb8ea9f259737b2804a43ff24922ca0",
-        "tests/test_path_stress.py": "bc2975b97994a30ba0f8dd0eef972d95f37c4d205aa7e043a4da0aeb6332f259"
+        "tests/test_fresh_risk_binding.py": "b1fab2bf1b7be5a756561f9e440a4e21cd82af278a7d0e323f0e1ad98304e8d2",
+        "tests/test_governed_report.py": "900e6821aa12a4fa7c87e6c8eac9688067b82f62e68c713a96afe45e810fa360",
+        "tests/test_path_stress.py": "bc2975b97994a30ba0f8dd0eef972d95f37c4d205aa7e043a4da0aeb6332f259",
+        "tests/test_restart_binding.py": "7177d117bf8b0807e08821f88f78bd4f3cc784164f4d033802eca798b17f4e51"
       },
       "id": "candidate",
       "prs": [
         30,
-        32
+        32,
+        37,
+        38,
+        40,
+        42
       ],
-      "remaining": "Candidate contract and native path stress use distinct precommits; do not equate their calculated candidates without exact cross-run identity.",
+      "remaining": "Four native fictional fresh candidates share bound identities and guard history; all NOT_READY with zero native notices. Twelve other profile/horizon scopes blocked; no real candidates, actionable previews or fills.",
       "title": "Regime, scenarios and alternative candidate geometry"
     },
     {
@@ -228,17 +275,24 @@
         "trailing-capacity"
       ],
       "evidence": {
+        "docs/FRESH_RISK_BINDING.md": "f6edae78ec5460a207803c126b4816116a0b6bbb3a012be3d1042205c9650355",
         "monstera/candidate_contract.py": "dc1a0f1b2ac2a57ec54a3a6cafe53a6df69d9418f6c160f6c3b36d89b0650b0d",
+        "monstera/fresh_risk_binding.py": "1445c53a63108e40eeb68e1afb2179a74e8832af56957d466aa6fa8808ce7490",
+        "monstera/governed_report.py": "0366fc741e4d3ca0dff761b69afa4ec5727011d88ec96602d2ac08b90d6981e3",
         "monstera/path_stress.py": "07024595f99a41faf69caad5de0a3b1a099919d1909bf866e0d8cc39138c440f",
         "monstera/trailing_capacity.py": "c6bbf4c7a494a858f12d0cd0b576b2451a35d471ba2a6705fbd71d536ff26ecd",
+        "tests/test_fresh_risk_binding.py": "b1fab2bf1b7be5a756561f9e440a4e21cd82af278a7d0e323f0e1ad98304e8d2",
+        "tests/test_governed_report.py": "900e6821aa12a4fa7c87e6c8eac9688067b82f62e68c713a96afe45e810fa360",
         "tests/test_path_stress.py": "bc2975b97994a30ba0f8dd0eef972d95f37c4d205aa7e043a4da0aeb6332f259",
         "tests/test_trailing_capacity.py": "3c53a27270fd4f6841beeb46230c8b352a4cd1e839441041ce131021d90443ff"
       },
       "id": "capacity",
       "prs": [
-        33
+        33,
+        38,
+        42
       ],
-      "remaining": "Constructed paths and correlated capacity alternatives, no fitted path likelihood, actual positions/fills or joined prospective plan-risk proof.",
+      "remaining": "Independent constructed risk/capacity proof bound to exact fresh fixture candidate. Missing/stale/foreign capacity vetoed; real positions, costs and permitted actual forecasts absent.",
       "title": "Trailing, aggregate and gap-risk limits"
     },
     {
@@ -247,15 +301,26 @@
         "deterioration"
       ],
       "evidence": {
+        "docs/BOUND_NATIVE_EVIDENCE.md": "f3499b595e7a876ad5c09d8fd1e7812e2c730240fca834e75bb1b4e1cbe00daf",
+        "docs/FRESH_RISK_BINDING.md": "f6edae78ec5460a207803c126b4816116a0b6bbb3a012be3d1042205c9650355",
+        "monstera/bound_evidence.py": "826af026ff596d97d495ee7ac8ab78d4ed2e30c2cc18ded6e5ebac8d17395081",
         "monstera/calibration_gate.py": "0b16f5f713bfff6525cdaa7e269dcda36d5a8041681b517b17a98138048f6cc1",
         "monstera/deterioration.py": "62a82d64440958ccf0078788e5864d13ca4b5129736d4307986a5a8797bef432",
-        "tests/test_deterioration.py": "90bdbc4c481c87d750476224f75f74ddf7e26892953b8a53f3a5b502dc0c8d6d"
+        "monstera/fresh_risk_binding.py": "1445c53a63108e40eeb68e1afb2179a74e8832af56957d466aa6fa8808ce7490",
+        "monstera/governed_report.py": "0366fc741e4d3ca0dff761b69afa4ec5727011d88ec96602d2ac08b90d6981e3",
+        "tests/test_bound_evidence.py": "4c658f30c7dd124d288c3221cca09de5443993e397a0ddd61a3f53562ad01bfe",
+        "tests/test_deterioration.py": "90bdbc4c481c87d750476224f75f74ddf7e26892953b8a53f3a5b502dc0c8d6d",
+        "tests/test_fresh_risk_binding.py": "b1fab2bf1b7be5a756561f9e440a4e21cd82af278a7d0e323f0e1ad98304e8d2",
+        "tests/test_governed_report.py": "900e6821aa12a4fa7c87e6c8eac9688067b82f62e68c713a96afe45e810fa360"
       },
       "id": "deterioration",
       "prs": [
-        34
+        34,
+        37,
+        38,
+        42
       ],
-      "remaining": "Same calibration source routines, separately replayed fixture; actual threshold validation and candidate-veto linkage missing.",
+      "remaining": "Same sealed historical deterioration evidence carries into candidate vetoes. Actual model drift/latency and market threshold validation blocked.",
       "title": "Persistent deterioration and evidence-hold latch"
     },
     {
@@ -264,16 +329,24 @@
         "missed-alerts"
       ],
       "evidence": {
+        "docs/GOVERNED_NATIVE_REPORT.md": "4d3f01983e71ef13de6f4c80d49f014baa1132028e6562ef803e88eff98162e2",
+        "docs/NATIVE_RESTART_BINDING.md": "64dd140f127f618f8aafd2fc9c596e1073fc46c294d8bdea27ceefaf8c3a32a3",
         "monstera/delivery.py": "bbdee08d9093b3d929b30a52811b4d8d41aed2529765aadcf37d3ef6e45d82b7",
+        "monstera/governed_report.py": "0366fc741e4d3ca0dff761b69afa4ec5727011d88ec96602d2ac08b90d6981e3",
         "monstera/missed_alerts.py": "e02958a9aa01266dc928e2a103dd4ad9c08f84a6aee7618934de8269ebe53c33",
+        "monstera/restart_binding.py": "0ca0f9c9d936c68f4b990723f4e52b8e479419e77431450aa41ac5e2026c4d48",
+        "tests/test_governed_report.py": "900e6821aa12a4fa7c87e6c8eac9688067b82f62e68c713a96afe45e810fa360",
         "tests/test_missed_alerts.py": "6a4ec4a9fb0a7a4b787ee3e505250083475126d8e1c9e3e6575b8bbf8bc4505a",
+        "tests/test_restart_binding.py": "7177d117bf8b0807e08821f88f78bd4f3cc784164f4d033802eca798b17f4e51",
         "tests/test_runner.py": "b40202be7e69e3238419c11bbed5470ba321a74c10010a39980492db3beace08"
       },
       "id": "restart",
       "prs": [
-        35
+        35,
+        40,
+        42
       ],
-      "remaining": "Separate mock notice roster does not consume calibrated model/capacity/deterioration journal; real device health, route and owner consent blocked.",
+      "remaining": "Exact native role and candidate history drives restart and old-forecast veto, zero native notices. Constructed stress receipts are not live alerts; actual device availability/transport/owner permissions blocked.",
       "title": "Missed alerts, separate delivery evidence, no stale resend"
     },
     {
@@ -297,12 +370,21 @@
       "commands": [
         "mis",
         "research-snapshot",
-        "trader-viewer"
+        "trader-viewer",
+        "governed-snapshot",
+        "governed-viewer"
       ],
       "evidence": {
+        "docs/GOVERNED_NATIVE_REPORT.md": "4d3f01983e71ef13de6f4c80d49f014baa1132028e6562ef803e88eff98162e2",
+        "docs/GOVERNED_PRIVATE_VIEWER.md": "900c046470885e87cc218dd27c10f56d81d715d488be29c60f1591771ac20382",
+        "monstera/governed_report.py": "0366fc741e4d3ca0dff761b69afa4ec5727011d88ec96602d2ac08b90d6981e3",
+        "monstera/governed_snapshot.py": "e5f7564e29b00e6f83302032c1b541fadf06b57006b2d1f77bdd7dbdfde9d898",
+        "monstera/governed_view.py": "804b7d40442e269949978c723b4a23d054db351e2981ace2310a509115d0c444",
         "monstera/reporting.py": "422294079fca5e8fc0ae4c9832afc15ce30cc6ae19337012940103a9bd94e6e3",
         "monstera/research_viewer.py": "6618e6c9a7be354a488986d77e62d805ce5800a5ac8e2042b5d81a74d80a27a9",
         "monstera/trader_viewer.py": "e4ecb5be93b48f9b98727f0f06a3e488f8d4cb8bc1d638760435e54c64cd2df7",
+        "tests/test_governed_report.py": "900e6821aa12a4fa7c87e6c8eac9688067b82f62e68c713a96afe45e810fa360",
+        "tests/test_governed_view.py": "87862d5d90e854228e3435df2727908690ea10403fa0c70ebeba9ed4f807da6e",
         "tests/test_reporting.py": "df31a2024ab29e9a50bcba4aa55addbfd249455b9be46d9fe36e00a7cfdcc7a0",
         "tests/test_research_viewer.py": "d01abce047fa3b30930cb7ab665cc045ec9dbb8b48e452396c556e0d55541288",
         "tests/test_trader_viewer.py": "ac31399af5d2a59d234978751654a67d6509e73532ccc84f3676497d7da64e27"
@@ -311,22 +393,30 @@
       "prs": [
         3,
         10,
-        19
+        19,
+        42,
+        43
       ],
-      "remaining": "Historic paper MIS is synthetic; integrated forecast lineage and real portfolio UI remain missing.",
+      "remaining": "Private derived governed projection, actual fixture counters/reasons, resource coverage and NOT_READY; historical fictional paper MIS is separate. Actual portfolio UI/data and visual browser acceptance remain unproved.",
       "title": "Full unique-stock workflow and source-linked MIS"
     },
     {
       "classification": "F/P/B",
       "commands": [
         "private-worker",
-        "research-viewer"
+        "research-viewer",
+        "governed-snapshot",
+        "governed-viewer"
       ],
       "evidence": {
+        "docs/GOVERNED_PRIVATE_VIEWER.md": "900c046470885e87cc218dd27c10f56d81d715d488be29c60f1591771ac20382",
         "monstera/forecast_worker.py": "953b3227f7aa463023b938e990a3ceb3a9b36e90872b2f4d009d9b87925c6ad8",
+        "monstera/governed_snapshot.py": "e5f7564e29b00e6f83302032c1b541fadf06b57006b2d1f77bdd7dbdfde9d898",
+        "monstera/governed_view.py": "804b7d40442e269949978c723b4a23d054db351e2981ace2310a509115d0c444",
         "monstera/private_worker.py": "fc73e02ecc6964fb8d5e29c14e78ab370820751c78f9b32d87e02fb6777ad424",
         "monstera/research_viewer.py": "6618e6c9a7be354a488986d77e62d805ce5800a5ac8e2042b5d81a74d80a27a9",
         "tests/test_forecast_worker.py": "cbe0bdf6b9843e6a7ddbc0f39df97366bb73230bb7b9cb29d28aa7bbc55f52a2",
+        "tests/test_governed_view.py": "87862d5d90e854228e3435df2727908690ea10403fa0c70ebeba9ed4f807da6e",
         "tests/test_private_worker.py": "1879e6f1d66cb86dc8842cad5d5f22bd71e0edcaf258d0a692fe6bce9a5c6c23",
         "tests/test_research_viewer.py": "d01abce047fa3b30930cb7ab665cc045ec9dbb8b48e452396c556e0d55541288"
       },
@@ -334,9 +424,10 @@
       "prs": [
         5,
         8,
-        10
+        10,
+        43
       ],
-      "remaining": "Loopback only; TLS, India deployment, revocation, operational availability and platform acceptance unproved.",
+      "remaining": "Auth/read-only local snapshot and packaged viewer verify local HTTP; browser pixel/layout, actual India private TLS deployment, real uptime, operational revocation unproved.",
       "title": "Private Lab worker, read-only viewer, authenticated transport"
     },
     {
@@ -360,21 +451,34 @@
       "title": "10-minute intraday, two-hour longer horizons, protected discovery"
     },
     {
-      "classification": "P/M/B",
+      "classification": "F/P/B",
       "commands": [
         "experiment-fixture"
       ],
       "evidence": {
+        "docs/FICTIONAL_BUDGET_GOVERNOR.md": "9ed9c98297e665bf34eb9fee2cab7e74c6ed1591690fcb5d3a50664c60613fea",
+        "docs/GOVERNED_NATIVE_REPORT.md": "4d3f01983e71ef13de6f4c80d49f014baa1132028e6562ef803e88eff98162e2",
+        "docs/GOVERNED_PRIVATE_VIEWER.md": "900c046470885e87cc218dd27c10f56d81d715d488be29c60f1591771ac20382",
+        "monstera/budget_governor.py": "c22397e111468c752540fba85d4b197e1da097bacf745bfeb5f7712ae7ec3c42",
         "monstera/experiment_registry.py": "638c33b0bc2933223570b76429f6008e77b32d3e0395d7ef351bd297caa77e51",
+        "monstera/governed_report.py": "0366fc741e4d3ca0dff761b69afa4ec5727011d88ec96602d2ac08b90d6981e3",
+        "monstera/governed_snapshot.py": "e5f7564e29b00e6f83302032c1b541fadf06b57006b2d1f77bdd7dbdfde9d898",
+        "monstera/governed_view.py": "804b7d40442e269949978c723b4a23d054db351e2981ace2310a509115d0c444",
         "monstera/review_protocol.py": "1f4a58f2d7f33b51ddc5a8d4d318f8e368e5f58850b58db09c030b87782cf80f",
+        "tests/test_budget_governor.py": "c85ca0b4f5c2777718a04dd6bc8da6ef18a2afe82a899afb457cdc5cf6064b75",
         "tests/test_experiment_registry.py": "6a69d9aec6e5b3e5c7ad270450616efa43553209f3b999201c7c2dc01f8f9a39",
+        "tests/test_governed_report.py": "900e6821aa12a4fa7c87e6c8eac9688067b82f62e68c713a96afe45e810fa360",
+        "tests/test_governed_view.py": "87862d5d90e854228e3435df2727908690ea10403fa0c70ebeba9ed4f807da6e",
         "tests/test_review_protocol.py": "c813074486ce7ce1e64d91882c0e36739b38c0ce33bfd682e262595a380a9868"
       },
       "id": "cost",
       "prs": [
-        22
+        22,
+        41,
+        42,
+        43
       ],
-      "remaining": "No real token meter or runtime budget governor; conditional cost model is a planning estimate only.",
+      "remaining": "Sealed per-profile/shared fictional integer reservations and meter status; real bill unknown, no actual AI/token fees or measured full-cycle cost. \u20b917,777.55 conditional planning only.",
       "title": "Cost telemetry, mandatory coverage, budget enforcement"
     },
     {
@@ -445,16 +549,20 @@
         "fixture-backup-restore"
       ],
       "evidence": {
+        "docs/GOVERNED_FIXTURE_RECOVERY.md": "6d445ab7f724801a214e84e34b422e5beafe6a50c172e00a1a5b6bcf0c0694bb",
         "monstera/fixture_backup.py": "df6f7a5e90b8eab4b82d083c4ab97ce6a2d5d0e6c69a462980b3ff3eb92c84f8",
+        "monstera/governed_backup.py": "2e9fde4373663d723dc8daf31201d18a69d228b7e0c3911529cb23e0f0cd27ee",
         "tests/test_daily_fixture_backup.py": "74b3dde28e0f8cee0cdb287672d88b664c300f4fc598a9e95f2f878c9ee1a398",
-        "tests/test_fixture_backup.py": "ac5cde548da0fc383aa435367fd98e7bca49d37019e56f40ad4e3264e9ccd7ad"
+        "tests/test_fixture_backup.py": "ac5cde548da0fc383aa435367fd98e7bca49d37019e56f40ad4e3264e9ccd7ad",
+        "tests/test_governed_backup.py": "8906671273af4f6eaf36423208ff9db3b69d7421c645ee1a2aa5ae444a06dcb1"
       },
       "id": "backup",
       "prs": [
         18,
-        20
+        20,
+        44
       ],
-      "remaining": "Only allowlisted fixture streams; full-state inventory, private Drive overwrite, migration and Windows restore remain open.",
+      "remaining": "Two independent allowlisted fixture recovery streams, exact governed history/restore and rolling local archive verified. Full deployed-state migration, private Drive overwrite, actual key/Windows restore and scheduler remain open.",
       "title": "Daily encrypted rolling archive and clean replacement recovery"
     },
     {
@@ -466,7 +574,9 @@
         "governed-viewer"
       ],
       "evidence": {
+        ".github/workflows/windows-fixture-acceptance.yml": "46338c648215d4e1d544f235a70d94b787e61e519c4d15cdea475b80db3761bc",
         "docs/GOVERNED_PRIVATE_VIEWER.md": "900c046470885e87cc218dd27c10f56d81d715d488be29c60f1591771ac20382",
+        "docs/WINDOWS_FIXTURE_ACCEPTANCE.md": "edb492630b99c9aab271bd4ab45f85951fe340d8001a331673272042ed7dcdde",
         "monstera/governed_snapshot.py": "e5f7564e29b00e6f83302032c1b541fadf06b57006b2d1f77bdd7dbdfde9d898",
         "monstera/governed_view.py": "804b7d40442e269949978c723b4a23d054db351e2981ace2310a509115d0c444",
         "monstera/research_viewer.py": "6618e6c9a7be354a488986d77e62d805ce5800a5ac8e2042b5d81a74d80a27a9",
@@ -476,6 +586,7 @@
         "packaging/trader_package.py": "05c234e4cc25b9f64ea7532ede53bb92d366b0d66f9b7e00c7059016673055fc",
         "packaging/viewer_entry.py": "e0b90da3a36be5b191d9a4d3723bb4c4b762b2f60365b5a6fcea704f896ab4c7",
         "packaging/viewer_package.py": "f6f738a0e6f477f75627e3f5806dea8b556b7a7d1547acd5c36f9b8c6123ace2",
+        "packaging/windows_browser_fixture.py": "6a2c2530c92818fe54efd1601ced5d0970eae8b6433a643416cb44baf7e52156",
         "tests/test_governed_view.py": "87862d5d90e854228e3435df2727908690ea10403fa0c70ebeba9ed4f807da6e",
         "tests/test_trader_package.py": "f4ef3ee17ea9c67805090f6f5a4b2933b8d6f71bcbacb9426112ea1104aa137d",
         "tests/test_viewer_package.py": "da04940d3ec643716b559cc98a15ec0641eb978dbf7b4e59068a32fe294cec3c"
@@ -483,9 +594,10 @@
       "id": "windows",
       "prs": [
         11,
-        21
+        21,
+        43
       ],
-      "remaining": "Portable .pyz and .cmd plus governed read-only route verified in Linux; no signed native Setup.exe or actual Windows acceptance. Browser rendering verification remains separate.",
+      "remaining": "Portable .pyz and .cmd plus governed read-only route verified in Linux. Native one-click Setup.exe, signing, actual Windows install/upgrade/rollback and browser rendering remain unverified. Standard public Windows CI proposed; no successful run yet.",
       "title": "Independent install/update/rollback/uninstall and GUI"
     },
     {
@@ -495,11 +607,20 @@
         "path-stress"
       ],
       "evidence": {
+        "docs/BOUND_NATIVE_EVIDENCE.md": "f3499b595e7a876ad5c09d8fd1e7812e2c730240fca834e75bb1b4e1cbe00daf",
+        "docs/FRESH_RISK_BINDING.md": "f6edae78ec5460a207803c126b4816116a0b6bbb3a012be3d1042205c9650355",
+        "docs/GOVERNED_NATIVE_REPORT.md": "4d3f01983e71ef13de6f4c80d49f014baa1132028e6562ef803e88eff98162e2",
+        "monstera/bound_evidence.py": "826af026ff596d97d495ee7ac8ab78d4ed2e30c2cc18ded6e5ebac8d17395081",
         "monstera/calibration_gate.py": "0b16f5f713bfff6525cdaa7e269dcda36d5a8041681b517b17a98138048f6cc1",
         "monstera/forecast.py": "57f29f56a9dbcaa91b8243680d1da66a23518666f8f7d124e05c57a175af3b66",
+        "monstera/fresh_risk_binding.py": "1445c53a63108e40eeb68e1afb2179a74e8832af56957d466aa6fa8808ce7490",
+        "monstera/governed_report.py": "0366fc741e4d3ca0dff761b69afa4ec5727011d88ec96602d2ac08b90d6981e3",
         "monstera/path_stress.py": "07024595f99a41faf69caad5de0a3b1a099919d1909bf866e0d8cc39138c440f",
+        "tests/test_bound_evidence.py": "4c658f30c7dd124d288c3221cca09de5443993e397a0ddd61a3f53562ad01bfe",
         "tests/test_calibration_gate.py": "e6012b1ba2ad39abd5c5ed174f36624f245263070982a48aa910881bb0494de4",
         "tests/test_forecast.py": "23644cea88b5ef699bfb5061c1172fbfd279c30badd0df7ed0d67837dcc072c6",
+        "tests/test_fresh_risk_binding.py": "b1fab2bf1b7be5a756561f9e440a4e21cd82af278a7d0e323f0e1ad98304e8d2",
+        "tests/test_governed_report.py": "900e6821aa12a4fa7c87e6c8eac9688067b82f62e68c713a96afe45e810fa360",
         "tests/test_path_stress.py": "bc2975b97994a30ba0f8dd0eef972d95f37c4d205aa7e043a4da0aeb6332f259"
       },
       "id": "performance",
@@ -507,9 +628,15 @@
         7,
         28,
         31,
-        32
+        32,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
       ],
-      "remaining": "No real-money signals, simulated real-data trades, empirical barrier probabilities or return proof. Risk-adjusted and cost/tax return validation requires lawful separate design.",
+      "remaining": "No real prospective calibration/accuracy, empirical target-before-stop probabilities or returns. Every native fixture veto holds; three-month lawful matured evidence, real benchmark/risk/tax/cost proof and external permission required.",
       "title": "Real prospective forecast accuracy and exceptional net return ambition"
     }
   ],
