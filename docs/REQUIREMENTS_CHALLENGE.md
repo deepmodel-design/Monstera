@@ -151,3 +151,18 @@ identities are test doubles; no actual Luna/Sol invocation, actual reviewer
 quality, production objective risk validation, full pipeline qualification,
 real data or approval. This remedies the offline orchestration gap partially;
 real integration, source permission, cost, throughput and quality remain gates.
+
+### Third corrective proposal: integrated experiment registry
+
+[Experiment registry](EXPERIMENT_REGISTRY.md) now composes the existing
+fictional NSE/BSE eligibility screen with exact fitted profile/horizon
+case identities, passive comparator, per-interval and fold fingerprints,
+independent review roster and actual frozen/matured forecast journals.
+Ineligible, missing-window, invalid-fold and numerical-reject cases remain
+accounted for, with overall and per-horizon unscored cohort denominators.
+Separate phase seals and deterministic fixture replay verify linkage and
+partial restart; no qualification, actual AI, or actual data. This partially
+addresses the universe integration and registry findings. Native candle
+composition and real source lookbacks, non-price context, calibrated
+regime/scenario/plan evidence, actual review quality, operational risk,
+throughput and permissions remain open.

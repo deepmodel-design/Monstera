@@ -189,8 +189,9 @@ def _label(s,seed):
     y=mean(w.feature()[1] for w in s.windows)*D(".45")+D(rng.randrange(-500,501))/D(10000)
     return Label(s,s.maturity,y,ev(s.maturity,"outcome",digest((s.target,s.horizon,s.maturity,y))))
 
-def dataset(target,h):
-    now=datetime(2026,1,5,9,tzinfo=timezone.utc)
+def dataset(target,h,issued=None):
+    now=datetime(2026,1,5,9,tzinfo=timezone.utc) if issued is None else issued
+    aware(now)
     stride=DURATIONS[h]+timedelta(days=1)
     seed=int(digest((target,h))[:12],16)
     history=[]
