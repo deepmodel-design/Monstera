@@ -212,3 +212,18 @@ labels and no toy random label synthesis; only one disjoint under gap
 and none fill the earlier precommitted folds. No fit, no promotion.
 Full history/rights/calibration benchmarks and production-quality
 long-horizon design are still blocked; no sample threshold reduced.
+
+### Seventh corrective proposal: complete composed intraday toy fold
+
+[Intraday composed fold](INTRADAY_COMPOSED_FOLD.md) uses a sealed 42-case
+chronological fixture roster, actual parsed/aggregated native minute
+windows at each issue, exact historical identity, dated non-price
+receipt/coverage, and price-derived observed maturity labels. All four
+independent numerical models fit only on the full disjoint 18/12/12
+fixture roster, with the toy passive comparator and no actual AI or
+approval. Missing minute/context retains blocked rows and prevents fit;
+holdout mutation does not modify train/calibration model or forecast
+scenarios. The four-session/21-close intraday toy is not production
+lookback or statistical proof; actual historical eligibility, other
+horizons/native source rights, predictive quality and real cost/latency
+are still gated.
