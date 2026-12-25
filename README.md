@@ -153,3 +153,13 @@ Use a fresh directory per variant. `--variant missing-benchmark`,
 `late-benchmark`, `volatile`, `context-missing` and `late-review`
 exercise failure paths. All alternatives remain NOT_READY. See
 [requirements challenge](docs/REQUIREMENTS_CHALLENGE.md) for precise limitations.
+
+### Proposed historical distribution scoring (fictional)
+```powershell
+py -3.13 -m monstera.cli calibration-gate --state-dir calibration_fixture
+py -3.13 -m monstera.cli calibration-gate --state-dir calibration_fixture --phase status
+```
+Use separate directories for `--variant missing-context`, `missing-minute`,
+`missing-label`, `late-label` or `foreign-label`.
+See the [requirements challenge](docs/REQUIREMENTS_CHALLENGE.md) for sample,
+score and inference boundaries; this does not validate performance.

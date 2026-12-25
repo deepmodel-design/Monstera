@@ -261,3 +261,38 @@ No changes to existing registry or composed historical fold. Remaining:
 longer-horizon causal data, horizon-specific regime features, path and gap
 stress/calibration, trailing-exit validation and cross-plan correlated capacity;
 actual AI/data/Windows/spend gates unchanged.
+
+### Proposed distribution scoring and uncertainty gate (25 Dec)
+
+`calibration-gate` is a separate append-only historical fixture experiment:
+plan → frozen → observed → assessed. It reuses the composed intraday fixture
+calendar and parsed, point-in-time issue features/price-derived labels. The
+30 training/calibration observations and each held-out issue prefix are used
+to fit the same four profile-isolated ridges and freeze all 12 historical
+out-of-sample distributions plus the fixed toy Vidura and point-mass no-change
+comparators. The held-out maturity-source function is not called until the
+freeze phase has been sealed. This is not a genuinely prospective experiment:
+the deterministic source is fictional and preexisting, no claims of live
+prediction. Exact frozen forecast, issue and price-derived maturity provenance
+and roster are replayed; missing context/minute, missing/late/wrong label or
+missing comparator is censored and retained, not replaced with a good case.
+Scores use matched observations only, and incomplete cohort sensitivity is
+suppressed. CRPS scores the whole discrete return distribution; Brier scores
+the strictly-positive terminal-return event; absolute error of the mean is
+reported separately. Fixed five reliability bins report counts, mean implied
+probability and actual positive frequency. Four precommitted chronological
+blocks of three observations give leave-one-block-out paired score and
+reliability frequency sensitivity, not statistical confidence intervals.
+Predeclared family is four profiles × four horizons × two baselines × two
+proper scores = 64 potential comparisons, alpha 0.05/64 only if valid tests
+can later be defined; 16 intraday descriptive comparisons, 48 blocked without
+causal folds. No p-values or significance claims; independent samples, power,
+regime representation and real baselines are unverified. A provisional QA
+floor of 60 matched observations is not a validated adequacy criterion and
+cannot be inferred from correlated instruments or silently weakened.
+This bounded 12-case holdout is too small; all models remain NOT_READY.
+Actual price-derived terminal returns are not trade profits and cannot infer
+target-before-stop probability. The existing v1-v3 registry and composed
+intraday fold are unchanged; path-based proof, trailing/scale risk, deterioration,
+full longer-horizon history, lawful use, real prospective evidence and
+Windows deployment remain separate.

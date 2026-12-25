@@ -90,3 +90,15 @@ late fixture reviews do not count as valid. No path probability inferred.
 trailing-exit validation, real capacity or promotion. **Next:** objective
 out-of-sample calibration, uncertainty and path-evidence gates; actual source
 rights, full-scale timing and Windows remain pending.
+
+## 2026-12-25 — proposed held-out distribution scoring (review required)
+**Added:** Separate fictional intraday precommit/freeze/observe/assess gate;
+proper distribution and event scores versus two matched toy baselines, fixed
+reliability bins, contiguous block sensitivity, explicit comparison family.
+**Changed:** No prior journal or forecast model source changed.
+**Fixed:** Missing, late or wrong held-out labels are censored without
+replacement; no future labels needed to freeze fitted distributions.
+**Tests:** Actual CLI, phase recovery, source mutation and full regression;
+see PR evidence. **Limitations:** Twelve historical fixture cases only, no
+validated statistical independence or real comparator; no inference or
+promotion. **Next:** deterministic price-path evidence, then deterioration.
