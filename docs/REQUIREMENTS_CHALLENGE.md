@@ -296,3 +296,37 @@ target-before-stop probability. The existing v1-v3 registry and composed
 intraday fold are unchanged; path-based proof, trailing/scale risk, deterioration,
 full longer-horizon history, lawful use, real prospective evidence and
 Windows deployment remain separate.
+
+### Proposed exact intraday path and barrier stress evidence (25 Dec)
+
+Separate `path-stress` plan/freeze/evaluated journal precommits 12 intraday
+held-out cohorts × four active profiles × three existing normalized plan
+templates = 144 alternatives and explicitly blocks 36 profile/template rows
+across the other three horizons without causal paths. It reuses the frozen
+calibration forecast keys and predeclared plan geometry (no retuning), issue
+price, issue prefix and historical identity. All are sealed before deriving
+post-issue observations. Exact 30 completed, parsed native fixture minute
+bars per available cohort are required; the maturity prefix must match the
+issue prefix, and the observed maturity price and source digest must match
+the calibration label. One shared raw path, not 12 independent paths from
+four profiles and three alternatives. This batch fixture proves neither
+live-receipt latency nor real market coverage.
+
+The deterministic observation engine detects entry-price touch before the
+ten-minute deadline, highest active protective stop, ordered partial/final
+target touches and favorable-add price touch only after a prior completed
+entry bar. It never asserts an actual entry, add, exit, fill, profit or
+position. No averaging down or widening a stop. Open gap across an already
+active stop records the worse observed open; known opening target precedes
+later low. Competing intraminute barriers, entry/other barriers and
+add/new-protection ambiguity are not assigned hypothetical favorable order.
+Historical outcomes include target first, stop first, neither, no entry,
+ambiguous and censored; reported counts do not constitute probabilities.
+No realized P&L, inferred proceeds, actual thesis confirmation or allocation.
+Nine deliberately constructed stress cases (both barriers, open gaps, no
+entry, favorable add and partial target behavior) are separate from the
+historical denominator. The complete 12 narrow fictional paths touch entry
+but neither final target nor stop by maturity for all 144 alternatives.
+Other sources, thresholds, trailing-stop and correlated capacity validation,
+adequate prospective samples and actual target-before-stop calibration
+remain unavailable. No promotion, no real source or execution.
