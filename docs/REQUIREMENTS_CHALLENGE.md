@@ -364,3 +364,34 @@ NOT_READY, with no scores, fills, P&L, empirical probabilities or
 promotion. Realized-history trailing thresholds, projected liquidity,
 actual holder state, independent prospective horizon cohorts, and
 deterioration/failure review are still beyond this demonstration.
+
+### Proposed independent deterioration and evidence-hold monitor (25 Dec)
+
+The separate `deterioration --state-dir ... --phase audit|status` journal
+precommits 12 native fictional calibration cohorts, seals forecasts before
+observing their maturity outcomes, then evaluates and deterministically
+replays the assessment. Three fixed sequential looks examine blocks of four
+chronological outcomes against both unchanged comparators (Vidura toy
+benchmark and no-change). Each profile has its own fixed model version and
+score rows; no cross-profile P&L, risk transfer or adaptive fit.
+
+A descriptive bad-block warning requires its mean CRPS and Brier score to
+exceed both baseline scores by predeclared illustrative margins (0.001 and
+0.025 respectively). Two consecutive such blocks latch an operational
+deterioration freeze; a later good block cannot restart the model. Any
+missing, late, premature or unmatched outcome latches a data hold. Foreign,
+duplicate, reordered or changed score identity/version fails closed.
+The native source retains calibration's common matched cohort requirement;
+other horizons remain explicitly blocked. The provisional minimum of 60
+matched outcomes is not met and dependence/power assumptions remain
+unvalidated. This is a conservative fictional QA gate, not a statistical
+deterioration finding. No candidate permission, model replacement, refit,
+risk increase or promotion is authorized by any result.
+
+Thirty-two separately constructed profile-local stress cases cover
+persistent and intermittent deterioration, one-metric-only, recovery from
+a warning, and missing/late/unmatched evidence. They contribute zero
+historical observations. Final deterministic replay checks evidence
+fingerprints, not independent AI judgment. All results remain NOT_READY;
+prospective real evaluation, validated thresholds, independent challenge
+and supervised restart remain unproved.
