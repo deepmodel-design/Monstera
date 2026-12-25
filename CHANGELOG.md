@@ -174,3 +174,8 @@ blocked; all NOT_READY, no independent AI review or preview.
 **Third Windows follow-up:** All 30 targeted native Windows tests passed, including both earlier defects. The actual Edge desktop layout assertion failed; distinguish requested viewport from scrollbar-excluded content width and emit safe renderer metrics before assertion. Browser acceptance is not yet verified.
 
 **Fourth Windows run verified:** Exact Windows Server 2025 job passed all 30 targeted tests and real installed Edge responsive smoke at 1280/390 CSS pixels with no horizontal overflow and expected 7/8 fixture content. Browser PNG hashes recorded without upload. No native signed installer, individual image review, actual owner machine, deployment or market validation claimed.
+
+## 2026-12-25 — proposed native Windows Lab fixture installer (review required)
+**Added:** Source-only unsigned native Setup.exe build recipe, pinned official embeddable runtime, noncommercial standard Windows acceptance workflow, foreign-root and active-lock refusal, temporary package preflight, one-click current-user shortcuts and uninstall/deactivation.
+**Tests:** Three local staging guards; actual native compile, clean install, refused bad upgrade, verified update/rollback, uninstaller and preserved fixture state still require successful Windows run.
+**Limitations:** Lab fixture viewer only; no executable uploaded, signing, actual owner laptop, production deployment or runtime fees.
