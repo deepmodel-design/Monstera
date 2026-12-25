@@ -46,7 +46,11 @@ class RegistryTests(unittest.TestCase):
         self.assertNotEqual(bad["attempted_holdout"],bad["input"]["holdout"])
         a=self.review("faults")
         self.assertEqual(len(a["review_summary"]["results"]),64)
-        self.assertGreater(a["review_summary"]["required_reviews"],a["review_summary"]["valid_reviews"])
+        self.assertEqual(a["review_summary"]["required_reviews"]-a["review_summary"]["valid_reviews"],5)
+        # Known ineligible names are objective ordinary rejects, sampled rather
+        # than all treated as missing mandatory uncertainty reviews.
+        self.assertLess(a["review_summary"]["required_reviews"],64)
+        self.assertTrue(all(x["review"]["valid_primary"]==1 for x in a["cases"] if x["blocked"]=="universe_ineligible" and x["profile"]!="vidura"))
         state=Cycle(self.root/"review").state()
         for x in a["cases"]:
             if x["profile"]=="vidura":self.assertIsNone(x["review"])

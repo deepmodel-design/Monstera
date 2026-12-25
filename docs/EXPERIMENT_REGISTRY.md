@@ -56,7 +56,9 @@ the real world. It is forbidden before a verified freeze and review seal.
   seal requires all expected available forecasts, exact scope and no
   outcomes. An independent-role fixture review binds the same case
   fingerprints (including objective veto) and sealed policy; no blocked
-  case can become reviewed candidate. Missing primary for blocked uncertainty
+  case can become reviewed candidate. Known universe exclusions are ordinary objective-rejection role doubles,
+  sampled in independent reject pools (no fitted result or AI assertion).
+  Missing primary for genuinely blocked/uncertain input or chronology
   remains visible in required/valid coverage. The review is completed in a
   separate stage before any outcome; the **numerical forecast** is frozen
   first, and is never an approved signal.
@@ -93,7 +95,7 @@ quality, authorized raw price access, exact historical source lookbacks,
 real risk/plan/leg/regime and independent AI checks, useful calibrated
 probabilities, measured workflow cost/latency and secure deployment remain
 gated. Risk flags in the review roster are fictional only. The review
-engine's correction cases and ordinary sampling are tested separately;
+engine's correction cases and wider sampling are tested separately;
 the composed fixture intentionally uses deterministic agreement on available
 records and no invented corrected model. No approval, actual signal,
 portfolio P&L, or profitability claim may result from this experiment.

@@ -100,9 +100,9 @@ def build(manifest):
                     model=f.model_version if f else "fixture-blocked"
                     c=Case(p,target,h,model,digest((digest(manifest),row)),at,
                            at+timedelta(minutes=10 if h==Horizon.INTRADAY else 120),
-                           (reason not in ("universe_ineligible","required_interval_missing"),
-                            reason!="fit_or_chronology_invalid",passed,True),
-                           "candidate" if passed else "uncertain" if reason else "routine")
+                           (reason!="required_interval_missing",
+                            reason!="fit_or_chronology_invalid",passed,reason!="universe_ineligible"),
+                           "candidate" if passed else "uncertain" if reason and reason!="universe_ineligible" else "routine")
                     row["review_case_digest"]=c.fingerprint
                     review_cases.append(c)
                 else:row["review_case_digest"]=None
@@ -119,9 +119,10 @@ def expected_review(manifest,cases,review_cases):
     primary=[];replies={}
     for c in review_cases:
         row=by_key[c.key]
-        # No numerical result is manufactured for blocked evidence.
-        if row["blocked"]:continue
-        disposition=Disposition.FINAL if row["model_report"]["shortlisted"] else Disposition.REJECT
+        # Objective exclusions are ordinary rejection test doubles, not
+        # missing uncertain inputs or fabricated numerical/AI results.
+        if row["blocked"] and row["blocked"]!="universe_ineligible":continue
+        disposition=Disposition.FINAL if row["model_report"] and row["model_report"]["shortlisted"] else Disposition.REJECT
         primary.append(Primary(c.key,c.fingerprint,1,None,digest(("fixture-primary",c.fingerprint)),
                                disposition,c.issued+timedelta(minutes=1)))
     phases={"primary-1":primary}
