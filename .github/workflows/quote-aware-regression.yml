@@ -10,6 +10,7 @@ on:
       - proposal/typed-receipt-store
       - proposal/typed-risk-admission
       - proposal/typed-risk-multiposition
+      - proposal/typed-risk-history-view
 permissions:
   contents: read
 concurrency:

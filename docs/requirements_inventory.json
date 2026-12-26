@@ -377,6 +377,7 @@
         "governed-viewer"
       ],
       "evidence": {
+        "docs/FICTIONAL_TYPED_HISTORY_VIEW.md": "73088f821c143bb66771c18ccdf7c7a2d09e33fd04de6a635403991d6157455d",
         "docs/GOVERNED_NATIVE_REPORT.md": "4d3f01983e71ef13de6f4c80d49f014baa1132028e6562ef803e88eff98162e2",
         "docs/GOVERNED_PRIVATE_VIEWER.md": "900c046470885e87cc218dd27c10f56d81d715d488be29c60f1591771ac20382",
         "docs/NATIVE_WINDOWS_TRADER_FIXTURE.md": "edcb3474234a088d6a670cf23c8e06892f9e7be70efdd3367a8e5787d7f9164f",
@@ -387,7 +388,7 @@
         "monstera/governed_view.py": "804b7d40442e269949978c723b4a23d054db351e2981ace2310a509115d0c444",
         "monstera/reporting.py": "422294079fca5e8fc0ae4c9832afc15ce30cc6ae19337012940103a9bd94e6e3",
         "monstera/research_viewer.py": "6618e6c9a7be354a488986d77e62d805ce5800a5ac8e2042b5d81a74d80a27a9",
-        "monstera/trader_viewer.py": "25cb365d8c36cddac5a5317d47dcd572de9837678cb66fbb8bc5fe8ecfa47291",
+        "monstera/trader_viewer.py": "6767b873d719f329d05d120bf4ed83d6f83f169647a8e86def187f7020f83392",
         "packaging/native_windows/trader_native_http_qa.py": "18416aa2a3e0fd680c8616288d509e0734fbc72c01ad6ee074020949a3b56597",
         "tests/test_governed_report.py": "900e6821aa12a4fa7c87e6c8eac9688067b82f62e68c713a96afe45e810fa360",
         "tests/test_governed_view.py": "87862d5d90e854228e3435df2727908690ea10403fa0c70ebeba9ed4f807da6e",
@@ -395,6 +396,8 @@
         "tests/test_reporting.py": "df31a2024ab29e9a50bcba4aa55addbfd249455b9be46d9fe36e00a7cfdcc7a0",
         "tests/test_research_viewer.py": "d01abce047fa3b30930cb7ab665cc045ec9dbb8b48e452396c556e0d55541288",
         "tests/test_trader_viewer.py": "ac31399af5d2a59d234978751654a67d6509e73532ccc84f3676497d7da64e27",
+        "tests/test_typed_risk_history_view.py": "cdf3d9868e4556a7dd0ddff46476c3bec3a45e8fea8c91820ce2177889befb20",
+        "tests/test_typed_trader_history_viewer.py": "13a3c5d89ad7ad56d2bcb31b7700e267558daf71f76f5b6dc90fe100363b8106",
         "tests/test_verified_history.py": "e75fc8f554abb3f4b36b9cfff35032b608e529dffafbf90ceddea86fe34fa734"
       },
       "id": "mis",
@@ -405,7 +408,7 @@
         42,
         43
       ],
-      "remaining": "Authentic fictional governed projection and actual private Trader ten-tab read-only bundled-runtime HTTP passed Windows; actual portfolio data, employer/broker authorization, real service and individual visual review remain unproved.",
+      "remaining": "Authentic fictional governed projection and actual private Trader ten-tab read-only bundled-runtime HTTP passed Windows; actual portfolio data, employer/broker authorization, real service and individual visual review remain unproved. Actual explicit pinned typed history route and portable installed HTTP QA verified small synthetic fixture; cold scan, not large indexed or native Windows acceptance.",
       "title": "Full unique-stock workflow and source-linked MIS"
     },
     {
@@ -542,6 +545,7 @@
         "docs/FICTIONAL_INCREMENTAL_ACCOUNTING.md": "4daf53ff000670edd38b80a4adfd2d59ba561da7e9363dee825b822ec0fb0ef3",
         "docs/FICTIONAL_INCREMENTAL_ACCOUNTING_BENCHMARK.json": "362303f6d649d10d3c25c98057c50ecd6230ecbd828ec4839e60fe495f5f4ad6",
         "docs/FICTIONAL_RISK_ADMITTED_SMOKE.json": "6e723fef6c3c37f3aa986055f3c88d8a1826d8b1a869d1dfc544b53efc238a60",
+        "docs/FICTIONAL_TYPED_HISTORY_VIEW.md": "73088f821c143bb66771c18ccdf7c7a2d09e33fd04de6a635403991d6157455d",
         "docs/FICTIONAL_TYPED_JOURNAL.md": "40aa7b1a1b4e22f83097377842576fa4e62174003551da1c13c87abc9f137822",
         "docs/FICTIONAL_TYPED_JOURNAL_BENCHMARK.json": "2435800a9648f2f93c6e439cb836a8e85585296546c34a157ba821ab9a4f0720",
         "docs/FICTIONAL_TYPED_RECEIPT_BACKUP_SCALE.json": "384013e24fe23c4a6b3b85b91cdeb7bb5ddc689dfe3d9eacad79e190e558126b",
@@ -557,7 +561,7 @@
         "monstera/scale_book.py": "a777ea4a91655a617f5968f8480eb99ca3a742d7d5ca1786e7a6339b33e6c7da",
         "monstera/typed_fixture_journal.py": "433373531b08cf12564d4326ca87e443c926d622ce99a4637f3ee9e37d26954b",
         "monstera/typed_fixture_receipt_store.py": "3253072aeea50b7d25d1fa315829004230fc2c4c6f1f1b8d096599e3a69d764d",
-        "monstera/typed_risk_fixture_ledger.py": "60f708d148cc34c77c4b2f83bb9c8121387397afafdc3762d71c3b64d3aa27f9",
+        "monstera/typed_risk_fixture_ledger.py": "8cff11563af2d18334f494612880e3d8f092b199bcba05fd19095017df8fe5da",
         "tests/test_durable_scale_allocation.py": "e4e90438bf21ff10a1383eac00ff34046212a76f8b6a924f41dbb213d5096f5e",
         "tests/test_fixture_accounting_book.py": "02e739e33e397d93de14ba004760e4fb75730013706cf36bdfab5d97dcb09461",
         "tests/test_fixture_semantic_checkpoint.py": "7509179bd7fafa1cd24e9fe36a8dd6ececf4da5c3c514fb7d6cba49e91fa85e6",
@@ -567,14 +571,16 @@
         "tests/test_typed_fixture_receipt_store.py": "e9fe8f724737c47ef4b3d7a34ad8748c4c0625f67c4bf7f43b44001cabd9b71c",
         "tests/test_typed_risk_concurrency.py": "437e5ce6fb14129c307d186c7069a19855baec47e1745986f912184b470d72f8",
         "tests/test_typed_risk_fixture_ledger.py": "38d2bbdde33a9f25cc7539177fab1f03fd8aab68b2f27e77c51f60ed95a71c52",
-        "tests/test_typed_risk_multiposition.py": "7ab34ea08f935a7efc12eaf2a520d98233ae667505b0926ea84c6723498c23cc"
+        "tests/test_typed_risk_history_view.py": "cdf3d9868e4556a7dd0ddff46476c3bec3a45e8fea8c91820ce2177889befb20",
+        "tests/test_typed_risk_multiposition.py": "7ab34ea08f935a7efc12eaf2a520d98233ae667505b0926ea84c6723498c23cc",
+        "tests/test_typed_trader_history_viewer.py": "13a3c5d89ad7ad56d2bcb31b7700e267558daf71f76f5b6dc90fe100363b8106"
       },
       "id": "reconcile",
       "prs": [
         16,
         17
       ],
-      "remaining": "Fictional typed journal and receipt recovery verified at 2M mostly clocks, including major paired backup/restore. Actual typed central-risk admission verified for 1,000 sequential fictional round trips across two registered strategy/horizon pairs and exact independent accounting/replay, including 25 synchronized independent writer races; million-scale changing fills, encrypted backup, installed app, real read-only import and owner controls remain unproved. Additional actual multi-position test: 2,000 completed positions, 5,000 fills, max two overlapping positions and 1,000 partial closes; exact cash attribution and cold replay. Not integrated installed app.",
+      "remaining": "Fictional typed journal and receipt recovery verified at 2M mostly clocks, including major paired backup/restore. Actual typed central-risk admission verified for 1,000 sequential fictional round trips across two registered strategy/horizon pairs and exact independent accounting/replay, including 25 synchronized independent writer races; million-scale changing fills, encrypted backup, installed app, real read-only import and owner controls remain unproved. Additional actual multi-position test: 2,000 completed positions, 5,000 fills, max two overlapping positions and 1,000 partial closes; exact cash attribution and cold replay. Not integrated installed app. Actual explicit pinned typed history route and portable installed HTTP QA verified small synthetic fixture; cold scan, not large indexed or native Windows acceptance.",
       "title": "Explicit actual fills, conflicts and immutable corrections"
     },
     {
@@ -617,6 +623,7 @@
         ".github/workflows/windows-fixture-acceptance.yml": "cd2cc2d87b44c5af47c7ded5922c4529d4fc530fb36fc28e726a87cd0253be6b",
         ".github/workflows/windows-native-fixture-setup.yml": "3d0fb416a538743f3075c20b2d5507e3ed6b7a334783c8845ecbda99cfd4a0b2",
         ".github/workflows/windows-native-trader-fixture.yml": "63a262bfcf1347ec86012b1f8e535f018d57750eeb2c5a04d5c7aa8445f34b44",
+        "docs/FICTIONAL_TYPED_HISTORY_VIEW.md": "73088f821c143bb66771c18ccdf7c7a2d09e33fd04de6a635403991d6157455d",
         "docs/GOVERNED_PRIVATE_VIEWER.md": "900c046470885e87cc218dd27c10f56d81d715d488be29c60f1591771ac20382",
         "docs/NATIVE_WINDOWS_FIXTURE_SETUP.md": "085e5e3a88568621687f456046bb4342ff8053c63c13f052b63f3bab4bcaf468",
         "docs/NATIVE_WINDOWS_TRADER_FIXTURE.md": "edcb3474234a088d6a670cf23c8e06892f9e7be70efdd3367a8e5787d7f9164f",
@@ -629,7 +636,7 @@
         "monstera/journal.py": "b85ffa4436341b6ab94424210d3c8b8805cc6f398220f3ab28f53ac8cf165429",
         "monstera/research_viewer.py": "6618e6c9a7be354a488986d77e62d805ce5800a5ac8e2042b5d81a74d80a27a9",
         "monstera/terminal.py": "860d63c24d7f3a469a8c2b26c1db42fd7e7b9a04bcd9c14a146f805a957826b1",
-        "monstera/trader_viewer.py": "25cb365d8c36cddac5a5317d47dcd572de9837678cb66fbb8bc5fe8ecfa47291",
+        "monstera/trader_viewer.py": "6767b873d719f329d05d120bf4ed83d6f83f169647a8e86def187f7020f83392",
         "packaging/Setup.cmd": "c371a867f74f0b9ab4cc00ed74eab4701278ab3530c3f920cb2f838883ed9586",
         "packaging/TraderSetup.cmd": "e26c62eb2d67606f8410f6d4c7de168559febd1b10378d91dafc63cbde750384",
         "packaging/native_windows/build_fixture.py": "244a98b83444ff5ccf1c32f557cf72a1add0e2477ae5efbfe02c77246e6647eb",
@@ -639,8 +646,8 @@
         "packaging/native_windows/trader_launch.py": "30f77cda620b6b056976c2884977fce44463154dde7ac7efe1a925e4e9dbcaae",
         "packaging/native_windows/trader_native_http_qa.py": "18416aa2a3e0fd680c8616288d509e0734fbc72c01ad6ee074020949a3b56597",
         "packaging/native_windows/trader_tool.py": "3a9dd27b51dc8a94e44374ae990deb04b7aaf97c1018e00b7a2ae1d087a9c57f",
-        "packaging/trader_entry.py": "d934123aa341cbf23ab77bcf0068260e5f92a1734e07749c58b4a29bccb637b5",
-        "packaging/trader_package.py": "94c2d9cd6ff87940ac5898ccf8bfb2d6e29b898b6cdd2e2f0d85e450768d0331",
+        "packaging/trader_entry.py": "a5c5f1f30a488ebd29553e66bce12661b0419a8e41224a9a5c0b7abf4776f84a",
+        "packaging/trader_package.py": "49317fe89eea5817c255c43a3d8de9e9daf769dbd6f3c14ea41e130be61b1936",
         "packaging/viewer_entry.py": "f1421e841c58a2716d074087f3394d45daebc02604d2ff77de1c8fa724af1827",
         "packaging/viewer_package.py": "329365509586e6beeedf122b689b69d1d874e4d3adeac89187156b2bfd62bdcb",
         "packaging/windows_browser_fixture.py": "236f98640df74eb6526c088298f5e7086a3b5243fc4436871d9201e4016eced3",
@@ -651,6 +658,8 @@
         "tests/test_native_windows_setup.py": "bf3825f7e300198b4f92ba64f4c5ce29522a9fd08fde71763a1dc10def6f472a",
         "tests/test_terminal.py": "0589736d4120ea05b4f5169061005bb630ecffbe31c1c281d0698a963c11c3ee",
         "tests/test_trader_package.py": "f4ef3ee17ea9c67805090f6f5a4b2933b8d6f71bcbacb9426112ea1104aa137d",
+        "tests/test_typed_risk_history_view.py": "cdf3d9868e4556a7dd0ddff46476c3bec3a45e8fea8c91820ce2177889befb20",
+        "tests/test_typed_trader_history_viewer.py": "13a3c5d89ad7ad56d2bcb31b7700e267558daf71f76f5b6dc90fe100363b8106",
         "tests/test_verified_history.py": "e75fc8f554abb3f4b36b9cfff35032b608e529dffafbf90ceddea86fe34fa734",
         "tests/test_viewer_package.py": "da04940d3ec643716b559cc98a15ec0641eb978dbf7b4e59068a32fe294cec3c"
       },
@@ -660,7 +669,7 @@
         21,
         43
       ],
-      "remaining": "Distinct unsigned native Lab and Trader Setup.exe builds and actual native Windows lifecycle/coexistence passed; actual Trader ten-tab bundled private HTTP and Lab Edge responsive smoke verified. Interactive folder picker, publisher signature/distribution, physical owner device, real state/services remain external gates.",
+      "remaining": "Distinct unsigned native Lab and Trader Setup.exe builds and actual native Windows lifecycle/coexistence passed; actual Trader ten-tab bundled private HTTP and Lab Edge responsive smoke verified. Interactive folder picker, publisher signature/distribution, physical owner device, real state/services remain external gates. Actual explicit pinned typed history route and portable installed HTTP QA verified small synthetic fixture; cold scan, not large indexed or native Windows acceptance.",
       "title": "Independent install/update/rollback/uninstall and GUI"
     },
     {
