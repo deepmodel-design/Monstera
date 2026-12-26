@@ -146,10 +146,15 @@ class State:
         self.opening=None;self.at=0;self.crisis=CrisisState();self.actions={};self.dispositions={}
         self.sources=set();self.intents=set();self.imports={};self.applied={};self.exceptions={};self.voided=set();self.review_refs=set();self.scale=ScaleBook();self.allocation_reports=[];self._accounting_cache=None;self._action_cache=None
 
+    def _rebuild_book(self,extra=None,discard=None):
+        from itertools import chain
+        confirmed=((self.imports[k],v) for k,v in self.applied.items() if k!=discard)
+        return AccountingBook.rebuild(self.opening,chain(confirmed,(extra,) if extra else ()),self.actions)
+
     def _book(self):
         if self.opening is None:raise ValueError("fixture ledger not initialized")
         if self._accounting_cache is None or self._accounting_cache.count!=len(self.applied):
-            self._accounting_cache=AccountingBook.rebuild(self.opening,((self.imports[k],v) for k,v in self.applied.items()),self.actions)
+            self._accounting_cache=self._rebuild_book()
         return self._accounting_cache
 
     def snapshot(self):
@@ -219,7 +224,7 @@ class State:
                 book.add(f,a)
             else:
                 # Backdated evidence may alter historical peak or cash validity.
-                book=AccountingBook.rebuild(self.opening,tuple((self.imports[k],v) for k,v in self.applied.items())+((f,ref),),self.actions)
+                book=self._rebuild_book(extra=(f,ref))
             book.snapshot()  # preserve all existing conservation gates
         except ValueError:
             # Discard any tentative cache; the authoritative applied map is unchanged.
@@ -386,8 +391,7 @@ class State:
             ref=p["fill_ref"];ident(p["reference"])
             if ref not in self.applied or p["reference"] in self.review_refs or p["reason"] not in REASONS:
                 raise ValueError("invalid correction")
-            tentative=tuple((self.imports[k],a) for k,a in self.applied.items() if k!=ref)
-            book=AccountingBook.rebuild(self.opening,tentative,self.actions)
+            book=self._rebuild_book(discard=ref)
             book.snapshot()
             self._accounting_cache=book
             action_ref=self.applied[ref]

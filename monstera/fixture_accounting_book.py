@@ -20,8 +20,12 @@ class AccountingBook:
 
     @classmethod
     def rebuild(cls,opening,confirmed,actions):
+        return cls.rebuild_ordered(opening,sorted(confirmed,key=lambda x:fill_key(x[0])),actions)
+
+    @classmethod
+    def rebuild_ordered(cls,opening,ordered,actions):
         book=cls(opening)
-        for f,ref in sorted(confirmed,key=lambda x:fill_key(x[0])):
+        for f,ref in ordered:
             book.add(f,actions[ref])
         return book
 

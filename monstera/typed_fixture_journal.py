@@ -55,6 +55,33 @@ def _body(kind,p):
     if len(raw.encode())>MAX_BODY:raise ValueError('event exceeds bounded size')
     return raw
 
+def _verified_replay(db,receipt,state,*,recover=False):
+    r=_receipt(receipt)
+    if db.execute('SELECT mode,identity FROM meta').fetchall()!=[(MODE,r['identity'])]:
+        raise ValueError('foreign journal identity')
+    actual=set(db.execute("SELECT name,tbl_name,sql FROM sqlite_master WHERE type='trigger'"))
+    expected={(f"{table}_no_{op.lower()}",table,f"CREATE TRIGGER {table}_no_{op.lower()} BEFORE {op} ON {table} BEGIN SELECT RAISE(ABORT,'append only'); END") for table in ("events","anchors") for op in ("UPDATE","DELETE")}
+    if actual!=expected:
+        raise ValueError('append guards missing or unexpected')
+    prev=GENESIS;n=0;bound=(r['count']==0)
+    anchors=db.execute('SELECT end_seq,head FROM anchors ORDER BY end_seq')
+    for n,(seq,ts,kind,raw,p,h) in enumerate(db.execute('SELECT seq,ts,kind,body,prev,head FROM events ORDER BY seq'),1):
+        payload=json.loads(raw)
+        if seq!=n or p!=prev or _body(kind,payload)!=raw or Journal._hash(seq,ts,kind,raw,p)!=h:
+            raise ValueError('typed journal chain invalid')
+        if seq%SEGMENT==0 and anchors.fetchone()!=(seq,h):raise ValueError('segment anchor mismatch')
+        state.apply(kind,payload)
+        if n==r['count']:
+            if h!=r['head']:raise ValueError('trusted receipt is not on journal')
+            bound=True
+        prev=h
+    if anchors.fetchone() is not None:raise ValueError('unexpected segment anchor')
+    if not bound or n<r['count']:raise ValueError('trusted receipt ahead of journal: rollback blocked')
+    if n>r['count'] and not recover:raise ValueError('journal advanced; explicit recovery required')
+    if n:state.snapshot()
+    return {'mode':MODE,'identity':r['identity'],'count':n,'head':prev}
+
+
 class TypedFixtureJournal:
     def __init__(self,path,*,create=False,receipt=None,recover=False):
         self.path=_path(path);self._db=None;self._state=None
@@ -84,30 +111,8 @@ class TypedFixtureJournal:
     def receipt(self):return dict(self._current)
 
     def _verify_locked(self,receipt,*,recover=False):
-        r=_receipt(receipt)
-        if self._db.execute('SELECT mode,identity FROM meta').fetchall()!=[(MODE,r['identity'])]:
-            raise ValueError('foreign journal identity')
-        actual=set(self._db.execute("SELECT name,tbl_name,sql FROM sqlite_master WHERE type='trigger'"))
-        expected={(f"{table}_no_{op.lower()}",table,f"CREATE TRIGGER {table}_no_{op.lower()} BEFORE {op} ON {table} BEGIN SELECT RAISE(ABORT,'append only'); END") for table in ("events","anchors") for op in ("UPDATE","DELETE")}
-        if actual!=expected:
-            raise ValueError('append guards missing or unexpected')
-        state=State();state.enable_internal_action_index();prev=GENESIS;n=0;bound=(r['count']==0)
-        anchors=self._db.execute('SELECT end_seq,head FROM anchors ORDER BY end_seq')
-        for n,(seq,ts,kind,raw,p,h) in enumerate(self._db.execute('SELECT seq,ts,kind,body,prev,head FROM events ORDER BY seq'),1):
-            payload=json.loads(raw)
-            if seq!=n or p!=prev or _body(kind,payload)!=raw or Journal._hash(seq,ts,kind,raw,p)!=h:
-                raise ValueError('typed journal chain invalid')
-            if seq%SEGMENT==0 and anchors.fetchone()!=(seq,h):raise ValueError('segment anchor mismatch')
-            state.apply(kind,payload)
-            if n==r['count']:
-                if h!=r['head']:raise ValueError('trusted receipt is not on journal')
-                bound=True
-            prev=h
-        if anchors.fetchone() is not None:raise ValueError('unexpected segment anchor')
-        if not bound or n<r['count']:raise ValueError('trusted receipt ahead of journal: rollback blocked')
-        if n>r['count'] and not recover:raise ValueError('journal advanced; explicit recovery required')
-        if n:state.snapshot()
-        self._current={'mode':MODE,'identity':r['identity'],'count':n,'head':prev};self._state=state;self._dv=self._version()
+        state=State();state.enable_internal_action_index()
+        self._current=_verified_replay(self._db,receipt,state,recover=recover);self._state=state;self._dv=self._version()
 
     def _check_locked(self):
         if self._state is None or self._version()!=self._dv:self._verify_locked(self._current)
