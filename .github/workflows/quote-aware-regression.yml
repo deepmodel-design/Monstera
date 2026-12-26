@@ -4,6 +4,7 @@ on:
     branches:
       - proposal/quote-aware-fictional-exits
       - proposal/verified-ledger-history-index
+      - proposal/segmented-fictional-journal
 permissions:
   contents: read
 concurrency:
