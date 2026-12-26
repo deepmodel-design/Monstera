@@ -1,0 +1,29 @@
+{
+  "cycles": 1000,
+  "confirmed_fills": 5000,
+  "generation_seconds": 23.5734,
+  "installed_portable_sha256": "c754b75e2d4f60e6d798371c05ae7f0d7533c64762c81158cd53d3b82b4ad100",
+  "results": {
+    "all": {
+      "rows": 5000,
+      "pages": 50,
+      "elapsed_seconds": 2.876,
+      "first_seconds": 2.7406,
+      "warm_max_seconds": 0.0039,
+      "warm_median_seconds": 0.0026,
+      "exact_independent_refs_no_duplicates": true
+    },
+    "filtered_X": {
+      "rows": 3000,
+      "pages": 30,
+      "elapsed_seconds": 0.0881,
+      "first_seconds": 0.0025,
+      "warm_max_seconds": 0.0057,
+      "warm_median_seconds": 0.0025,
+      "exact_independent_refs_no_duplicates": true
+    }
+  },
+  "source_hashes_unchanged": true,
+  "legacy_state_not_created": true,
+  "scope": "actual installed portable authenticated HTTP fictional fixture route; private session-derived cache; not native Windows or 2M changing fills"
+}

@@ -377,8 +377,10 @@
         "governed-viewer"
       ],
       "evidence": {
+        "docs/FICTIONAL_TYPED_HISTORY_INDEX_25K_SCALE.json": "097dc9934a970879d40b06c981ada63c07eecf42306c31d2754da603139fc728",
+        "docs/FICTIONAL_TYPED_HISTORY_INDEX_GUARD_SCALE.json": "e1202a84791c746ff66545627fa24cb36efdf9768ee56d43cc1e55370646d59b",
         "docs/FICTIONAL_TYPED_HISTORY_INDEX_SCALE.json": "a7f062e7eb030850e4ce9465873ae8da61326550a81dc7357354a5fbdffae7cd",
-        "docs/FICTIONAL_TYPED_HISTORY_VIEW.md": "d6f790a3c536689819c78de2eae4f7593649d8f34ab516ba8e99ffb8975564d0",
+        "docs/FICTIONAL_TYPED_HISTORY_VIEW.md": "3100ea0b2f78bacbefe941a940f13df36a7397f1925489b656ba96903de97f50",
         "docs/GOVERNED_NATIVE_REPORT.md": "4d3f01983e71ef13de6f4c80d49f014baa1132028e6562ef803e88eff98162e2",
         "docs/GOVERNED_PRIVATE_VIEWER.md": "900c046470885e87cc218dd27c10f56d81d715d488be29c60f1591771ac20382",
         "docs/NATIVE_WINDOWS_TRADER_FIXTURE.md": "edcb3474234a088d6a670cf23c8e06892f9e7be70efdd3367a8e5787d7f9164f",
@@ -398,7 +400,7 @@
         "tests/test_reporting.py": "df31a2024ab29e9a50bcba4aa55addbfd249455b9be46d9fe36e00a7cfdcc7a0",
         "tests/test_research_viewer.py": "d01abce047fa3b30930cb7ab665cc045ec9dbb8b48e452396c556e0d55541288",
         "tests/test_trader_viewer.py": "ac31399af5d2a59d234978751654a67d6509e73532ccc84f3676497d7da64e27",
-        "tests/test_typed_fixture_history_index.py": "ce8a7075fccd0110cbc611c0d9db48aed79d652985b856b85b72fbcd1fc9d081",
+        "tests/test_typed_fixture_history_index.py": "2eb96dc44b99ec450d4de9f3a958b2d2fc0a05e4f64f05585a1d7e12e57ecc8e",
         "tests/test_typed_risk_history_view.py": "cdf3d9868e4556a7dd0ddff46476c3bec3a45e8fea8c91820ce2177889befb20",
         "tests/test_typed_trader_history_viewer.py": "5250dcc89671916e789caa04f3428c2693f92ac16c1d48c80a19af3169aa18d3",
         "tests/test_verified_history.py": "e75fc8f554abb3f4b36b9cfff35032b608e529dffafbf90ceddea86fe34fa734"
@@ -411,7 +413,7 @@
         42,
         43
       ],
-      "remaining": "Authentic fictional governed projection and actual private Trader ten-tab read-only bundled-runtime HTTP passed Windows; actual portfolio data, employer/broker authorization, real service and individual visual review remain unproved. Explicit typed history session-index proposal verified 5,000 fictional fills via actual installed portable authenticated HTTP: 50 all pages and 30 filtered pages reconciled; multi-million changing-fill cold replay and native Windows owner-device acceptance remain unproved.",
+      "remaining": "Authentic fictional governed projection and actual private Trader ten-tab read-only bundled-runtime HTTP passed Windows; actual portfolio data, employer/broker authorization, real service and individual visual review remain unproved. Explicit typed history session-index proposal verified 5,000 fictional fills via actual installed portable authenticated HTTP: 50 all pages and 30 filtered pages reconciled; multi-million changing-fill cold replay and native Windows owner-device acceptance remain unproved. Earlier exact index package verified 25K changing fictional fills; locked replacement cleanup corrected and exact 5K installed repeat passed.",
       "title": "Full unique-stock workflow and source-linked MIS"
     },
     {
@@ -548,8 +550,10 @@
         "docs/FICTIONAL_INCREMENTAL_ACCOUNTING.md": "4daf53ff000670edd38b80a4adfd2d59ba561da7e9363dee825b822ec0fb0ef3",
         "docs/FICTIONAL_INCREMENTAL_ACCOUNTING_BENCHMARK.json": "362303f6d649d10d3c25c98057c50ecd6230ecbd828ec4839e60fe495f5f4ad6",
         "docs/FICTIONAL_RISK_ADMITTED_SMOKE.json": "6e723fef6c3c37f3aa986055f3c88d8a1826d8b1a869d1dfc544b53efc238a60",
+        "docs/FICTIONAL_TYPED_HISTORY_INDEX_25K_SCALE.json": "097dc9934a970879d40b06c981ada63c07eecf42306c31d2754da603139fc728",
+        "docs/FICTIONAL_TYPED_HISTORY_INDEX_GUARD_SCALE.json": "e1202a84791c746ff66545627fa24cb36efdf9768ee56d43cc1e55370646d59b",
         "docs/FICTIONAL_TYPED_HISTORY_INDEX_SCALE.json": "a7f062e7eb030850e4ce9465873ae8da61326550a81dc7357354a5fbdffae7cd",
-        "docs/FICTIONAL_TYPED_HISTORY_VIEW.md": "d6f790a3c536689819c78de2eae4f7593649d8f34ab516ba8e99ffb8975564d0",
+        "docs/FICTIONAL_TYPED_HISTORY_VIEW.md": "3100ea0b2f78bacbefe941a940f13df36a7397f1925489b656ba96903de97f50",
         "docs/FICTIONAL_TYPED_JOURNAL.md": "40aa7b1a1b4e22f83097377842576fa4e62174003551da1c13c87abc9f137822",
         "docs/FICTIONAL_TYPED_JOURNAL_BENCHMARK.json": "2435800a9648f2f93c6e439cb836a8e85585296546c34a157ba821ab9a4f0720",
         "docs/FICTIONAL_TYPED_RECEIPT_BACKUP_SCALE.json": "384013e24fe23c4a6b3b85b91cdeb7bb5ddc689dfe3d9eacad79e190e558126b",
@@ -566,13 +570,13 @@
         "monstera/typed_fixture_history_index.py": "58295efded9cefd3783d1448d2ea66af4cc14a265aee51999b2a262790de5c60",
         "monstera/typed_fixture_journal.py": "433373531b08cf12564d4326ca87e443c926d622ce99a4637f3ee9e37d26954b",
         "monstera/typed_fixture_receipt_store.py": "3253072aeea50b7d25d1fa315829004230fc2c4c6f1f1b8d096599e3a69d764d",
-        "monstera/typed_risk_fixture_ledger.py": "d800a3ef6a4e70b0412901e5f50dc6a9a1b7ab77be8b7f1e28e8d0cbaabbd4f1",
+        "monstera/typed_risk_fixture_ledger.py": "cc86d46747b79055560f8aed9f8b8d19bae45ac031882a522d712318a5133477",
         "tests/test_durable_scale_allocation.py": "e4e90438bf21ff10a1383eac00ff34046212a76f8b6a924f41dbb213d5096f5e",
         "tests/test_fixture_accounting_book.py": "02e739e33e397d93de14ba004760e4fb75730013706cf36bdfab5d97dcb09461",
         "tests/test_fixture_semantic_checkpoint.py": "7509179bd7fafa1cd24e9fe36a8dd6ececf4da5c3c514fb7d6cba49e91fa85e6",
         "tests/test_quote_aware_reduction.py": "b0bb7a329b660918431d902294ef0be36567acc3d692213195a8a2e665a9f6af",
         "tests/test_reconciliation.py": "a3c4f8acb4aa13468c3ad0d6f787a060cb566074c5c7fcd0858d690ae1ddeb52",
-        "tests/test_typed_fixture_history_index.py": "ce8a7075fccd0110cbc611c0d9db48aed79d652985b856b85b72fbcd1fc9d081",
+        "tests/test_typed_fixture_history_index.py": "2eb96dc44b99ec450d4de9f3a958b2d2fc0a05e4f64f05585a1d7e12e57ecc8e",
         "tests/test_typed_fixture_journal.py": "ce78508d7cfa17621f2308b46abce927e5d001fa6c5d45b2f05992e1105a4108",
         "tests/test_typed_fixture_receipt_store.py": "e9fe8f724737c47ef4b3d7a34ad8748c4c0625f67c4bf7f43b44001cabd9b71c",
         "tests/test_typed_risk_concurrency.py": "437e5ce6fb14129c307d186c7069a19855baec47e1745986f912184b470d72f8",
@@ -586,7 +590,7 @@
         16,
         17
       ],
-      "remaining": "Fictional typed journal and receipt recovery verified at 2M mostly clocks, including major paired backup/restore. Actual typed central-risk admission verified for 1,000 sequential fictional round trips across two registered strategy/horizon pairs and exact independent accounting/replay, including 25 synchronized independent writer races; million-scale changing fills, encrypted backup, installed app, real read-only import and owner controls remain unproved. Additional actual multi-position test: 2,000 completed positions, 5,000 fills, max two overlapping positions and 1,000 partial closes; exact cash attribution and cold replay. Installed portable history projection now verified, but no full native-device or authoritative Ledger acceptance. Explicit typed history session-index proposal verified 5,000 fictional fills via actual installed portable authenticated HTTP: 50 all pages and 30 filtered pages reconciled; multi-million changing-fill cold replay and native Windows owner-device acceptance remain unproved.",
+      "remaining": "Fictional typed journal and receipt recovery verified at 2M mostly clocks, including major paired backup/restore. Actual typed central-risk admission verified for 1,000 sequential fictional round trips across two registered strategy/horizon pairs and exact independent accounting/replay, including 25 synchronized independent writer races; million-scale changing fills, encrypted backup, installed app, real read-only import and owner controls remain unproved. Additional actual multi-position test: 2,000 completed positions, 5,000 fills, max two overlapping positions and 1,000 partial closes; exact cash attribution and cold replay. Installed portable history projection now verified, but no full native-device or authoritative Ledger acceptance. Explicit typed history session-index proposal verified 5,000 fictional fills via actual installed portable authenticated HTTP: 50 all pages and 30 filtered pages reconciled; multi-million changing-fill cold replay and native Windows owner-device acceptance remain unproved. Earlier exact index package verified 25K changing fictional fills; locked replacement cleanup corrected and exact 5K installed repeat passed.",
       "title": "Explicit actual fills, conflicts and immutable corrections"
     },
     {
@@ -629,8 +633,10 @@
         ".github/workflows/windows-fixture-acceptance.yml": "cd2cc2d87b44c5af47c7ded5922c4529d4fc530fb36fc28e726a87cd0253be6b",
         ".github/workflows/windows-native-fixture-setup.yml": "3d0fb416a538743f3075c20b2d5507e3ed6b7a334783c8845ecbda99cfd4a0b2",
         ".github/workflows/windows-native-trader-fixture.yml": "63a262bfcf1347ec86012b1f8e535f018d57750eeb2c5a04d5c7aa8445f34b44",
+        "docs/FICTIONAL_TYPED_HISTORY_INDEX_25K_SCALE.json": "097dc9934a970879d40b06c981ada63c07eecf42306c31d2754da603139fc728",
+        "docs/FICTIONAL_TYPED_HISTORY_INDEX_GUARD_SCALE.json": "e1202a84791c746ff66545627fa24cb36efdf9768ee56d43cc1e55370646d59b",
         "docs/FICTIONAL_TYPED_HISTORY_INDEX_SCALE.json": "a7f062e7eb030850e4ce9465873ae8da61326550a81dc7357354a5fbdffae7cd",
-        "docs/FICTIONAL_TYPED_HISTORY_VIEW.md": "d6f790a3c536689819c78de2eae4f7593649d8f34ab516ba8e99ffb8975564d0",
+        "docs/FICTIONAL_TYPED_HISTORY_VIEW.md": "3100ea0b2f78bacbefe941a940f13df36a7397f1925489b656ba96903de97f50",
         "docs/GOVERNED_PRIVATE_VIEWER.md": "900c046470885e87cc218dd27c10f56d81d715d488be29c60f1591771ac20382",
         "docs/NATIVE_WINDOWS_FIXTURE_SETUP.md": "085e5e3a88568621687f456046bb4342ff8053c63c13f052b63f3bab4bcaf468",
         "docs/NATIVE_WINDOWS_TRADER_FIXTURE.md": "edcb3474234a088d6a670cf23c8e06892f9e7be70efdd3367a8e5787d7f9164f",
@@ -666,7 +672,7 @@
         "tests/test_native_windows_setup.py": "bf3825f7e300198b4f92ba64f4c5ce29522a9fd08fde71763a1dc10def6f472a",
         "tests/test_terminal.py": "0589736d4120ea05b4f5169061005bb630ecffbe31c1c281d0698a963c11c3ee",
         "tests/test_trader_package.py": "f4ef3ee17ea9c67805090f6f5a4b2933b8d6f71bcbacb9426112ea1104aa137d",
-        "tests/test_typed_fixture_history_index.py": "ce8a7075fccd0110cbc611c0d9db48aed79d652985b856b85b72fbcd1fc9d081",
+        "tests/test_typed_fixture_history_index.py": "2eb96dc44b99ec450d4de9f3a958b2d2fc0a05e4f64f05585a1d7e12e57ecc8e",
         "tests/test_typed_risk_history_view.py": "cdf3d9868e4556a7dd0ddff46476c3bec3a45e8fea8c91820ce2177889befb20",
         "tests/test_typed_trader_history_viewer.py": "5250dcc89671916e789caa04f3428c2693f92ac16c1d48c80a19af3169aa18d3",
         "tests/test_verified_history.py": "e75fc8f554abb3f4b36b9cfff35032b608e529dffafbf90ceddea86fe34fa734",
@@ -678,7 +684,7 @@
         21,
         43
       ],
-      "remaining": "Distinct unsigned native Lab and Trader Setup.exe builds and actual native Windows lifecycle/coexistence passed; actual Trader ten-tab bundled private HTTP and Lab Edge responsive smoke verified. Interactive folder picker, publisher signature/distribution, physical owner device, real state/services remain external gates. Explicit typed history session-index proposal verified 5,000 fictional fills via actual installed portable authenticated HTTP: 50 all pages and 30 filtered pages reconciled; multi-million changing-fill cold replay and native Windows owner-device acceptance remain unproved.",
+      "remaining": "Distinct unsigned native Lab and Trader Setup.exe builds and actual native Windows lifecycle/coexistence passed; actual Trader ten-tab bundled private HTTP and Lab Edge responsive smoke verified. Interactive folder picker, publisher signature/distribution, physical owner device, real state/services remain external gates. Explicit typed history session-index proposal verified 5,000 fictional fills via actual installed portable authenticated HTTP: 50 all pages and 30 filtered pages reconciled; multi-million changing-fill cold replay and native Windows owner-device acceptance remain unproved. Earlier exact index package verified 25K changing fictional fills; locked replacement cleanup corrected and exact 5K installed repeat passed.",
       "title": "Independent install/update/rollback/uninstall and GUI"
     },
     {

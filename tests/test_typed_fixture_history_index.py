@@ -1,6 +1,7 @@
 """Exact source-bound indexed reads; fictional mode only."""
 import hashlib
 import itertools
+import os
 import shutil
 import sqlite3
 import unittest
@@ -114,6 +115,47 @@ class TypedIndexedTests(unittest.TestCase):
         with TypedReceiptStore(self.jp,self.ap) as st:
             with self.assertRaisesRegex(ValueError,'pending'):
                 TypedRiskFixtureLedger(st,expected_receipt=self.receipt)
+
+    @unittest.skipUnless(os.name=="posix","open-file replacement is platform-dependent")
+    def test_replaced_journal_during_index_query_refuses_without_masking_error(self):
+        self.proj.page()
+        # Deterministically replace the actual named journal after the derived
+        # query, before the locked source recheck and return. The old SQLite
+        # handle is closed by the file-identity guard itself.
+        orig=TypedHistoryIndex.page
+        replaced=self.jp.with_suffix('.swap')
+        shutil.copyfile(self.jp,replaced)
+        def swap(index,*args,**kwargs):
+            result=orig(index,*args,**kwargs)
+            replaced.replace(self.jp)
+            return result
+        with patch.object(TypedHistoryIndex,'page',swap):
+            with self.assertRaisesRegex(ValueError,'replaced'):
+                self.proj.page()
+        self.assertIsNone(self.proj._index)
+        with self.assertRaisesRegex(ValueError,'replaced'):self.proj.page()
+
+    def test_already_closed_store_on_guard_error_releases_index(self):
+        self.proj.page()
+        # Platform-neutral deterministic cleanup check; some filesystems do
+        # not allow replacing an open SQLite journal at all.
+        orig=TypedHistoryIndex.page
+        checked=TypedReceiptStore._assert_same_file
+        after_query=False
+        def page(index,*args,**kwargs):
+            nonlocal after_query
+            result=orig(index,*args,**kwargs);after_query=True
+            return result
+        def guard(store):
+            if after_query:
+                store.close()
+                raise ValueError("simulated path replacement while cached")
+            return checked(store)
+        with patch.object(TypedHistoryIndex,'page',page),patch.object(TypedReceiptStore,'_assert_same_file',guard):
+            with self.assertRaisesRegex(ValueError,'replacement'):
+                self.proj.page()
+        self.assertIsNone(self.proj._index)
+        self.assertEqual(self.proj.page()['total'],20) # clean cold reopen only
 
     def test_foreign_and_forged_cursor_rejected(self):
         p=self.proj.page(limit=2,symbol='FIXTURE_X')

@@ -50,3 +50,31 @@ must be validated at multi-million **changing** fill scale; the index itself
 is session-local, not a durable reusable cache. This is synthetic portable
 application evidence only, not owner-device/native Windows acceptance,
 production readiness, a financial strategy result, or real market data.
+
+### Supplemental scale and race-cleanup follow-up
+On the preceding exact index package (42fb37ea74cca0fd1566273c7bddd334cfcf91d0ca54d613671d33bc1ac07e9b),
+increase the actual admitted fixture to 5,000 cycles / 25,000 changing
+confirmed fills. Independently traverse 250 unfiltered pages and 150 filtered
+pages (15,000 matching fills). All references match, no duplicates, no source
+mutations and no accidental legacy directory. All-page time 13.611 s includes
+12.1195 s cold first page; warm median 4.5 ms and max 66.7 ms. Filtered elapsed
+0.6566 s, warm median 3.5 ms and max 23.9 ms. See
+FICTIONAL_TYPED_HISTORY_INDEX_25K_SCALE.json (original exact index package).
+This is not multi-million changing-fill acceptance.
+
+A separate deterministic POSIX actual file swap after a derived query but
+before locked source recheck reproduced an earlier cleanup defect: the
+journal replacement guard closed the SQLite handle, then the exception
+handler dereferenced the already-closed handle and masked the intended
+ValueError. No evidence returned but the HTTP refusal could be disrupted.
+Guard rollback against a closed handle, retain source refusal, discard the
+private index, and never reuse it. Both actual POSIX replacement and
+platform-neutral already-closed cleanup tests pass (30 exact local focused tests passed, including 8 index tests and 3 actual installed typed-route tests). The corrected exact package
+(c754b75e2d4f60e6d798371c05ae7f0d7533c64762c81158cd53d3b82b4ad100)
+repeats the 5,000-fill / 80-page installed authenticated comparison successfully:
+50 all pages in 2.876 s (2.7406 s cold), warm median 2.6 ms, max 3.9 ms;
+30 filtered pages in 0.0881 s, warm median 2.5 ms, max 5.7 ms. Exact refs,
+unchanged actual source SHA, no legacy state. See
+FICTIONAL_TYPED_HISTORY_INDEX_GUARD_SCALE.json. This one-line cleanup change
+does not claim the corrected package ran the earlier 25K benchmark; evidence
+is version-specific. No live or native-device acceptance.

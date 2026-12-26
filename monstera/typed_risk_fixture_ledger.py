@@ -42,7 +42,7 @@ class TypedRiskFixtureLedger:
                 st._assert_same_file();j._db.execute("COMMIT");db.execute("COMMIT")
                 return out
             except BaseException:
-                if j._db.in_transaction:j._db.execute("ROLLBACK")
+                if j._db is not None and j._db.in_transaction:j._db.execute("ROLLBACK")
                 st.close();raise
     def _append(self,kind,p):
         self._receipt=self._store.append([(kind,p)],expected_receipt=self._receipt)

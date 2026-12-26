@@ -12,6 +12,7 @@ on:
       - proposal/typed-risk-multiposition
       - proposal/typed-risk-history-view
       - proposal/typed-risk-history-index
+      - proposal/typed-risk-history-index-guard
 permissions:
   contents: read
 concurrency:
