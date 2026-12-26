@@ -6,6 +6,7 @@ on:
       - proposal/verified-ledger-history-index
       - proposal/segmented-fictional-journal
       - proposal/semantic-fixture-checkpoint
+      - proposal/typed-fixture-journal
 permissions:
   contents: read
 concurrency:

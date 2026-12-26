@@ -1,5 +1,5 @@
 {
-  "amendment": "Cumulative exact Lab native fixture reviewed head plus actual independent native Trader fixture and installed ten-tab HTTP coexistence evidence. Earlier manifests preserved. No actual signed release, user-device or production readiness. Proposed quote-aware fictional exit remediation updates only affected evidence hashes and adds exact regression tests; no approval or production claim. Proposed derived fictional history route retains the journal cap and adds authenticated fail-closed tests; not a production or scale approval.",
+  "amendment": "Cumulative exact Lab native fixture reviewed head plus actual independent native Trader fixture and installed ten-tab HTTP coexistence evidence. Earlier manifests preserved. No actual signed release, user-device or production readiness. Proposed quote-aware fictional exit remediation updates only affected evidence hashes and adds exact regression tests; no approval or production claim. Proposed derived fictional history route retains the journal cap and adds authenticated fail-closed tests; not a production or scale approval. Proposed typed journal uses actual fixture semantics and independently retained receipts; not a legacy Ledger replacement or release approval.",
   "common": {
     "docs/CLOUD_AI_DATA_COSTS.md": "ebb3238025fb7532907e0678eef2825227d1da7515c16aa19111dab8493cc7c1",
     "docs/FORECAST_BOUNDARY.md": "151a8dd9cde682026e44c12b8fae248af591e8c0b63c31aa6a0f36011d001039",
@@ -541,22 +541,26 @@
       "evidence": {
         "docs/FICTIONAL_INCREMENTAL_ACCOUNTING.md": "4daf53ff000670edd38b80a4adfd2d59ba561da7e9363dee825b822ec0fb0ef3",
         "docs/FICTIONAL_INCREMENTAL_ACCOUNTING_BENCHMARK.json": "362303f6d649d10d3c25c98057c50ecd6230ecbd828ec4839e60fe495f5f4ad6",
+        "docs/FICTIONAL_TYPED_JOURNAL.md": "40aa7b1a1b4e22f83097377842576fa4e62174003551da1c13c87abc9f137822",
+        "docs/FICTIONAL_TYPED_JOURNAL_BENCHMARK.json": "2435800a9648f2f93c6e439cb836a8e85585296546c34a157ba821ab9a4f0720",
         "monstera/fixture_accounting_book.py": "a71e6340a37e9bb7e26a8a44f1d0c33d264a98fb0df83b5665886e503a910433",
-        "monstera/fixture_semantic_checkpoint.py": "23864959a3bf8556a2cd728af760d73d582b0a799af26ad90cd53a203d805f75",
-        "monstera/reconciliation.py": "08c6ec83e163a532394455878d5a8ba18842b320a71b5326db899ede96f86d20",
+        "monstera/fixture_semantic_checkpoint.py": "cffc6f98fb36eb802e2520c0dc603b225603ecfd7aed700fa9da3c7d545ef107",
+        "monstera/reconciliation.py": "e7c2d0cf4ddcbd0bfe6271f611ae7975d5c3195399f40e9ec9c87cef3eb94e6a",
         "monstera/scale_book.py": "a777ea4a91655a617f5968f8480eb99ca3a742d7d5ca1786e7a6339b33e6c7da",
+        "monstera/typed_fixture_journal.py": "433373531b08cf12564d4326ca87e443c926d622ce99a4637f3ee9e37d26954b",
         "tests/test_durable_scale_allocation.py": "e4e90438bf21ff10a1383eac00ff34046212a76f8b6a924f41dbb213d5096f5e",
         "tests/test_fixture_accounting_book.py": "02e739e33e397d93de14ba004760e4fb75730013706cf36bdfab5d97dcb09461",
         "tests/test_fixture_semantic_checkpoint.py": "7509179bd7fafa1cd24e9fe36a8dd6ececf4da5c3c514fb7d6cba49e91fa85e6",
         "tests/test_quote_aware_reduction.py": "b0bb7a329b660918431d902294ef0be36567acc3d692213195a8a2e665a9f6af",
-        "tests/test_reconciliation.py": "a3c4f8acb4aa13468c3ad0d6f787a060cb566074c5c7fcd0858d690ae1ddeb52"
+        "tests/test_reconciliation.py": "a3c4f8acb4aa13468c3ad0d6f787a060cb566074c5c7fcd0858d690ae1ddeb52",
+        "tests/test_typed_fixture_journal.py": "ce78508d7cfa17621f2308b46abce927e5d001fa6c5d45b2f05992e1105a4108"
       },
       "id": "reconcile",
       "prs": [
         16,
         17
       ],
-      "remaining": "Fictional ledger only; actual read-only import, owner controls and broker match not built.",
+      "remaining": "Fictional typed journal transaction/replay tested; full trade-event scale, durable independent receipt/backup, installed app, actual read-only import and owner controls remain unproved.",
       "title": "Explicit actual fills, conflicts and immutable corrections"
     },
     {

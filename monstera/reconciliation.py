@@ -144,7 +144,7 @@ def accounting(opening,confirmed,actions):
 class State:
     def __init__(self):
         self.opening=None;self.at=0;self.crisis=CrisisState();self.actions={};self.dispositions={}
-        self.sources=set();self.intents=set();self.imports={};self.applied={};self.exceptions={};self.voided=set();self.review_refs=set();self.scale=ScaleBook();self.allocation_reports=[];self._accounting_cache=None
+        self.sources=set();self.intents=set();self.imports={};self.applied={};self.exceptions={};self.voided=set();self.review_refs=set();self.scale=ScaleBook();self.allocation_reports=[];self._accounting_cache=None;self._action_cache=None
 
     def _book(self):
         if self.opening is None:raise ValueError("fixture ledger not initialized")
@@ -155,7 +155,34 @@ class State:
     def snapshot(self):
         return self._book().snapshot()
 
+    def enable_internal_action_index(self):
+        """Only for a journal-owned State that never exposes mutable maps.
+        Rebuild derived counts from verified evidence; do not serialize this cache.
+        Legacy Ledger and external callers keep the reference implementation.
+        """
+        used={}
+        for k,ref in self.applied.items():used[ref]=used.get(ref,0)+self.imports[k].quantity
+        self._action_cache={"used":used,"order":{r:i for i,r in enumerate(self.actions)},"open":set()}
+        for ref in self.actions:self._refresh_action_index(ref)
+
+    def _refresh_action_index(self,ref):
+        c=self._action_cache
+        if c is None:return
+        if ref not in c["order"]:c["order"][ref]=len(c["order"])
+        if self.status_for(ref) in ("pending","accepted","partial"):c["open"].add(ref)
+        else:c["open"].discard(ref)
+
+    def _update_used_index(self,ref,delta):
+        c=self._action_cache
+        if c is None:return
+        n=c["used"].get(ref,0)+delta
+        if n<0:raise ValueError("derived fixture quantity underflow")
+        if n:c["used"][ref]=n
+        else:c["used"].pop(ref,None)
+        self._refresh_action_index(ref)
+
     def used(self,ref):
+        if self._action_cache is not None:return self._action_cache["used"].get(ref,0)
         return sum(self.imports[k].quantity for k,v in self.applied.items() if v==ref)
 
     def status_for(self,ref):
@@ -167,7 +194,10 @@ class State:
         return d
 
     def open_actions(self):
-        return [ref for ref in self.actions if self.status_for(ref) in ("pending","accepted","partial")]
+        c=self._action_cache
+        if c is None:return [ref for ref in self.actions if self.status_for(ref) in ("pending","accepted","partial")]
+        for ref in tuple(c["open"]):self._refresh_action_index(ref)
+        return sorted(c["open"],key=c["order"].__getitem__)
 
     def try_match(self,f,ref):
         a=self.actions.get(ref)
@@ -198,6 +228,7 @@ class State:
         self._accounting_cache=book
         self.applied[f.ref]=ref
         self.scale.consume(f,ref,a)
+        self._update_used_index(ref,f.quantity)
         return None
 
     def apply(self,kind,p):
@@ -296,6 +327,7 @@ class State:
             if integration is not None and integration["kind"] in ("allocation","scaled_allocation"):
                 self.allocation_reports.append({"sha256":integration["report_sha256"],"source_sha256":source_hash,"report":integration["report"]})
             self.actions.update({a.ref:a for a in expected});self.sources.add(source_hash);self.intents.update(i.ref for i in intents);self.intents.update(extra_refs);self.crisis=c
+            for a in expected:self._refresh_action_index(a.ref)
         elif kind=="fixture_scale_plan":
             exact(p,("at","plan","plan_sha256"))
             plan=unpack(p["plan"],Plan,("total",),True)
@@ -321,6 +353,7 @@ class State:
             if status=="accepted" and p["at"]>a.intent.expires:raise ValueError("expired action cannot be accepted")
             if status=="skipped" and self.used(ref):raise ValueError("already partially filled")
             self.dispositions[ref]=status
+            self._refresh_action_index(ref)
         elif kind=="fixture_import":
             exact(p,("at","fill"))
             f=Fill.parse(p["fill"])
@@ -357,7 +390,9 @@ class State:
             book=AccountingBook.rebuild(self.opening,tentative,self.actions)
             book.snapshot()
             self._accounting_cache=book
+            action_ref=self.applied[ref]
             del self.applied[ref];self.voided.add(ref);self.review_refs.add(p["reference"]);self.scale.void(ref)
+            self._update_used_index(action_ref,-self.imports[ref].quantity)
         else:raise ValueError("foreign reconciliation event")
 
 

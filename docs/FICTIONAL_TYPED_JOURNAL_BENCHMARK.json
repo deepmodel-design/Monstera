@@ -1,0 +1,31 @@
+{
+  "mode": "FICTIONAL_TYPED_JOURNAL_QA_ONLY",
+  "records": 2000000,
+  "seed_records": 6,
+  "event_kinds": {
+    "fixture_batch": 1,
+    "fixture_clock": 1999994,
+    "fixture_import": 2,
+    "fixture_open": 1,
+    "fixture_scale_plan": 2
+  },
+  "anchors": 488,
+  "build_seconds": 88.471,
+  "verify_seconds": 16.722,
+  "cold_reopen_seconds": 16.232,
+  "db_bytes": 577892352,
+  "peak_rss_kib": 23668,
+  "integrity": "ok",
+  "same_semantic_state": true,
+  "cash": "901.80",
+  "nav": "999.80",
+  "fees": "0.20",
+  "seed_receipt": "0c02f03a93926cc64dfb730169c068ed13e0d028242eb50b878cc340870d8526",
+  "typed_receipt": {
+    "mode": "FICTIONAL_TYPED_JOURNAL_V1",
+    "identity": "868aae9a-c1de-4e50-b79e-87fb216d815f",
+    "count": 2000000,
+    "head": "c840cbf593c3ed845b310e9ae5583f785408c1a0bb50c3e5f6c340d6fb0407f9"
+  },
+  "limits": "6 genuine typed seed events, remaining clocks; NOT 2M fills, production app or real-market data."
+}
