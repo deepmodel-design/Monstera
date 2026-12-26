@@ -97,3 +97,37 @@ time was 61.177 seconds and isolated cold verification 3.924 seconds. See
 
 This interim result is not a comparative speed result; the three-way comparison
 is a separate larger run. It does not prove million-scale warm operation.
+
+
+### Completed 25,000-changing-fill three-way warm comparison
+
+All three modes executed 5,000 actual cycles, two overlapping positions per
+cycle, 5,000 partial closes, 15,000 genuine admission batches, 25,000 explicit
+confirmed fills and 40,001 ordered journal events. The exact canonical event-body
+and semantic digests, accounting snapshot and independently recomputed NAV of
+83,750.00 matched in all three modes. The independent cold verifier then
+matched the disk journal's own exact source receipt, digest and snapshot.
+
+| Warm metric | Reference unbatched | Reference batched | Disk batched |
+|---|---:|---:|---:|
+| Independent append operations | 40,001 | 15,001 | 15,001 |
+| Authority prepare/finalize write commits | 80,002 | 30,002 | 30,002 |
+| Warm process-local VmHWM KiB | 93,492 | 93,368 | 33,904 |
+| Warm wall seconds | 458.484 | 232.902 | 250.033 |
+| Warm CPU seconds | 132.112 | 106.958 | 117.688 |
+
+The exact append-operation reduction was 62.50%; disk-batched warm process
+memory was 63.69% lower than reference-batched. Observed disk-batched wall
+time was 7.36% higher than reference-batched, but 45.47% lower than the older
+unbatched reference path. These are single shared-host observations, not an SLA.
+The disk scratch allocated 39,542,784 bytes with the 8 MiB cache target;
+separate cold verification completed in 18.132 seconds with 33,072 KiB VmHWM.
+The source journal was about 106 MB, with exact source event bodies in all modes.
+Full evidence: `FICTIONAL_TYPED_WARM_DISK_25K_SCALE.json`.
+
+Next work remains a trusted *persistent* checkpoint capture/restore design
+with independently retained file digest and exact source receipt, safe scratch
+rollback and suffix verification; then integrated scale/allocation support,
+100K+ changing-fill warm acceptance as a path toward millions, and actual
+installed viewer/native owner acceptance. This review-only benchmark is not any
+of those release gates.

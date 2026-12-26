@@ -1,0 +1,229 @@
+{
+  "exact_event_body_and_semantic_parity": true,
+  "exact_cold_receipt_parity": true,
+  "results": {
+    "reference_unbatched": {
+      "mode": "reference_unbatched",
+      "cycles": 5000,
+      "confirmed_fills": 25000,
+      "actual_event_records": 40001,
+      "receipt": {
+        "count": 40001,
+        "head": "325c5ae648ba732fce452c7e93c2ed3a15ae056a8af5f6153b458eb34e48b30f",
+        "identity": "d162508e-4df7-48ac-a8d7-f8cae25a7b75",
+        "mode": "FICTIONAL_TYPED_JOURNAL_V1"
+      },
+      "journal_bytes": 105906176,
+      "event_bodies_sha256": "b743b2e084ebfff881d2311ca9c0b655efd4b94ac75b69f261ec96dd14a4ccdd",
+      "semantic_sha256": "7dcb54f09693b03a7508c03104d6315e8ebd7e85d6518d9bbc38d2fbad8a3d8d",
+      "counts": {
+        "actions": 25000,
+        "applied": 25000,
+        "dispositions": 0,
+        "exceptions": 0,
+        "imports": 25000,
+        "intents": 25000,
+        "review_refs": 0,
+        "sources": 15000,
+        "voided": 0
+      },
+      "snapshot": {
+        "attribution": {
+          "FIXTURE_A:v1:swing": {
+            "fees": "750.00",
+            "realized": "-750.00"
+          },
+          "FIXTURE_B:v1:intraday": {
+            "fees": "500.00",
+            "realized": "-15500.00"
+          }
+        },
+        "cash": "83750.00",
+        "fees": "1250.00",
+        "holdings": [],
+        "nav": "83750.00",
+        "pool": {
+          "cash": "83750.00",
+          "lots": [],
+          "peak_nav": "100001.85"
+        },
+        "realized": "-16250.00",
+        "unrealized": "0"
+      },
+      "independent_nav": "83750.00",
+      "warm_seconds": 458.484,
+      "warm_cpu_seconds": 132.112,
+      "warm_process_vmhwm_kib": 93492,
+      "including_semantic_summary_vmhwm_kib": 96416,
+      "rusage_maxrss_kib": 95828,
+      "scratch": null,
+      "same_warm_state_throughout": true,
+      "authority_append_operations": 40001,
+      "authority_write_commits": 80002
+    },
+    "reference_batch": {
+      "mode": "reference_batch",
+      "cycles": 5000,
+      "confirmed_fills": 25000,
+      "actual_event_records": 40001,
+      "receipt": {
+        "count": 40001,
+        "head": "284d8ca3cea305eb0776b3d1fc1308c6550064e0d007fe2a074ad0842e71294c",
+        "identity": "f68241f0-a177-46cc-8c39-02536d59b08c",
+        "mode": "FICTIONAL_TYPED_JOURNAL_V1"
+      },
+      "journal_bytes": 105906176,
+      "event_bodies_sha256": "b743b2e084ebfff881d2311ca9c0b655efd4b94ac75b69f261ec96dd14a4ccdd",
+      "semantic_sha256": "7dcb54f09693b03a7508c03104d6315e8ebd7e85d6518d9bbc38d2fbad8a3d8d",
+      "counts": {
+        "actions": 25000,
+        "applied": 25000,
+        "dispositions": 0,
+        "exceptions": 0,
+        "imports": 25000,
+        "intents": 25000,
+        "review_refs": 0,
+        "sources": 15000,
+        "voided": 0
+      },
+      "snapshot": {
+        "attribution": {
+          "FIXTURE_A:v1:swing": {
+            "fees": "750.00",
+            "realized": "-750.00"
+          },
+          "FIXTURE_B:v1:intraday": {
+            "fees": "500.00",
+            "realized": "-15500.00"
+          }
+        },
+        "cash": "83750.00",
+        "fees": "1250.00",
+        "holdings": [],
+        "nav": "83750.00",
+        "pool": {
+          "cash": "83750.00",
+          "lots": [],
+          "peak_nav": "100001.85"
+        },
+        "realized": "-16250.00",
+        "unrealized": "0"
+      },
+      "independent_nav": "83750.00",
+      "warm_seconds": 232.902,
+      "warm_cpu_seconds": 106.958,
+      "warm_process_vmhwm_kib": 93368,
+      "including_semantic_summary_vmhwm_kib": 96712,
+      "rusage_maxrss_kib": 96084,
+      "scratch": null,
+      "same_warm_state_throughout": true,
+      "authority_append_operations": 15001,
+      "authority_write_commits": 30002
+    },
+    "disk_batch": {
+      "mode": "disk_batch",
+      "cycles": 5000,
+      "confirmed_fills": 25000,
+      "actual_event_records": 40001,
+      "authority_append_operations": 15001,
+      "authority_write_commits": 30002,
+      "receipt": {
+        "count": 40001,
+        "head": "9ad56f71295e801f2f51cd797b1be23c49b1bea63c73b51de5d59a6a10bb6f42",
+        "identity": "7eb60e31-5a3d-4a3c-8184-707e3661add3",
+        "mode": "FICTIONAL_TYPED_JOURNAL_V1"
+      },
+      "journal_bytes": 105897984,
+      "event_bodies_sha256": "b743b2e084ebfff881d2311ca9c0b655efd4b94ac75b69f261ec96dd14a4ccdd",
+      "semantic_sha256": "7dcb54f09693b03a7508c03104d6315e8ebd7e85d6518d9bbc38d2fbad8a3d8d",
+      "counts": {
+        "actions": 25000,
+        "applied": 25000,
+        "dispositions": 0,
+        "exceptions": 0,
+        "imports": 25000,
+        "intents": 25000,
+        "review_refs": 0,
+        "sources": 15000,
+        "voided": 0
+      },
+      "snapshot": {
+        "attribution": {
+          "FIXTURE_A:v1:swing": {
+            "fees": "750.00",
+            "realized": "-750.00"
+          },
+          "FIXTURE_B:v1:intraday": {
+            "fees": "500.00",
+            "realized": "-15500.00"
+          }
+        },
+        "cash": "83750.00",
+        "fees": "1250.00",
+        "holdings": [],
+        "nav": "83750.00",
+        "pool": {
+          "cash": "83750.00",
+          "lots": [],
+          "peak_nav": "100001.85"
+        },
+        "realized": "-16250.00",
+        "unrealized": "0"
+      },
+      "independent_nav": "83750.00",
+      "warm_seconds": 250.033,
+      "warm_cpu_seconds": 117.688,
+      "warm_process_vmhwm_kib": 33904,
+      "including_semantic_summary_vmhwm_kib": 36032,
+      "rusage_maxrss_kib": 35456,
+      "scratch": {
+        "allocated_page_bytes": 39542784,
+        "cache_size_kib": 8192
+      },
+      "same_warm_state_throughout": true
+    }
+  },
+  "disk_cold": {
+    "receipt": {
+      "mode": "FICTIONAL_TYPED_JOURNAL_V1",
+      "identity": "7eb60e31-5a3d-4a3c-8184-707e3661add3",
+      "count": 40001,
+      "head": "9ad56f71295e801f2f51cd797b1be23c49b1bea63c73b51de5d59a6a10bb6f42"
+    },
+    "semantic_sha256": "7dcb54f09693b03a7508c03104d6315e8ebd7e85d6518d9bbc38d2fbad8a3d8d",
+    "snapshot": {
+      "attribution": {
+        "FIXTURE_A:v1:swing": {
+          "fees": "750.00",
+          "realized": "-750.00"
+        },
+        "FIXTURE_B:v1:intraday": {
+          "fees": "500.00",
+          "realized": "-15500.00"
+        }
+      },
+      "cash": "83750.00",
+      "fees": "1250.00",
+      "holdings": [],
+      "nav": "83750.00",
+      "pool": {
+        "cash": "83750.00",
+        "lots": [],
+        "peak_nav": "100001.85"
+      },
+      "realized": "-16250.00",
+      "unrealized": "0"
+    },
+    "seconds": 18.132,
+    "process_vmhwm_kib": 33072
+  },
+  "limitations": "ordinary non-integrated fictional risk admission; bounded active state, no persistent checkpoint trust or installed product",
+  "comparison": {
+    "append_operations_reduction_percent": 62.5,
+    "warm_process_vmhwm_reduction_vs_reference_batch_percent": 63.69,
+    "disk_warm_wall_increase_vs_reference_batch_percent": 7.36,
+    "disk_warm_wall_reduction_vs_unbatched_percent": 45.47
+  },
+  "measurement_note": "One sequential three-way benchmark on shared host. Warm wall includes actual durable writes and explicit preview/re-evaluation. Linux process-local VmHWM compared; resource rusage is supplementary. Authority append operation is prepare+finalize (two authority write commits); initial store creation/read operations excluded. Scratch allocated bytes are page_count*page_size, not measured physical disk writes.",
+  "source_note": "Reference modes ran the initial warm-path exact revision fe258ca47fbf2d494148dcb45fcb4da5c57e4531; disk mode ran after attestation-only and metric-label additions in exact revision 86d249fd0a995df4c1acc57155f498725cb3b1cc. Actual admission, journal mutation and cycle generator semantics were unchanged. Separate journals have different timestamps/receipt heads; event body and semantic digests coincide. Disk cold verified its own independently retained exact receipt."
+}
