@@ -1,0 +1,22 @@
+{
+  "records": 2000000,
+  "batches": 490,
+  "seed_records": 6,
+  "event_kinds": {
+    "fixture_batch": 1,
+    "fixture_clock": 1999994,
+    "fixture_import": 2,
+    "fixture_open": 1,
+    "fixture_scale_plan": 2
+  },
+  "build_seconds": 55.688,
+  "cold_reopen_seconds": 17.373,
+  "journal_bytes": 577691648,
+  "receipt_bytes": 8192,
+  "peak_rss_kib": 26368,
+  "journal_integrity": "ok",
+  "receipt_integrity": "ok",
+  "exact_cold_state": true,
+  "prepared_intent_cleared": true,
+  "limits": "fictional typed seed + mostly clocks; NOT changing fills or installed apps; no physical trust separation claim"
+}

@@ -7,6 +7,7 @@ on:
       - proposal/segmented-fictional-journal
       - proposal/semantic-fixture-checkpoint
       - proposal/typed-fixture-journal
+      - proposal/typed-receipt-store
 permissions:
   contents: read
 concurrency:
