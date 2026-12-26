@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - proposal/quote-aware-fictional-exits
+      - proposal/verified-ledger-history-index
 permissions:
   contents: read
 concurrency:
