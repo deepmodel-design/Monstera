@@ -18,3 +18,16 @@ journal remain separate work. No actual data, broker, orders or new spend.
 
 Focused test command:
 `python -m unittest discover -s tests -p test_verified_history.py -v`
+
+## Optional authenticated Trader view
+The existing fictional Fill history tab links to `/fixture-index`. Build the
+derived cache explicitly with the existing `build(Ledger(root), root /
+"fixture-confirmed-history.sqlite3")` interface. GET does not create a cache.
+The endpoint requires the same private loopback session as all Trader tabs,
+verifies the complete workspace and derived history, and displays at most 100
+rows with source-bound filtered keyset navigation. Missing, stale, corrupt or
+foreign cache evidence fails closed. Original and effective action references
+are rendered separately. The existing history table also uses bounded row
+retention, although its source projection is still the full verified replay.
+This does not remove the authoritative journal cap or establish end-to-end
+million-event scalability.

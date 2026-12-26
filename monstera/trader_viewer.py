@@ -6,14 +6,15 @@ from decimal import Decimal as D
 from html import escape
 from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
-from urllib.parse import urlsplit,parse_qs
-import hashlib,secrets,sqlite3,webbrowser
+from urllib.parse import urlsplit,parse_qs,urlencode
+import hashlib,secrets,sqlite3,webbrowser,json
 from .contracts import canonical,Horizon
 from .journal import Journal
 from .fixture_backup import ALLOWLIST,capture,read_blob,decrypt,no_symlink,validate_entries,freshness
 from .strategy_catalog import Catalog
 from .trader_risk import ProfileRegistry,Limits,OPTIONS,exposure,ident
 from .reconciliation import Ledger,describe
+from .fixture_history import verified
 
 MODE="FICTIONAL_TRADER_VIEWER"
 TABS=(("overview","Overview"),("portfolio","Portfolio"),("strategies","Strategies"),("risk","Risk & crisis"),
@@ -109,10 +110,12 @@ def short(x):
     return str(x)[:12]+"…" if x else "—"
 
 def table(headers,rows):
-    rows=list(rows)
-    if not rows:return '<p class="empty">No recorded entries match this view.</p>'
-    shown=rows[:MAX_ROWS]
-    note=f'<p class="muted">Showing {len(shown)} of {len(rows)} matching entries; use filters where available.</p>' if len(rows)>MAX_ROWS else ""
+    count=0;shown=[]
+    for row in rows:
+        count+=1
+        if len(shown)<MAX_ROWS:shown.append(row)
+    if not shown:return '<p class="empty">No recorded entries match this view.</p>'
+    note=f'<p class="muted">Showing {len(shown)} of {count} matching entries; use filters where available.</p>' if count>MAX_ROWS else ""
     return ('<div class="scroll" tabindex="0" aria-label="Scrollable table"><table><thead><tr>'+
             "".join(f'<th scope="col">{e(h)}</th>' for h in headers)+'</tr></thead><tbody>'+
             "".join('<tr>'+"".join(f'<td>{e(v)}</td>' for v in row)+'</tr>' for row in shown)+
@@ -242,13 +245,13 @@ def render(data,tab,f):
         body+=page("Immutable review and correction history",table(("Event","Kind","Reference","Reason","Fixture tick"),((x["seq"],x["kind"],x["event"].get("reference","—"),x["event"].get("reason","—"),x["event"]["at"]) for x in s["review_history"])))
         body+=page("Voided fixture fills",listing(s["voided"]))
     elif tab=="history":
-        rows=[]
-        for x in s["confirmed_fictional_fills"]:
-            q=x["fill"]
-            if match(f,q.symbol,q.strategy,q.horizon,q.executed_at):
-                rows.append((q.ref,x["action_ref"],q.symbol,q.strategy,q.version,q.horizon,q.direction,q.quantity,money(q.price),money(q.fees),q.executed_at))
-        body=page("Confirmed fictional fill evidence",'<p>Explicit recorded synthetic evidence only. No live or actual tradebook.</p>'+filter_form(tab,f)+table(
-            ("Fill","Action","Symbol","Strategy","Version","Horizon","Direction","Quantity","Price units","Fees","Execution tick"),rows))
+        def matching_history():
+            for x in s["confirmed_fictional_fills"]:
+                q=x["fill"]
+                if match(f,q.symbol,q.strategy,q.horizon,q.executed_at):
+                    yield (q.ref,x["action_ref"],q.symbol,q.strategy,q.version,q.horizon,q.direction,q.quantity,money(q.price),money(q.fees),q.executed_at)
+        body=page("Confirmed fictional fill evidence",'<p>Explicit recorded synthetic evidence only. No live or actual tradebook.</p><p><a href="/fixture-index">Open verified indexed history</a> (requires an explicitly built derived cache).</p>'+filter_form(tab,f)+table(
+            ("Fill","Action","Symbol","Strategy","Version","Horizon","Direction","Quantity","Price units","Fees","Execution tick"),matching_history()))
     elif tab=="mis":
         body='<div class="grid">'+card("NAV",money(a["nav"]))+card("Realized result",money(a["realized"]))+card("Unrealized result",money(a["unrealized"]))+card("Recorded fees",money(a["fees"]))+'</div>'
         body+=page("Version / horizon attribution",'<p>Filters apply only to attribution rows; summary cards are full-pool totals.</p>'+filter_form(tab,f)+table(("Strategy version / horizon","Realized","Unrealized","Recorded fees"),((k,money(v["realized"]),money(v.get("unrealized",0)),money(v["fees"])) for k,v in a["attribution"].items() if match(f,"",k.split(":")[0],k.split(":")[-1],0)))+'<p>Attribution is derived from confirmed fixture fills. There are no actual tax computations, expected returns or real strategy performance.</p>')
@@ -261,6 +264,30 @@ def render(data,tab,f):
         body+=page("Journal integrity",table(("Fixture journal","Head digest"),((k,short(v)) for k,v in data["heads"].items())))
         body+=page("Broker connection and setup",'<p class="empty">Broker wizard, owner authentication, actual data rights, actionable alerts and Windows installation remain gated. No connection attempts or credential prompts occur in this read-only viewer.</p>')
     return shell(body,TAB_NAMES[tab],tab,True)
+
+def indexed_history(projection,query):
+    """Verified optional read-only history route. Never builds a cache on GET."""
+    if len(query)>MAX_QUERY:raise ValueError("query too long")
+    f=parse_qs(query,keep_blank_values=False,strict_parsing=True,max_num_fields=4) if query else {}
+    if set(f)-{"symbol","strategy","horizon","cursor"} or any(len(v)!=1 for v in f.values()):raise ValueError("invalid index filter")
+    params={k:v[0] for k,v in f.items()}
+    cursor=json.loads(params.pop("cursor")) if "cursor" in params else None
+    # Maintain normal viewer's all-journal verification and fail-closed cap.
+    data=projection.snapshot()
+    if data.get("availability")!="verified":raise ValueError("source unavailable")
+    ledger=Ledger(projection.root);path=projection.root/"fixture-confirmed-history.sqlite3"
+    with verified(ledger,path) as h:
+        if h.head!=data["status"]["journal_head"]:raise ValueError("source advanced during capture")
+        result=h.page(cursor=cursor,**params)
+    rows=((x["fill"].ref,x["fill"].action_ref or "—",x["action_ref"],x["fill"].symbol,x["fill"].strategy,x["fill"].horizon.value,
+           x["fill"].direction,x["fill"].quantity,money(x["fill"].price),money(x["fill"].fees),x["fill"].executed_at)
+          for x in result["entries"])
+    next_link=('<p><a class="button" href="/fixture-index?'+e(urlencode({**params,"cursor":json.dumps(result["next_cursor"],separators=(",",":"))}))+'">Next page</a></p>' if result["next_cursor"] else "")
+    form='<form class="filters" method="get" action="/fixture-index">'+''.join(f'<label>{e(k.title())}<input name="{e(k)}" value="{e(params.get(k,""))}" maxlength="48"></label>' for k in ("symbol","strategy","horizon"))+'<button type="submit">Apply filters</button></form>'
+    body=page("Verified indexed fictional fill history",'<p>Source head '+e(short(result["source_head"]))+' · Matching confirmed fills: '+e(result["matching_count"])+' · Read-only derived cache; real data and orders disabled.</p>'+form+
+        table(("Fill","Original action ref","Effective action ref","Symbol","Strategy","Horizon","Direction","Quantity","Price units","Fees","Execution tick"),rows)+next_link)
+    return shell(body,"Indexed history","history",True)
+
 
 class TraderHandler(BaseHTTPRequestHandler):
     protocol_version="HTTP/1.0"
@@ -290,7 +317,12 @@ class TraderHandler(BaseHTTPRequestHandler):
         if not authorized:return self.send(401,"Open the private Trader launch URL.","text/plain")
         if self.path=="/":return self.send(200,approved())
         path=urlsplit(self.path)
-        if path.path!="/fixture" or path.scheme or path.netloc or path.fragment:return self.send(404,"Unknown read-only route.","text/plain")
+        if path.path not in ("/fixture","/fixture-index") or path.scheme or path.netloc or path.fragment:return self.send(404,"Unknown read-only route.","text/plain")
+        if path.path=="/fixture-index":
+            try:html=indexed_history(self.server.projection,path.query)
+            except (ValueError,KeyError,TypeError,OSError,ArithmeticError,sqlite3.Error,RuntimeError):
+                html=shell(page("Indexed history unavailable","<p>No verified and current derived history cache is available. Return to the fictional workspace or explicitly rebuild the cache.</p>"),"Indexed history","history",True)
+            return self.send(200,html)
         try:tab,f=parse_filter(path.query)
         except ValueError:return self.send(400,"Invalid fixture filter.","text/plain")
         try:page_html=render(self.server.projection.snapshot(),tab,f)
