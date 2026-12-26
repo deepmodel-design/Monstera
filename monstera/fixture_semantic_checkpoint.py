@@ -15,9 +15,9 @@ SCALE_FIELDS={"plans","states","links","consumed_fills","review_required","retir
 MAX_BYTES=16_000_000 # intentionally bounded; no legacy cap change
 
 def state_payload(s):
-    if type(s) is not State or set(vars(s))!=FIELDS or set(vars(s.scale))!=SCALE_FIELDS:
+    if type(s) is not State or set(vars(s))-{"_accounting_cache"}!=FIELDS or set(vars(s.scale))!=SCALE_FIELDS:
         raise ValueError("unsupported fixture state schema")
-    return json.loads(canonical({**vars(s),"scale":vars(s.scale)}))
+    return json.loads(canonical({**{k:getattr(s,k) for k in FIELDS},"scale":vars(s.scale)}))
 
 def restore_payload(payload):
     if type(payload) is not dict or set(payload)!=FIELDS or set(payload["scale"])!=SCALE_FIELDS:

@@ -486,7 +486,7 @@
         42,
         43
       ],
-      "remaining": "Sealed per-profile/shared fictional integer reservations and meter status; real bill unknown, no actual AI/token fees or measured full-cycle cost. \u20b917,777.55 conditional planning only.",
+      "remaining": "Sealed per-profile/shared fictional integer reservations and meter status; real bill unknown, no actual AI/token fees or measured full-cycle cost. ₹17,777.55 conditional planning only.",
       "title": "Cost telemetry, mandatory coverage, budget enforcement"
     },
     {
@@ -539,9 +539,15 @@
         "integrated-fixture"
       ],
       "evidence": {
-        "monstera/reconciliation.py": "d4a338dd0785aee2d3b48b43f041f26c422b3b8dcc0bdf6982e1d371b3cfce0f",
+        "docs/FICTIONAL_INCREMENTAL_ACCOUNTING.md": "4daf53ff000670edd38b80a4adfd2d59ba561da7e9363dee825b822ec0fb0ef3",
+        "docs/FICTIONAL_INCREMENTAL_ACCOUNTING_BENCHMARK.json": "362303f6d649d10d3c25c98057c50ecd6230ecbd828ec4839e60fe495f5f4ad6",
+        "monstera/fixture_accounting_book.py": "a71e6340a37e9bb7e26a8a44f1d0c33d264a98fb0df83b5665886e503a910433",
+        "monstera/fixture_semantic_checkpoint.py": "23864959a3bf8556a2cd728af760d73d582b0a799af26ad90cd53a203d805f75",
+        "monstera/reconciliation.py": "08c6ec83e163a532394455878d5a8ba18842b320a71b5326db899ede96f86d20",
         "monstera/scale_book.py": "a777ea4a91655a617f5968f8480eb99ca3a742d7d5ca1786e7a6339b33e6c7da",
         "tests/test_durable_scale_allocation.py": "e4e90438bf21ff10a1383eac00ff34046212a76f8b6a924f41dbb213d5096f5e",
+        "tests/test_fixture_accounting_book.py": "02e739e33e397d93de14ba004760e4fb75730013706cf36bdfab5d97dcb09461",
+        "tests/test_fixture_semantic_checkpoint.py": "7509179bd7fafa1cd24e9fe36a8dd6ececf4da5c3c514fb7d6cba49e91fa85e6",
         "tests/test_quote_aware_reduction.py": "b0bb7a329b660918431d902294ef0be36567acc3d692213195a8a2e665a9f6af",
         "tests/test_reconciliation.py": "a3c4f8acb4aa13468c3ad0d6f787a060cb566074c5c7fcd0858d690ae1ddeb52"
       },
@@ -598,6 +604,7 @@
         "docs/NATIVE_WINDOWS_TRADER_FIXTURE.md": "edcb3474234a088d6a670cf23c8e06892f9e7be70efdd3367a8e5787d7f9164f",
         "docs/VERIFIED_HISTORY_INDEX.md": "1e938bb57b609ca36d57fe7bd217ecc3cffc33278c4b14f1909825f49e062a8b",
         "docs/WINDOWS_FIXTURE_ACCEPTANCE.md": "5d16fb8b583f38e627507e0d173664965962a5d6f3c28b90fbe60b24c794ff16",
+        "monstera/fixture_accounting_book.py": "a71e6340a37e9bb7e26a8a44f1d0c33d264a98fb0df83b5665886e503a910433",
         "monstera/fixture_history.py": "7e06ec0354590919d9acecf9c88dbaa5809d1f25d06c5519d4bf50c6e35e7cab",
         "monstera/governed_snapshot.py": "e5f7564e29b00e6f83302032c1b541fadf06b57006b2d1f77bdd7dbdfde9d898",
         "monstera/governed_view.py": "804b7d40442e269949978c723b4a23d054db351e2981ace2310a509115d0c444",
@@ -615,7 +622,7 @@
         "packaging/native_windows/trader_native_http_qa.py": "18416aa2a3e0fd680c8616288d509e0734fbc72c01ad6ee074020949a3b56597",
         "packaging/native_windows/trader_tool.py": "3a9dd27b51dc8a94e44374ae990deb04b7aaf97c1018e00b7a2ae1d087a9c57f",
         "packaging/trader_entry.py": "d934123aa341cbf23ab77bcf0068260e5f92a1734e07749c58b4a29bccb637b5",
-        "packaging/trader_package.py": "ba99f82c63427a293277861298a4fe17d2c88003c3f6f88d50fa9f629f984ddd",
+        "packaging/trader_package.py": "94c2d9cd6ff87940ac5898ccf8bfb2d6e29b898b6cdd2e2f0d85e450768d0331",
         "packaging/viewer_entry.py": "f1421e841c58a2716d074087f3394d45daebc02604d2ff77de1c8fa724af1827",
         "packaging/viewer_package.py": "329365509586e6beeedf122b689b69d1d874e4d3adeac89187156b2bfd62bdcb",
         "packaging/windows_browser_fixture.py": "236f98640df74eb6526c088298f5e7086a3b5243fc4436871d9201e4016eced3",

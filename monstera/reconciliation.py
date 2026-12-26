@@ -11,6 +11,7 @@ from .ledger import rows,append
 from .scale_book import ScaleBook
 from .scaling import Plan,Conditions
 from .allocation import Candidate,Policy,allocation,risk_for
+from .fixture_accounting_book import AccountingBook,fill_key
 MODE="FICTIONAL_RECONCILIATION"
 CENTS=D(".01")
 UNIT=D(".00000001")
@@ -143,11 +144,16 @@ def accounting(opening,confirmed,actions):
 class State:
     def __init__(self):
         self.opening=None;self.at=0;self.crisis=CrisisState();self.actions={};self.dispositions={}
-        self.sources=set();self.intents=set();self.imports={};self.applied={};self.exceptions={};self.voided=set();self.review_refs=set();self.scale=ScaleBook();self.allocation_reports=[]
+        self.sources=set();self.intents=set();self.imports={};self.applied={};self.exceptions={};self.voided=set();self.review_refs=set();self.scale=ScaleBook();self.allocation_reports=[];self._accounting_cache=None
+
+    def _book(self):
+        if self.opening is None:raise ValueError("fixture ledger not initialized")
+        if self._accounting_cache is None or self._accounting_cache.count!=len(self.applied):
+            self._accounting_cache=AccountingBook.rebuild(self.opening,((self.imports[k],v) for k,v in self.applied.items()),self.actions)
+        return self._accounting_cache
 
     def snapshot(self):
-        if self.opening is None:raise ValueError("fixture ledger not initialized")
-        return accounting(self.opening,tuple((self.imports[k],v) for k,v in self.applied.items()),self.actions)
+        return self._book().snapshot()
 
     def used(self,ref):
         return sum(self.imports[k].quantity for k,v in self.applied.items() if v==ref)
@@ -178,8 +184,18 @@ class State:
         scale_issue=self.scale.issue(f,ref)
         if scale_issue:return scale_issue
         try:
-            accounting(self.opening,tuple((self.imports[k],v) for k,v in self.applied.items())+((f,ref),),self.actions)
-        except ValueError:return "accounting_discrepancy"
+            book=self._book()
+            if book.tail is None or fill_key(f)>book.tail:
+                book.add(f,a)
+            else:
+                # Backdated evidence may alter historical peak or cash validity.
+                book=AccountingBook.rebuild(self.opening,tuple((self.imports[k],v) for k,v in self.applied.items())+((f,ref),),self.actions)
+            book.snapshot()  # preserve all existing conservation gates
+        except ValueError:
+            # Discard any tentative cache; the authoritative applied map is unchanged.
+            self._accounting_cache=None
+            return "accounting_discrepancy"
+        self._accounting_cache=book
         self.applied[f.ref]=ref
         self.scale.consume(f,ref,a)
         return None
@@ -338,7 +354,9 @@ class State:
             if ref not in self.applied or p["reference"] in self.review_refs or p["reason"] not in REASONS:
                 raise ValueError("invalid correction")
             tentative=tuple((self.imports[k],a) for k,a in self.applied.items() if k!=ref)
-            accounting(self.opening,tentative,self.actions)
+            book=AccountingBook.rebuild(self.opening,tentative,self.actions)
+            book.snapshot()
+            self._accounting_cache=book
             del self.applied[ref];self.voided.add(ref);self.review_refs.add(p["reference"]);self.scale.void(ref)
         else:raise ValueError("foreign reconciliation event")
 

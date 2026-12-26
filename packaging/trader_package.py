@@ -7,7 +7,7 @@ PRODUCT="Monstera fictional private Trader viewer"
 # Exact static transitive source closure of Trader viewer, including legacy
 # internal imports needed to replay verified fixture journals. No general CLI.
 MODULES=("__init__","access","agents","agents_demo","alerts","allocation","central_risk",
-    "contracts","dashboard","decision","evidence","evidence_demo","feed","fixture_backup","fixture_history",
+    "contracts","dashboard","decision","evidence","evidence_demo","feed","fixture_accounting_book","fixture_backup","fixture_history",
     "forecast","forecast_research","forecast_worker","fundamentals","ingest","journal","ledger",
     "models","private_worker","profiles","reconciliation","replay","reporting","runner",
     "scale_book","scaling","scenario","state","strategy_catalog","strategy_lab","trader_risk",
