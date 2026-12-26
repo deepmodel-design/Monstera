@@ -15,6 +15,9 @@ from .strategy_catalog import Catalog
 from .trader_risk import ProfileRegistry,Limits,OPTIONS,exposure,ident
 from .reconciliation import Ledger,describe
 from .fixture_history import verified
+from .typed_fixture_journal import _receipt
+from .typed_fixture_receipt_store import TypedReceiptStore
+from .typed_risk_fixture_ledger import TypedRiskFixtureLedger
 
 MODE="FICTIONAL_TRADER_VIEWER"
 TABS=(("overview","Overview"),("portfolio","Portfolio"),("strategies","Strategies"),("risk","Risk & crisis"),
@@ -142,10 +145,10 @@ def shell(body,title="Approved strategies",tab=None,fixture=False):
             +('<div class="notice"><strong>Fictional records only.</strong> Values are abstract test units, not actual money, holdings, market prices or recommendations. <a href="/">Return to approved-only view</a>.</div>' if fixture else '')
             +nav+body+'<footer>Private loopback viewer · No actual orders, approvals, external feeds or mobile notifications · Refresh reads committed state only.</footer></main></body></html>')
 
-def approved():
+def approved(typed=False):
     return shell('<section class="panel"><h2>Approved strategies</h2><div class="grid">'+card("Approved strategies","0","No operational strategy is eligible")+card("Live actions","0","No real recommendations or order access")+card("Broker connection","Disabled","No authenticated market access")+
         '</div><p class="empty">No approved portfolio, strategy, or actionable signal is available. Nothing fictional is displayed on this approved-only page.</p>'
-        '<p>Open the separate test workspace to inspect verified software fixture records. It does not enable trading.</p><div class="actions"><a class="button" href="/fixture?tab=overview">Open fictional workspace</a></div></section>')
+        '<p>Open the separate test workspace to inspect verified software fixture records. It does not enable trading.</p><div class="actions"><a class="button" href="/fixture?tab=overview">Open fictional workspace</a>'+('<a class="button" href="/fixture-typed-history">Open pinned typed fictional history</a>' if typed else '')+'</div></section>')
 
 def page(title,body):
     return f'<section class="panel"><h2>{e(title)}</h2>{body}</section>'
@@ -289,6 +292,37 @@ def indexed_history(projection,query):
     return shell(body,"Indexed history","history",True)
 
 
+class TypedHistoryProjection:
+    """Explicit, caller-pinned synthetic receipt read-only view. No default route,
+    no reuse across HTTP request threads; opens verified store per request.
+    Cold replay cost is intentionally not hidden as an indexed path.
+    """
+    def __init__(self,journal,authority,expected_receipt):
+        self.journal=no_symlink(journal);self.authority=no_symlink(authority)
+        self.receipt=_receipt(expected_receipt)
+    def page(self,**params):
+        with TypedReceiptStore(self.journal,self.authority) as store:
+            ledger=TypedRiskFixtureLedger(store,expected_receipt=self.receipt)
+            return ledger.history_page(**params)
+
+def typed_history(projection,query):
+    q=parse_qs(query,keep_blank_values=True,max_num_fields=5)
+    if any(k not in ("symbol","strategy","horizon","cursor","limit") or len(v)!=1 for k,v in q.items()):
+        raise ValueError("invalid typed history query")
+    raw={k:v[0] for k,v in q.items() if v[0]}
+    cursor=json.loads(raw["cursor"]) if "cursor" in raw else None
+    params={k:raw[k] for k in ("symbol","strategy") if k in raw}
+    if "horizon" in raw:params["horizon"]=Horizon(raw["horizon"])
+    if "limit" in raw:params["limit"]=int(raw["limit"])
+    result=projection.page(cursor=cursor,**params)
+    rows=((r["fill"]["ref"],r["raw_action_ref"] or "—",r["effective_action_ref"],r["fill"]["symbol"],r["fill"]["strategy"],r["fill"]["horizon"],r["fill"]["direction"],r["fill"]["quantity"],money(r["fill"]["price"]),money(r["fill"]["fees"]),r["fill"]["executed_at"]) for r in result["rows"])
+    form='<form class="filters" method="get" action="/fixture-typed-history">'+''.join(f'<label>{e(k.title())}<input name="{e(k)}" value="{e(raw.get(k,""))}" maxlength="48"></label>' for k in ("symbol","strategy","horizon"))+'<button type="submit">Apply filters</button></form>'
+    next_params={k:raw[k] for k in ("symbol","strategy","horizon","limit") if k in raw}
+    next_link=('<p><a class="button" href="/fixture-typed-history?'+e(urlencode({**next_params,"cursor":json.dumps(result["next_cursor"],separators=(",",":"))}))+'">Next page</a></p>' if result["next_cursor"] else "")
+    body=page("Verified typed fictional fill history",'<p>Exact pinned receipt · Matching confirmed fills: '+e(result["total"])+' · Read-only synthetic evidence. Cold verification per request; no actual data, live orders or production readiness.</p>'+form+
+        table(("Fill","Original action ref","Effective action ref","Symbol","Strategy","Horizon","Direction","Quantity","Price units","Fees","Execution tick"),rows)+next_link)
+    return shell(body,"Typed history","history",True)
+
 class TraderHandler(BaseHTTPRequestHandler):
     protocol_version="HTTP/1.0"
     def log_message(self,*args):pass
@@ -315,9 +349,15 @@ class TraderHandler(BaseHTTPRequestHandler):
             authorized="monstera_trader" in cookies and secrets.compare_digest(cookies["monstera_trader"].value,self.server.session)
         except Exception:authorized=False
         if not authorized:return self.send(401,"Open the private Trader launch URL.","text/plain")
-        if self.path=="/":return self.send(200,approved())
+        if self.path=="/":return self.send(200,approved(self.server.typed_history is not None))
         path=urlsplit(self.path)
-        if path.path not in ("/fixture","/fixture-index") or path.scheme or path.netloc or path.fragment:return self.send(404,"Unknown read-only route.","text/plain")
+        if path.path not in ("/fixture","/fixture-index","/fixture-typed-history") or path.scheme or path.netloc or path.fragment:return self.send(404,"Unknown read-only route.","text/plain")
+        if path.path=="/fixture-typed-history":
+            if self.server.typed_history is None:return self.send(404,"Explicit typed fictional history not configured.","text/plain")
+            try:html=typed_history(self.server.typed_history,path.query)
+            except (ValueError,KeyError,TypeError,OSError,ArithmeticError,sqlite3.Error,RuntimeError):
+                html=shell(page("Typed history unavailable","<p>Missing, stale, corrupt or invalid pinned fictional receipt or query. No evidence shown.</p>"),"Typed history","history",True)
+            return self.send(200,html)
         if path.path=="/fixture-index":
             try:html=indexed_history(self.server.projection,path.query)
             except (ValueError,KeyError,TypeError,OSError,ArithmeticError,sqlite3.Error,RuntimeError):
@@ -333,15 +373,17 @@ class TraderHandler(BaseHTTPRequestHandler):
 
 class TraderServer(ThreadingHTTPServer):
     daemon_threads=True
-    def __init__(self,root,port=8790,backup=None):
+    def __init__(self,root,port=8790,backup=None,typed_history=None):
         self.projection=TraderProjection(root,backup);self.session=secrets.token_urlsafe(32)
+        if typed_history is not None and type(typed_history) is not TypedHistoryProjection:raise ValueError("explicit typed fixture projection required")
+        self.typed_history=typed_history
         super().__init__(("127.0.0.1",port),TraderHandler)
         self.expected_host=f"127.0.0.1:{self.server_port}"
     @property
     def launch_url(self):return "http://"+self.expected_host+"/?key="+self.session
 
-def serve(root,port=8790,open_browser=False,backup=None):
-    with TraderServer(root,port,backup) as server:
+def serve(root,port=8790,open_browser=False,backup=None,typed_history=None):
+    with TraderServer(root,port,backup,typed_history) as server:
         if open_browser:webbrowser.open(server.launch_url)
         else:print(server.launch_url,flush=True)
         server.serve_forever()

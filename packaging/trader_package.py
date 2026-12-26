@@ -7,11 +7,11 @@ PRODUCT="Monstera fictional private Trader viewer"
 # Exact static transitive source closure of Trader viewer, including legacy
 # internal imports needed to replay verified fixture journals. No general CLI.
 MODULES=("__init__","access","agents","agents_demo","alerts","allocation","central_risk",
-    "contracts","dashboard","decision","evidence","evidence_demo","feed","fixture_accounting_book","fixture_backup","fixture_history",
+    "contracts","dashboard","decision","evidence","evidence_demo","feed","fixture_accounting_book","fixture_backup","fixture_history","fixture_semantic_checkpoint",
     "forecast","forecast_research","forecast_worker","fundamentals","ingest","journal","ledger",
     "models","private_worker","profiles","reconciliation","replay","reporting","runner",
     "scale_book","scaling","scenario","state","strategy_catalog","strategy_lab","trader_risk",
-    "trader_viewer","terminal","universe","validation","validation_demo")
+    "trader_viewer","typed_fixture_journal","typed_fixture_receipt_store","typed_risk_fixture_ledger","terminal","universe","validation","validation_demo")
 FILES=tuple(sorted(("__main__.py",*(f"monstera/{m}.py" for m in MODULES))))
 
 def build(source):
