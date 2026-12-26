@@ -45,7 +45,8 @@ def generate(root,n,mode):
             for kind,body in db.execute("SELECT kind,body FROM events ORDER BY seq"):
                 h.update(canonical([kind,body]).encode());h.update(b'\n')
         out={'mode':mode,'cycles':n,'confirmed_fills':5*n,'actual_event_records':actual['count'],
-             'authority_commits':1+n*(3 if mode.endswith('_batch') else 8),
+             'authority_append_operations':1+n*(3 if mode.endswith('_batch') else 8),
+             'authority_write_commits':2*(1+n*(3 if mode.endswith('_batch') else 8)),
              'receipt':actual,'journal_bytes':(p/NAME).stat().st_size,'event_bodies_sha256':h.hexdigest(),
              'semantic_sha256':summary['semantic_sha256'],'counts':summary['counts'],'snapshot':summary['snapshot'],
              'independent_nav':str(expected),'warm_seconds':round(warm_seconds,3),'warm_cpu_seconds':round(warm_cpu,3),

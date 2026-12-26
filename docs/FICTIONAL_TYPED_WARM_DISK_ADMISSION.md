@@ -20,8 +20,13 @@ explicit recovery, including when a crash occurs after journal commit.
 The disk-state option propagates through the existing paired backup/restore
 and recovery path; these remain exact independently expected receipt operations.
 Full-state materialization is explicitly disabled in disk mode. The streaming
-semantic summary is available for evidence comparison, but contains no durable
-checkpoint restore or authority.
+semantic summary is available for evidence comparison. A bounded checkpoint
+attestation binds the semantic digest, snapshot digest and exact collection
+counts to the source receipt while the journal/authority locks are held. A
+caller may retain the attestation independently and verify it against the
+separately expected source receipt using full cold replay; stale or tampered
+attestations fail closed. The attestation is not a state restore input or
+permission to skip prefix verification.
 
 The risk ledger adds two bounded entry points:
 
@@ -52,7 +57,9 @@ The focused tests compare actual event bodies and semantic digest with the
 reference over 60 changing fills, verify a single warm scratch state, atomic
 rejection and explicit recovery, actual process exit following a batched
 journal commit, stale/foreign preview and changed append-trigger failure, and
-paired backup/restore using disk verification.
+paired backup/restore using disk verification, exact source-bound checkpoint
+attestation rejection and a synchronized two-writer race that commits exactly
+one full batch.
 
 The scale benchmark compares reference unbatched, reference batched and disk
 batched actual risk admission in isolated processes, with the same explicit
@@ -74,3 +81,19 @@ checkpoint has been added, no source verification is skipped, and no installed
 viewer or production path is enabled. Multi-million changing-fill validation
 remains outstanding. Further performance work should optimize durable batching
 and cold correction replay before broader native owner acceptance.
+
+
+### Verified warm scale checkpoint (26 December)
+
+The initial independent 1,000-cycle benchmark completed 5,000 changing fills,
+8,001 actual journal events and 3,001 independent append operations (6,002
+authority write commits for prepare/finalize, excluding initialization or reads).
+The same warm DiskState was used throughout. Separate cold verification matched
+its exact source receipt, semantic digest, accounting snapshot and independently
+calculated NAV 96,750.00. Warm process-local VmHWM was 33,124 KiB; scratch
+allocated pages were 7,958,528 bytes, with an 8 MiB cache target. Shared-host warm
+time was 61.177 seconds and isolated cold verification 3.924 seconds. See
+`FICTIONAL_TYPED_WARM_DISK_5K_SCALE.json` for raw metrics and exact evidence.
+
+This interim result is not a comparative speed result; the three-way comparison
+is a separate larger run. It does not prove million-scale warm operation.

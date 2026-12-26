@@ -1,5 +1,7 @@
 """Real fictional risk admission, explicit fill-evidence batching and warm disk lifecycle."""
 import json, sqlite3, subprocess, sys, unittest
+from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from decimal import Decimal as D
@@ -12,6 +14,7 @@ from monstera.typed_fixture_journal import TypedFixtureJournal, NAME
 from monstera.typed_fixture_receipt_store import TypedReceiptStore, RECEIPT_NAME
 from monstera.typed_risk_fixture_ledger import TypedRiskFixtureLedger
 from monstera.typed_disk_semantic_replay import DiskState, verify_disk_replay, semantic_summary
+from monstera.typed_warm_checkpoint_attestation import verify_checkpoint_attestation
 
 def make_inputs(ledger,key,n,t,specs):
     obs=Observation(t,digest(ledger.snapshot()['pool']),True,True,D('.01'),D(1),D('.95'))
@@ -124,6 +127,43 @@ class WarmDiskTests(unittest.TestCase):
                 l=TypedRiskFixtureLedger(rebuilt,expected_receipt=r)
                 self.assertEqual(l.semantic_summary(),self.l.semantic_summary())
                 self.assertIsInstance(rebuilt._journal._state,DiskState)
+
+    def test_independent_checkpoint_attestation_rejects_stale_and_tampered(self):
+        batched_cycle(self.l,self.reg,self.key,0)
+        r=self.l.receipt();evidence=self.l.checkpoint_attestation()
+        self.assertEqual(evidence["source_receipt"],r)
+        self.assertEqual(verify_checkpoint_attestation(self.store,evidence,expected_receipt=r),evidence)
+        with self.assertRaisesRegex(ValueError,"semantic mismatch"):
+            verify_checkpoint_attestation(self.store,{**evidence,"semantic_sha256":"a"*64},expected_receipt=r)
+        batched_cycle(self.l,self.reg,self.key,1)
+        with self.assertRaisesRegex(ValueError,"source receipt mismatch"):
+            verify_checkpoint_attestation(self.store,evidence,expected_receipt=self.l.receipt())
+        with self.assertRaisesRegex(ValueError,"stale"):
+            verify_checkpoint_attestation(self.store,evidence,expected_receipt=r)
+
+    def test_synchronized_warm_disk_preview_race_commits_one_batch(self):
+        r=self.l.receipt();self.store.close();sync=Barrier(2)
+        def worker(n):
+            with TypedReceiptStore(self.p/NAME,self.a/RECEIPT_NAME,disk_state=True) as st:
+                l=TypedRiskFixtureLedger(st,expected_receipt=r)
+                obs,intents=make_inputs(l,self.key,n,100,[(0,'increase',D(40),D(2),None,'RACE')])
+                prices={'FIXTURE_X':D(10)}
+                preview,acts=l.preview_batch(self.reg,obs,101,intents,prices)
+                a,=acts
+                f=Fill(f'FIXTURE_RACE_FILL_{n}',a.ref,a.intent.symbol,a.intent.strategy,1,a.intent.horizon,'increase',a.quantity,a.quote,D('.05'),103)
+                sync.wait(timeout=10)
+                try:
+                    l.admit_with_explicit_fills(self.reg,obs,101,intents,prices,((f,104),),expected_receipt=preview)
+                    return l.receipt()
+                except ValueError as e:
+                    self.assertRegex(str(e),'stale|pending|intent changed')
+                    return None
+        with ThreadPoolExecutor(2) as ex:results=list(ex.map(worker,(1,2)))
+        winners=[x for x in results if x is not None]
+        self.assertEqual(len(winners),1)
+        got=verify_disk_replay(self.store,expected_receipt=winners[0])
+        self.assertEqual(got["receipt"]["count"],3)
+        self.assertEqual(got["counts"]["applied"],1)
 
     def test_actual_crash_after_batched_journal_commit(self):
         r,obs,intents,prices,f=self.preview()

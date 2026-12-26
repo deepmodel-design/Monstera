@@ -565,7 +565,8 @@
         "docs/FICTIONAL_TYPED_RISK_MULTIPOSITION.md": "cdf03ed22299b9d5763445fa6c1ccf16836edd97fbba8bad0c89ce1b7f456959",
         "docs/FICTIONAL_TYPED_RISK_MULTIPOSITION_SCALE.json": "d162c19838953fc4952469c9860fe7da781d9d2884dd9dff8b627d7de752034e",
         "docs/FICTIONAL_TYPED_RISK_SCALE.json": "3f600de88b7987ae52dbccb7e63746832842c6b1f81589a2c56be837372ab659",
-        "docs/FICTIONAL_TYPED_WARM_DISK_ADMISSION.md": "c242a4a404487232c1d76ac5d8129492f655a0058251e978d4c4f2fee871cfbf",
+        "docs/FICTIONAL_TYPED_WARM_DISK_5K_SCALE.json": "e0908cf2451c44f9f2eec8704d0bf1259b76d2a62dd4b21737f66a4158d23762",
+        "docs/FICTIONAL_TYPED_WARM_DISK_ADMISSION.md": "4f39a3b9b30bf9ba0c71f7ee7935788495e39c16c5244ddebafdb9256911a57e",
         "monstera/fixture_accounting_book.py": "e015537c2af795923ddee7f59df15edec059fed180f7ea25c3ae7cd3e3328707",
         "monstera/fixture_semantic_checkpoint.py": "cffc6f98fb36eb802e2520c0dc603b225603ecfd7aed700fa9da3c7d545ef107",
         "monstera/reconciliation.py": "b3f73b45f742c2b00e03de7349a3549b14bedd76760ec83c355af931c5074bfe",
@@ -574,7 +575,8 @@
         "monstera/typed_fixture_history_index.py": "58295efded9cefd3783d1448d2ea66af4cc14a265aee51999b2a262790de5c60",
         "monstera/typed_fixture_journal.py": "402084044fea75d41810fe1dcef9dbbb249d87342da09c44c6c223c1b5246389",
         "monstera/typed_fixture_receipt_store.py": "7063e0dfa0657092561c32504b4b4b4071fc4cbe28cb79fa0791130077379c75",
-        "monstera/typed_risk_fixture_ledger.py": "620f2638f4cc9ce1a4934aab4c0495e7f284d904b11e3da68753fea9fd05196c",
+        "monstera/typed_risk_fixture_ledger.py": "396fa94a03bae0359f2105dccf0f9c9df039df5c5c7fc63bba83c59ed0f36b33",
+        "monstera/typed_warm_checkpoint_attestation.py": "6ad2121e97adc9434597808307cb54fec1b4a91f705f8827b81bc8b9a741c571",
         "tests/test_durable_scale_allocation.py": "e4e90438bf21ff10a1383eac00ff34046212a76f8b6a924f41dbb213d5096f5e",
         "tests/test_fixture_accounting_book.py": "02e739e33e397d93de14ba004760e4fb75730013706cf36bdfab5d97dcb09461",
         "tests/test_fixture_semantic_checkpoint.py": "7509179bd7fafa1cd24e9fe36a8dd6ececf4da5c3c514fb7d6cba49e91fa85e6",
@@ -589,14 +591,14 @@
         "tests/test_typed_risk_history_view.py": "cdf3d9868e4556a7dd0ddff46476c3bec3a45e8fea8c91820ce2177889befb20",
         "tests/test_typed_risk_multiposition.py": "7ab34ea08f935a7efc12eaf2a520d98233ae667505b0926ea84c6723498c23cc",
         "tests/test_typed_trader_history_viewer.py": "5250dcc89671916e789caa04f3428c2693f92ac16c1d48c80a19af3169aa18d3",
-        "tests/test_typed_warm_disk_admission.py": "4af751b17a1f677b70650e60b100e04956448a68c9481ddb5737027e927069c9"
+        "tests/test_typed_warm_disk_admission.py": "82af652153d85c6b81e539566e97ed59659d67a45dbf87abf69f0f70681973fc"
       },
       "id": "reconcile",
       "prs": [
         16,
         17
       ],
-      "remaining": "Fictional typed journal and receipt recovery verified at 2M mostly clocks, including major paired backup/restore. Actual typed central-risk admission verified for 1,000 sequential fictional round trips across two registered strategy/horizon pairs and exact independent accounting/replay, including 25 synchronized independent writer races; million-scale changing fills, encrypted backup, installed app, real read-only import and owner controls remain unproved. Additional actual multi-position test: 2,000 completed positions, 5,000 fills, max two overlapping positions and 1,000 partial closes; exact cash attribution and cold replay. Installed portable history projection now verified, but no full native-device or authoritative Ledger acceptance. Explicit typed history session-index proposal verified 5,000 fictional fills via actual installed portable authenticated HTTP: 50 all pages and 30 filtered pages reconciled; multi-million changing-fill cold replay and native Windows owner-device acceptance remain unproved. Earlier exact index package verified 25K changing fictional fills; locked replacement cleanup corrected and exact 5K installed repeat passed. Separate ordinary cold disk-backed semantic verifier proposed; integrated scaling/allocation, persistent checkpoints, million-scale changing-fill and installed use remain unproved. Exact 25K changing-fill disk cold replay matched independent reference and NAV; process-local VmHWM 32,340 KiB versus 93,152 KiB, with slower cold replay. Ordinary non-integrated scope only. Opt-in warm disk mutation and caller-explicit atomic fictional fill batching proposed, with source-exact cold replay and fail-closed recovery; no installed or durable checkpoint adoption.",
+      "remaining": "Fictional typed journal and receipt recovery verified at 2M mostly clocks, including major paired backup/restore. Actual typed central-risk admission verified for 1,000 sequential fictional round trips across two registered strategy/horizon pairs and exact independent accounting/replay, including 25 synchronized independent writer races; million-scale changing fills, encrypted backup, installed app, real read-only import and owner controls remain unproved. Additional actual multi-position test: 2,000 completed positions, 5,000 fills, max two overlapping positions and 1,000 partial closes; exact cash attribution and cold replay. Installed portable history projection now verified, but no full native-device or authoritative Ledger acceptance. Explicit typed history session-index proposal verified 5,000 fictional fills via actual installed portable authenticated HTTP: 50 all pages and 30 filtered pages reconciled; multi-million changing-fill cold replay and native Windows owner-device acceptance remain unproved. Earlier exact index package verified 25K changing fictional fills; locked replacement cleanup corrected and exact 5K installed repeat passed. Separate ordinary cold disk-backed semantic verifier proposed; integrated scaling/allocation, persistent checkpoints, million-scale changing-fill and installed use remain unproved. Exact 25K changing-fill disk cold replay matched independent reference and NAV; process-local VmHWM 32,340 KiB versus 93,152 KiB, with slower cold replay. Ordinary non-integrated scope only. Opt-in warm disk mutation and caller-explicit atomic fictional fill batching proposed, with source-exact cold replay and fail-closed recovery; no installed or durable checkpoint adoption. Exact 5K changing-fill warm disk admission proved with 3,001 atomic append operations and cold parity; independent bounded checkpoint attestation requires full cold verification, not checkpoint restore.",
       "title": "Explicit actual fills, conflicts and immutable corrections"
     },
     {

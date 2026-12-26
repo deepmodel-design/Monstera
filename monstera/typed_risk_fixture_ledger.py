@@ -37,9 +37,12 @@ class TypedRiskFixtureLedger:
                 elif kind=='semantic':
                     if st._disk_state:raise ValueError("full materialization disabled in disk-state mode")
                     out=state_payload(s)
-                elif kind=='semantic_summary':
+                elif kind in ('semantic_summary','checkpoint_attestation'):
                     from .typed_disk_semantic_replay import semantic_summary
                     out=semantic_summary(s)
+                    if kind=='checkpoint_attestation':
+                        from .typed_warm_checkpoint_attestation import bind_summary
+                        out=bind_summary(out,expected)
                 elif kind=='history':out=self._history_locked(s,query)
                 elif kind=='indexed_history':
                     index,scope=query;out=index.page(s,expected,scope)
@@ -58,6 +61,7 @@ class TypedRiskFixtureLedger:
     def snapshot(self):return self._read_view('snapshot')
     def semantic(self):return self._read_view('semantic')
     def semantic_summary(self):return self._read_view('semantic_summary')
+    def checkpoint_attestation(self):return self._read_view('checkpoint_attestation')
     def history_page(self,*,limit=100,symbol=None,strategy=None,horizon=None,cursor=None):
         """Bounded read-only synthetic evidence page. Cursor is bound to an exact
         receipt and query. Scans verified in-memory state; not a million-row
