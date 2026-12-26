@@ -31,7 +31,9 @@ def _prepare(events):
     return rows
 
 class TypedReceiptStore:
-    def __init__(self,journal_path,receipt_path,*,create=False):
+    def __init__(self,journal_path,receipt_path,*,create=False,disk_state=False):
+        if type(disk_state) is not bool:raise ValueError("explicit disk-state mode required")
+        self._disk_state=disk_state
         self.journal_path=_path(journal_path);self._journal=None;self._journal_identity=None
         self.path=Path(receipt_path).absolute()
         if self.path.name!=RECEIPT_NAME or self.path.is_symlink() or any(p.is_symlink() for p in self.path.parents):
@@ -41,7 +43,7 @@ class TypedReceiptStore:
         if create:
             if self.path.exists() or self.journal_path.exists():
                 raise ValueError("refuse to replace existing receipt or journal")
-            with TypedFixtureJournal(self.journal_path,create=True) as j:r=j.receipt()
+            with TypedFixtureJournal(self.journal_path,create=True,disk_state=self._disk_state) as j:r=j.receipt()
             with self.path.open("xb"):pass
             with self._connect() as db:
                 db.executescript(SCHEMA)
@@ -90,7 +92,7 @@ class TypedReceiptStore:
         # SQLite data_version and tail verification still guard every transaction.
         if self._journal is None or self._journal.receipt()!=r:
             self.close();identity=self._file_identity()
-            self._journal=TypedFixtureJournal(self.journal_path,receipt=r);self._journal_identity=identity
+            self._journal=TypedFixtureJournal(self.journal_path,receipt=r,disk_state=self._disk_state);self._journal_identity=identity
         self._assert_same_file()
         return self._journal
 
@@ -161,11 +163,11 @@ class TypedReceiptStore:
                         if dst.execute("PRAGMA integrity_check").fetchone()[0]!="ok":raise ValueError("snapshot integrity failed")
                     finally:src.close();dst.close()
                 self._assert_same_file()
-                with TypedReceiptStore(jp,rp) as copied:
+                with TypedReceiptStore(jp,rp,disk_state=self._disk_state) as copied:
                     with copied._connect() as cdb:
                         actual,p=copied._read(cdb)
                         if actual!=r or p is not None:raise ValueError("snapshot receipt mismatch")
-                    with TypedFixtureJournal(jp,receipt=r) as check:check.verify_full()
+                    with TypedFixtureJournal(jp,receipt=r,disk_state=self._disk_state) as check:check.verify_full()
                 j._db.execute("COMMIT");db.execute("COMMIT")
                 return {"receipt":r,"journal":str(jp),"authority":str(rp)}
             except BaseException:
@@ -173,10 +175,10 @@ class TypedReceiptStore:
                 self.close();raise
 
     @classmethod
-    def restore_snapshot(cls,snapshot,destination,*,expected_receipt):
+    def restore_snapshot(cls,snapshot,destination,*,expected_receipt,disk_state=False):
         """Verify the caller's latest retained receipt, then copy to a new pair."""
         snapshot=Path(snapshot)
-        with cls(snapshot/'journal'/'fictional-typed-journal.sqlite3',snapshot/'authority'/RECEIPT_NAME) as source:
+        with cls(snapshot/'journal'/'fictional-typed-journal.sqlite3',snapshot/'authority'/RECEIPT_NAME,disk_state=disk_state) as source:
             return source.backup(destination,expected_receipt=expected_receipt)
 
     def recover(self,*,expected_receipt):
@@ -186,7 +188,7 @@ class TypedReceiptStore:
             db.execute("BEGIN IMMEDIATE");r,pending=self._read(db)
             if r!=expected:raise ValueError("stale independent receipt")
             if pending is None:raise ValueError("no prepared intent; cannot adopt arbitrary advancement")
-            with TypedFixtureJournal(self.journal_path,receipt=r,recover=True) as j:
+            with TypedFixtureJournal(self.journal_path,receipt=r,recover=True,disk_state=self._disk_state) as j:
                 j._db.execute("BEGIN IMMEDIATE")
                 try:
                     j._check_locked();advanced=j.receipt()

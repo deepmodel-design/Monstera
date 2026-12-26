@@ -34,7 +34,12 @@ class TypedRiskFixtureLedger:
                 elif kind=='snapshot':out=copy.deepcopy(s.snapshot())
                 elif kind=='batch':out=(copy.deepcopy(s.snapshot()),s.at,s.crisis,any(i.ref in s.intents for i in intents))
                 elif kind=='fill':out=(s.imports.get(fill.ref)==fill or digest(fill) in s.exceptions or digest(fill) in s.review_refs)
-                elif kind=='semantic':out=state_payload(s)
+                elif kind=='semantic':
+                    if st._disk_state:raise ValueError("full materialization disabled in disk-state mode")
+                    out=state_payload(s)
+                elif kind=='semantic_summary':
+                    from .typed_disk_semantic_replay import semantic_summary
+                    out=semantic_summary(s)
                 elif kind=='history':out=self._history_locked(s,query)
                 elif kind=='indexed_history':
                     index,scope=query;out=index.page(s,expected,scope)
@@ -52,6 +57,7 @@ class TypedRiskFixtureLedger:
         self._append("fixture_open",{"mode":MODE,"opening":opening,"at":at})
     def snapshot(self):return self._read_view('snapshot')
     def semantic(self):return self._read_view('semantic')
+    def semantic_summary(self):return self._read_view('semantic_summary')
     def history_page(self,*,limit=100,symbol=None,strategy=None,horizon=None,cursor=None):
         """Bounded read-only synthetic evidence page. Cursor is bound to an exact
         receipt and query. Scans verified in-memory state; not a million-row
@@ -108,10 +114,37 @@ class TypedRiskFixtureLedger:
             last=picked[limit-1][0];next_cursor={"binding":binding,"at":last[0],"ref":last[1]}
         return {"mode":"FICTIONAL_TYPED_HISTORY","receipt":dict(self._receipt),"filters":filters,"total":total,"rows":rows,"next_cursor":next_cursor}
 
-    def batch(self,registry,obs,now,intents,prices,review=None):
+    def _build_batch(self,registry,obs,now,intents,prices,review):
         snapshot,at,crisis,dupe=self._read_view('batch',intents=intents)
-        payload,actions=build_fixture_batch(snapshot,at,crisis,dupe,registry,obs,now,intents,prices,review)
+        return build_fixture_batch(snapshot,at,crisis,dupe,registry,obs,now,intents,prices,review)
+    def batch(self,registry,obs,now,intents,prices,review=None):
+        payload,actions=self._build_batch(registry,obs,now,intents,prices,review)
         self._append('fixture_batch',payload)
+        return actions
+    def preview_batch(self,registry,obs,now,intents,prices,review=None):
+        # Explicit read-only proposal. The later append recomputes risk admission
+        # from the exact bound receipt; no caller-supplied source is trusted.
+        _,actions=self._build_batch(registry,obs,now,intents,prices,review)
+        return self.receipt(),actions
+    def admit_with_explicit_fills(self,registry,obs,now,intents,prices,fills,*,expected_receipt,review=None):
+        """Atomic admission plus caller-supplied typed fictional fill evidence.
+        No fill is assumed, synthesized or promised by admission. The caller's
+        preview receipt and reference actions must match the recomputed batch.
+        Ordinary reconciliation matching/exception rules remain unchanged.
+        """
+        if _receipt(expected_receipt)!=self._receipt:raise ValueError("stale preview receipt")
+        if type(fills) not in (list,tuple) or not 1<=len(fills)<=32:
+            raise ValueError("one to 32 explicit typed fictional fill records required")
+        payload,actions=self._build_batch(registry,obs,now,intents,prices,review)
+        refs={a.ref for a in actions};seen=set();events=[('fixture_batch',payload)]
+        for pair in fills:
+            if type(pair) not in (list,tuple) or len(pair)!=2:raise ValueError("fill and recorded import time required")
+            f,recorded=pair
+            if type(f) is not Fill or f.action_ref not in refs or f.ref in seen:
+                raise ValueError("explicit fill must refer to this recomputed action, with distinct identity")
+            seen.add(f.ref)
+            events.append(('fixture_import',{'at':recorded,'fill':f}))
+        self._receipt=self._store.append(events,expected_receipt=self._receipt)
         return actions
     def import_fill(self,f,now):
         if type(f) is not Fill:raise ValueError("typed fictional import only")

@@ -14,6 +14,7 @@ on:
       - proposal/typed-risk-history-index
       - proposal/typed-risk-history-index-guard
       - proposal/typed-disk-semantic-replay
+      - proposal/typed-warm-disk-admission
 permissions:
   contents: read
 concurrency:

@@ -83,8 +83,9 @@ def _verified_replay(db,receipt,state,*,recover=False):
 
 
 class TypedFixtureJournal:
-    def __init__(self,path,*,create=False,receipt=None,recover=False):
-        self.path=_path(path);self._db=None;self._state=None
+    def __init__(self,path,*,create=False,receipt=None,recover=False,disk_state=False):
+        if type(disk_state) is not bool:raise ValueError('explicit disk-state mode required')
+        self.path=_path(path);self._db=None;self._state=None;self._disk_state=disk_state
         if create:
             if receipt is not None or recover:raise ValueError('create starts an empty journal')
             with self.path.open('xb'):pass
@@ -103,16 +104,32 @@ class TypedFixtureJournal:
             except BaseException:self._db.execute('ROLLBACK');raise
         except BaseException:self.close();raise
 
+    def _discard_state(self):
+        old=self._state;self._state=None
+        if old is not None and self._disk_state:old.close()
     def close(self):
-        if self._db is not None:self._db.close();self._db=None;self._state=None
+        try:self._discard_state()
+        finally:
+            if self._db is not None:self._db.close();self._db=None
     def __enter__(self):return self
     def __exit__(self,*args):self.close()
     def _version(self):return self._db.execute('PRAGMA data_version').fetchone()[0]
     def receipt(self):return dict(self._current)
 
     def _verify_locked(self,receipt,*,recover=False):
-        state=State();state.enable_internal_action_index()
-        self._current=_verified_replay(self._db,receipt,state,recover=recover);self._state=state;self._dv=self._version()
+        self._discard_state()
+        if self._disk_state:
+            from .typed_disk_semantic_replay import DiskState
+            state=DiskState()
+        else:
+            state=State();state.enable_internal_action_index()
+        try:
+            current=_verified_replay(self._db,receipt,state,recover=recover)
+            self._dv=self._version()
+        except BaseException:
+            if self._disk_state:state.close()
+            raise
+        self._current=current;self._state=state
 
     def _check_locked(self):
         if self._state is None or self._version()!=self._dv:self._verify_locked(self._current)
@@ -144,11 +161,12 @@ class TypedFixtureJournal:
             return self.receipt()
         except BaseException:
             if self._db.in_transaction:self._db.execute('ROLLBACK')
-            self._state=None # never reuse a mutated rejected semantic state
+            self._discard_state() # never reuse a mutated rejected semantic state
             raise
 
     def state(self):
         """Return a detached canonical semantic snapshot, not mutable internal State."""
+        if self._disk_state:raise ValueError("full materialization disabled in disk-state mode")
         self._db.execute('BEGIN IMMEDIATE')
         try:
             self._check_locked();r=state_payload(self._state);self._db.execute('COMMIT');return r
@@ -157,4 +175,4 @@ class TypedFixtureJournal:
     def verify_full(self):
         self._db.execute('BEGIN IMMEDIATE')
         try:self._verify_locked(self._current);self._db.execute('COMMIT');return self.receipt()
-        except BaseException:self._db.execute('ROLLBACK');self._state=None;raise
+        except BaseException:self._db.execute('ROLLBACK');self._discard_state();raise
