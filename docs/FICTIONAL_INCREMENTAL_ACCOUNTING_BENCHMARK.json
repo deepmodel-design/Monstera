@@ -1,0 +1,12 @@
+{
+  "scope": "one-account typed incremental arithmetic; no persistence, no actual source authorization, no strategy performance",
+  "completed_dummy_round_trips": 1000000,
+  "typed_legs": 2000000,
+  "opening": "1000000",
+  "ending": "820000.00",
+  "fees": "180000.00",
+  "realized": "-180000.00",
+  "elapsed_s": 50.599,
+  "peak_rss_kib": 17024,
+  "independent_arithmetic_check": "PASS"
+}

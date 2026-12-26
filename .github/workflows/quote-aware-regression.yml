@@ -5,6 +5,7 @@ on:
       - proposal/quote-aware-fictional-exits
       - proposal/verified-ledger-history-index
       - proposal/segmented-fictional-journal
+      - proposal/semantic-fixture-checkpoint
 permissions:
   contents: read
 concurrency:
