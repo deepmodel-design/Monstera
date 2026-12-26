@@ -550,7 +550,8 @@
         "docs/FICTIONAL_INCREMENTAL_ACCOUNTING.md": "4daf53ff000670edd38b80a4adfd2d59ba561da7e9363dee825b822ec0fb0ef3",
         "docs/FICTIONAL_INCREMENTAL_ACCOUNTING_BENCHMARK.json": "362303f6d649d10d3c25c98057c50ecd6230ecbd828ec4839e60fe495f5f4ad6",
         "docs/FICTIONAL_RISK_ADMITTED_SMOKE.json": "6e723fef6c3c37f3aa986055f3c88d8a1826d8b1a869d1dfc544b53efc238a60",
-        "docs/FICTIONAL_TYPED_DISK_SEMANTIC_REPLAY.md": "b84edbdf43155ffbcd0cef414ad105ff1d2752dc25ff40d549a7df29d1af48f0",
+        "docs/FICTIONAL_TYPED_DISK_SEMANTIC_25K_SCALE.json": "c12de9a65e49ae6384e15e3a4074790e839b9714bdc91a66a69c03633867a892",
+        "docs/FICTIONAL_TYPED_DISK_SEMANTIC_REPLAY.md": "7a9f45da99a206ec1d1c635c63a159c63f0275ac80f987b545f90ca0d9615cf6",
         "docs/FICTIONAL_TYPED_HISTORY_INDEX_25K_SCALE.json": "097dc9934a970879d40b06c981ada63c07eecf42306c31d2754da603139fc728",
         "docs/FICTIONAL_TYPED_HISTORY_INDEX_GUARD_SCALE.json": "e1202a84791c746ff66545627fa24cb36efdf9768ee56d43cc1e55370646d59b",
         "docs/FICTIONAL_TYPED_HISTORY_INDEX_SCALE.json": "a7f062e7eb030850e4ce9465873ae8da61326550a81dc7357354a5fbdffae7cd",
@@ -568,7 +569,7 @@
         "monstera/fixture_semantic_checkpoint.py": "cffc6f98fb36eb802e2520c0dc603b225603ecfd7aed700fa9da3c7d545ef107",
         "monstera/reconciliation.py": "b3f73b45f742c2b00e03de7349a3549b14bedd76760ec83c355af931c5074bfe",
         "monstera/scale_book.py": "a777ea4a91655a617f5968f8480eb99ca3a742d7d5ca1786e7a6339b33e6c7da",
-        "monstera/typed_disk_semantic_replay.py": "231eec76e42d16db23abb916c5e9fd9b8d320143734ce5ad4946e141c8b918d3",
+        "monstera/typed_disk_semantic_replay.py": "af5a5e188cec31e02c11fc9c553358494fca33fd5de7002b4e55a69180805b42",
         "monstera/typed_fixture_history_index.py": "58295efded9cefd3783d1448d2ea66af4cc14a265aee51999b2a262790de5c60",
         "monstera/typed_fixture_journal.py": "128f1b9e987f14cb6b154465042e854a96906db5213292631abcaf8ad4189f18",
         "monstera/typed_fixture_receipt_store.py": "3253072aeea50b7d25d1fa315829004230fc2c4c6f1f1b8d096599e3a69d764d",
@@ -578,7 +579,7 @@
         "tests/test_fixture_semantic_checkpoint.py": "7509179bd7fafa1cd24e9fe36a8dd6ececf4da5c3c514fb7d6cba49e91fa85e6",
         "tests/test_quote_aware_reduction.py": "b0bb7a329b660918431d902294ef0be36567acc3d692213195a8a2e665a9f6af",
         "tests/test_reconciliation.py": "a3c4f8acb4aa13468c3ad0d6f787a060cb566074c5c7fcd0858d690ae1ddeb52",
-        "tests/test_typed_disk_semantic_replay.py": "406913d667609e7ee42b1f0cfb213c9cccd4e7c5d1050697d284ff94a28039eb",
+        "tests/test_typed_disk_semantic_replay.py": "e9df3128896ee9a7e09e44fda5591fb9ecd510801caa4deb062ca96d8f3b956d",
         "tests/test_typed_fixture_history_index.py": "2eb96dc44b99ec450d4de9f3a958b2d2fc0a05e4f64f05585a1d7e12e57ecc8e",
         "tests/test_typed_fixture_journal.py": "ce78508d7cfa17621f2308b46abce927e5d001fa6c5d45b2f05992e1105a4108",
         "tests/test_typed_fixture_receipt_store.py": "e9fe8f724737c47ef4b3d7a34ad8748c4c0625f67c4bf7f43b44001cabd9b71c",
@@ -593,7 +594,7 @@
         16,
         17
       ],
-      "remaining": "Fictional typed journal and receipt recovery verified at 2M mostly clocks, including major paired backup/restore. Actual typed central-risk admission verified for 1,000 sequential fictional round trips across two registered strategy/horizon pairs and exact independent accounting/replay, including 25 synchronized independent writer races; million-scale changing fills, encrypted backup, installed app, real read-only import and owner controls remain unproved. Additional actual multi-position test: 2,000 completed positions, 5,000 fills, max two overlapping positions and 1,000 partial closes; exact cash attribution and cold replay. Installed portable history projection now verified, but no full native-device or authoritative Ledger acceptance. Explicit typed history session-index proposal verified 5,000 fictional fills via actual installed portable authenticated HTTP: 50 all pages and 30 filtered pages reconciled; multi-million changing-fill cold replay and native Windows owner-device acceptance remain unproved. Earlier exact index package verified 25K changing fictional fills; locked replacement cleanup corrected and exact 5K installed repeat passed. Separate ordinary cold disk-backed semantic verifier proposed; integrated scaling/allocation, persistent checkpoints, million-scale changing-fill and installed use remain unproved.",
+      "remaining": "Fictional typed journal and receipt recovery verified at 2M mostly clocks, including major paired backup/restore. Actual typed central-risk admission verified for 1,000 sequential fictional round trips across two registered strategy/horizon pairs and exact independent accounting/replay, including 25 synchronized independent writer races; million-scale changing fills, encrypted backup, installed app, real read-only import and owner controls remain unproved. Additional actual multi-position test: 2,000 completed positions, 5,000 fills, max two overlapping positions and 1,000 partial closes; exact cash attribution and cold replay. Installed portable history projection now verified, but no full native-device or authoritative Ledger acceptance. Explicit typed history session-index proposal verified 5,000 fictional fills via actual installed portable authenticated HTTP: 50 all pages and 30 filtered pages reconciled; multi-million changing-fill cold replay and native Windows owner-device acceptance remain unproved. Earlier exact index package verified 25K changing fictional fills; locked replacement cleanup corrected and exact 5K installed repeat passed. Separate ordinary cold disk-backed semantic verifier proposed; integrated scaling/allocation, persistent checkpoints, million-scale changing-fill and installed use remain unproved. Exact 25K changing-fill disk cold replay matched independent reference and NAV; process-local VmHWM 32,340 KiB versus 93,152 KiB, with slower cold replay. Ordinary non-integrated scope only.",
       "title": "Explicit actual fills, conflicts and immutable corrections"
     },
     {

@@ -28,6 +28,14 @@ class DiskReplayTests(unittest.TestCase):
         self.l.void(f.ref,'FIXTURE_VOID','FIXTURE_MANUAL_CORRECTION',107)
         self.l.advance_clock(150)
         events=[(k,p) for _,k,p,_ in self.l.inspect()[0]]
+        ref=State();ref.enable_internal_action_index();disk=DiskState()
+        try:
+            for kind,payload in events:
+                ref.apply(kind,payload);disk.apply(kind,payload)
+                self.assertEqual(semantic_summary(disk),semantic_summary(ref))
+                self.assertEqual(disk.open_actions(),ref.open_actions())
+                self.assertEqual({k:disk.used(k) for k in ref.actions},{k:ref.used(k) for k in ref.actions})
+        finally:disk.close()
         auth=self.root/'authority';auth.mkdir()
         with TypedReceiptStore(self.root/NAME,auth/RECEIPT_NAME,create=True) as st:
             r=st.append(events,expected_receipt=st.receipt())
@@ -78,10 +86,33 @@ class DiskReplayTests(unittest.TestCase):
                 self.assertEqual({k:got[k] for k in want},want)
                 self.assertEqual(got['snapshot']['nav'],'99961.00')
                 self.assertEqual(got['counts']['applied'],60)
+                self.assertTrue(got["scratch"]["temp_store_file_requested"])
+                self.assertEqual(got["scratch"]["cache_size_kib"],8192)
+                self.assertGreater(got["scratch"]["allocated_page_bytes"],0)
+                with patch("monstera.typed_disk_semantic_replay.MAX_ACTIVE",1):
+                    with self.assertRaisesRegex(RuntimeError,"open action capacity"):verify_disk_replay(st,expected_receipt=r)
                 self.assertEqual(before,(p.joinpath(NAME).read_bytes(),a.joinpath(RECEIPT_NAME).read_bytes()))
                 with sqlite3.connect(p/NAME) as db:
                     db.execute("DROP TRIGGER events_no_update")
                 with self.assertRaisesRegex(ValueError,'append guards'):verify_disk_replay(st,expected_receipt=r)
+    def test_advanced_journal_and_changed_body_are_not_adopted(self):
+        auth=self.root/'authority';auth.mkdir()
+        with TypedReceiptStore(self.root/NAME,auth/RECEIPT_NAME,create=True) as st:
+            r=st.append([('fixture_open',{'mode':'FICTIONAL_RECONCILIATION','opening':'1000','at':0})],expected_receipt=st.receipt())
+            with TypedFixtureJournal(self.root/NAME,receipt=r) as j:
+                advanced=j.append_many([('fixture_clock',{'at':10})],expected_receipt=r)
+            with self.assertRaisesRegex(ValueError,'advanced'):verify_disk_replay(st,expected_receipt=r)
+            # A stale authority cannot adopt a valid but unexpectedly advanced journal.
+            self.assertEqual(st.receipt(),r)
+            with sqlite3.connect(auth/RECEIPT_NAME) as db:
+                db.execute("UPDATE receipt SET value=?",(json.dumps(advanced),))
+            self.assertEqual(verify_disk_replay(st,expected_receipt=advanced)["at"],10)
+            with sqlite3.connect(self.root/NAME) as db:
+                trigger=db.execute("SELECT sql FROM sqlite_master WHERE name='events_no_update'").fetchone()[0]
+                db.execute("DROP TRIGGER events_no_update")
+                db.execute("UPDATE events SET body=? WHERE seq=2",('{"at":11}',))
+                db.execute(trigger)
+            with self.assertRaisesRegex(ValueError,'chain invalid'):verify_disk_replay(st,expected_receipt=advanced)
     def test_unsupported_integration_fails_closed(self):
         st=DiskState()
         try:

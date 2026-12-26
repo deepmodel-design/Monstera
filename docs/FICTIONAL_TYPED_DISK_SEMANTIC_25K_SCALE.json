@@ -1,0 +1,119 @@
+{
+  "cycles": 5000,
+  "confirmed_fills": 25000,
+  "actual_event_records": 40001,
+  "journal_bytes": 105918464,
+  "warm_generation_seconds": 561.382,
+  "independently_recomputed_nav": "83750.00",
+  "exact_semantic_parity": true,
+  "reference": {
+    "semantic_sha256": "7dcb54f09693b03a7508c03104d6315e8ebd7e85d6518d9bbc38d2fbad8a3d8d",
+    "snapshot": {
+      "attribution": {
+        "FIXTURE_A:v1:swing": {
+          "fees": "750.00",
+          "realized": "-750.00"
+        },
+        "FIXTURE_B:v1:intraday": {
+          "fees": "500.00",
+          "realized": "-15500.00"
+        }
+      },
+      "cash": "83750.00",
+      "fees": "1250.00",
+      "holdings": [],
+      "nav": "83750.00",
+      "pool": {
+        "cash": "83750.00",
+        "lots": [],
+        "peak_nav": "100001.85"
+      },
+      "realized": "-16250.00",
+      "unrealized": "0"
+    },
+    "receipt": {
+      "mode": "FICTIONAL_TYPED_JOURNAL_V1",
+      "identity": "dcbd3126-b4c3-498b-ab36-3560e2c0f9eb",
+      "count": 40001,
+      "head": "65058c0f066be49d1f3a9020ecb4c83a6c86a2b2162b56837f536c3c276e1262"
+    },
+    "counts": {
+      "actions": 25000,
+      "applied": 25000,
+      "dispositions": 0,
+      "exceptions": 0,
+      "imports": 25000,
+      "intents": 25000,
+      "review_refs": 0,
+      "sources": 15000,
+      "voided": 0
+    },
+    "cold_seconds": 12.9,
+    "cpu_seconds": 12.859,
+    "process_vmhwm_kib": 93152,
+    "peak_rss_kib": 93152
+  },
+  "disk": {
+    "semantic_sha256": "7dcb54f09693b03a7508c03104d6315e8ebd7e85d6518d9bbc38d2fbad8a3d8d",
+    "snapshot": {
+      "attribution": {
+        "FIXTURE_A:v1:swing": {
+          "fees": "750.00",
+          "realized": "-750.00"
+        },
+        "FIXTURE_B:v1:intraday": {
+          "fees": "500.00",
+          "realized": "-15500.00"
+        }
+      },
+      "cash": "83750.00",
+      "fees": "1250.00",
+      "holdings": [],
+      "nav": "83750.00",
+      "pool": {
+        "cash": "83750.00",
+        "lots": [],
+        "peak_nav": "100001.85"
+      },
+      "realized": "-16250.00",
+      "unrealized": "0"
+    },
+    "receipt": {
+      "mode": "FICTIONAL_TYPED_JOURNAL_V1",
+      "identity": "dcbd3126-b4c3-498b-ab36-3560e2c0f9eb",
+      "count": 40001,
+      "head": "65058c0f066be49d1f3a9020ecb4c83a6c86a2b2162b56837f536c3c276e1262"
+    },
+    "scratch": {
+      "allocated_page_bytes": 39542784,
+      "cache_size_kib": 8192,
+      "temp_store_file_requested": true
+    },
+    "counts": {
+      "actions": 25000,
+      "applied": 25000,
+      "dispositions": 0,
+      "exceptions": 0,
+      "imports": 25000,
+      "intents": 25000,
+      "review_refs": 0,
+      "sources": 15000,
+      "voided": 0
+    },
+    "cold_seconds": 22.302,
+    "cpu_seconds": 22.261,
+    "process_vmhwm_kib": 32340,
+    "peak_rss_kib": 92016
+  },
+  "limitations": "ordinary non-integrated fictional semantic replay; active cap 1000; no installed or production path; no checkpoint trust shortcut",
+  "source_file_sha256": {
+    "monstera/typed_disk_semantic_replay.py": "af5a5e188cec31e02c11fc9c553358494fca33fd5de7002b4e55a69180805b42",
+    "monstera/typed_fixture_journal.py": "128f1b9e987f14cb6b154465042e854a96906db5213292631abcaf8ad4189f18",
+    "monstera/reconciliation.py": "b3f73b45f742c2b00e03de7349a3549b14bedd76760ec83c355af931c5074bfe",
+    "monstera/fixture_accounting_book.py": "e015537c2af795923ddee7f59df15edec059fed180f7ea25c3ae7cd3e3328707",
+    "benchmarks/typed_disk_semantic_replay_scale.py": "1b855b6e6a6b3b8776cf24685a98c325e17a0d59cacbfed07897b89d4a3b19bf"
+  },
+  "measurement_note": "Linux process-local VmHWM is the comparable memory measure; resource.getrusage peak can retain inherited pre-exec high-water mark. Scratch allocation is page_count*page_size, not a measured physical disk-write total. Wall time is one shared-host run.",
+  "process_vmhwm_reduction_percent": 65.28,
+  "scope_note": "Each cycle has two overlapping positions, one partial close and three genuine central-risk batches; both isolated cold verifiers processed the exact independently retained receipt; no actual data/orders."
+}

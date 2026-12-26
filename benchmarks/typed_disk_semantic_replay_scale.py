@@ -12,15 +12,19 @@ from monstera.typed_risk_fixture_ledger import TypedRiskFixtureLedger
 from monstera.typed_disk_semantic_replay import verify_disk_replay,semantic_summary
 
 def cold(p,mode):
-    p=Path(p);r=json.loads((p/'independent.json').read_text());t=time.monotonic()
+    p=Path(p);r=json.loads((p/'independent.json').read_text());t=time.monotonic();cpu=time.process_time()
     if mode=='disk':
         with TypedReceiptStore(p/NAME,p/'authority'/RECEIPT_NAME) as st:
             result=verify_disk_replay(st,expected_receipt=r)
     else:
         with TypedFixtureJournal(p/NAME,receipt=r) as j:
             result={'receipt':j.receipt(),**semantic_summary(j._state)}
+    # Linux process-local VmHWM avoids inherited pre-exec rusage ambiguity.
+    status=Path('/proc/self/status')
+    hwm=int(next(x.split()[1] for x in status.read_text().splitlines() if x.startswith('VmHWM:'))) if status.is_file() else None
     return {'semantic_sha256':result['semantic_sha256'],'snapshot':result['snapshot'],'receipt':result['receipt'],
-            'counts':result['counts'],'cold_seconds':round(time.monotonic()-t,3),'peak_rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}
+            **({'scratch':result['scratch']} if 'scratch' in result else {}),
+            'counts':result['counts'],'cold_seconds':round(time.monotonic()-t,3),'cpu_seconds':round(time.process_time()-cpu,3),'process_vmhwm_kib':hwm,'peak_rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}
 
 def bench(p,n):
     p=Path(p);a=p/'authority';a.mkdir();reg=ProfileRegistry(p/'profiles')

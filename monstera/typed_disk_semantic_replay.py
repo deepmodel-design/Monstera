@@ -167,6 +167,11 @@ def verify_disk_replay(store,*,expected_receipt):
                 current=_verified_replay(journal,r,state)
                 if current!=expected:raise ValueError("journal receipt mismatch")
                 result={"mode":MODE,"receipt":current,**semantic_summary(state)}
+                page_count=state.db.execute("PRAGMA page_count").fetchone()[0]
+                page_size=state.db.execute("PRAGMA page_size").fetchone()[0]
+                result["scratch"]={"allocated_page_bytes":page_count*page_size,
+                    "cache_size_kib":-state.db.execute("PRAGMA cache_size").fetchone()[0],
+                    "temp_store_file_requested":state.db.execute("PRAGMA temp_store").fetchone()[0]==1}
                 if signatures!=(_file_signature(jp),_file_signature(rp)):
                     raise ValueError("source files changed during verification")
                 journal.execute("COMMIT");authority.execute("COMMIT")

@@ -59,3 +59,32 @@ The benchmark verifies independently computed cash/NAV, exact source count and
 head, collection counts, final snapshot and semantic digest. Reference and disk
 cold runs occur in separate processes. Resource measurements are process RSS
 observations, not proof of a fixed physical-memory bound.
+
+
+### Observed 25,000 changing fills (26 December 2026)
+
+The full reference-versus-disk run completed 5,000 mixed cycles, 25,000 confirmed
+fills, 40,001 typed events, 15,000 admission batches, and 5,000 partial closes.
+Independent cash/NAV arithmetic, exact source receipt and head, collection counts,
+accounting snapshot and streaming semantic SHA-256 all matched. See the linked
+`FICTIONAL_TYPED_DISK_SEMANTIC_25K_SCALE.json` for reproducible evidence and code
+hashes.
+
+| Cold metric | Reference | Disk |
+|---|---:|---:|
+| Linux process-local VmHWM | 93,152 KiB | 32,340 KiB |
+| Wall seconds | 12.900 | 22.302 |
+| Scratch allocated page bytes | n/a | 39,542,784 |
+
+The local Linux process high-water memory was 65.28% lower. Cold wall latency
+was 72.88% higher. The recorded rusage maximum includes possible inherited
+pre-exec high-water memory and is not the basis of the process-local comparison.
+The 105,918,464-byte source journal was replayed fully, not replaced by clocks or
+a precomputed checkpoint. This is one shared-host result, not an SLA or a claim
+of fixed memory use for arbitrary inputs.
+
+Next steps: move actual warm mutation/reconciliation into disk-backed
+transactional state; integrate and test scaling/allocation history, then
+verify a persistent checkpoint design against independent receipts and exact
+source suffixes. Only after that, exercise million-scale changing fills using
+the actual installed viewer and native owner-device acceptance.
