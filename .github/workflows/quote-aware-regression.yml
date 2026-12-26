@@ -1,0 +1,39 @@
+name: Fictional quote-aware exit regression
+on:
+  push:
+    branches:
+      - proposal/quote-aware-fictional-exits
+permissions:
+  contents: read
+concurrency:
+  group: quote-aware-regression-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  full-fictional-regression:
+    if: github.repository == 'deepmodel-design/Monstera' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      GIT_TERMINAL_PROMPT: '0'
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Exact public checkout
+        run: |
+          set -eu
+          git init .
+          git fetch --depth 1 https://github.com/deepmodel-design/Monstera.git "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD
+          git rev-parse 'HEAD^{tree}'
+          python3 --version
+      - name: Full offline regression on exact source
+        run: |
+          set -eu
+          python3 -c 'import cryptography; print("cryptography", cryptography.__version__)'
+          PYTHONPATH=. python3 -m unittest discover -s tests -v
+      - name: Static requirements audit
+        run: |
+          set -eu
+          PYTHONPATH=. python3 -m monstera.requirements_audit

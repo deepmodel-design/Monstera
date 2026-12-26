@@ -1,5 +1,5 @@
 {
-  "amendment": "Cumulative exact Lab native fixture reviewed head plus actual independent native Trader fixture and installed ten-tab HTTP coexistence evidence. Earlier manifests preserved. No actual signed release, user-device or production readiness.",
+  "amendment": "Cumulative exact Lab native fixture reviewed head plus actual independent native Trader fixture and installed ten-tab HTTP coexistence evidence. Earlier manifests preserved. No actual signed release, user-device or production readiness. Proposed quote-aware fictional exit remediation updates only affected evidence hashes and adds exact regression tests; no approval or production claim.",
   "common": {
     "docs/CLOUD_AI_DATA_COSTS.md": "ebb3238025fb7532907e0678eef2825227d1da7515c16aa19111dab8493cc7c1",
     "docs/FORECAST_BOUNDARY.md": "151a8dd9cde682026e44c12b8fae248af591e8c0b63c31aa6a0f36011d001039",
@@ -491,9 +491,10 @@
         "trader-risk-fixture"
       ],
       "evidence": {
-        "monstera/central_risk.py": "7034a46acf51fab7cf2f52f588c22ffcedef055fc720141b2b9cd539ef1f79cc",
+        "monstera/central_risk.py": "f8a23b8c4bf805adc7c3288cb12f08fc59541dfc37441972ad13a48c28257026",
         "monstera/trader_risk.py": "a9794b1936360c514a8028291b50e8d67d8c6c196e326897353fc2ddbd71bdb6",
         "tests/test_central_risk.py": "40912c8a8944fe0bca0ad8521065c0d75d44a4c1d76ee8a1a2c453d4b06e5e82",
+        "tests/test_quote_aware_reduction.py": "b0bb7a329b660918431d902294ef0be36567acc3d692213195a8a2e665a9f6af",
         "tests/test_trader_risk.py": "5dcf29505cf1a9861fdcf87b3836e5793f6a846bc3dbf8a451e90aabd313d528"
       },
       "id": "traderprofile",
@@ -509,13 +510,14 @@
         "integrated-fixture"
       ],
       "evidence": {
-        "monstera/allocation.py": "4c4c756f363fe1afecfe7ce572cfddf19378778462e754c560b471b018587e21",
-        "monstera/central_risk.py": "7034a46acf51fab7cf2f52f588c22ffcedef055fc720141b2b9cd539ef1f79cc",
+        "monstera/allocation.py": "171aae35322ff539edc661dcf2dec634789b286cedcf98576da53b2a5059dec6",
+        "monstera/central_risk.py": "f8a23b8c4bf805adc7c3288cb12f08fc59541dfc37441972ad13a48c28257026",
         "monstera/scale_book.py": "a777ea4a91655a617f5968f8480eb99ca3a742d7d5ca1786e7a6339b33e6c7da",
         "monstera/scaling.py": "170a13ee1692ac03428d6fb0c87bf2b579cafc14480a6258422d7c141620f385",
         "tests/test_allocation_scaling.py": "03671c8d1b66b2e85ee8817e423bd65f75eb0a92ddeea42e22972ef42beb382d",
         "tests/test_central_risk.py": "40912c8a8944fe0bca0ad8521065c0d75d44a4c1d76ee8a1a2c453d4b06e5e82",
-        "tests/test_durable_scale_allocation.py": "e4e90438bf21ff10a1383eac00ff34046212a76f8b6a924f41dbb213d5096f5e"
+        "tests/test_durable_scale_allocation.py": "e4e90438bf21ff10a1383eac00ff34046212a76f8b6a924f41dbb213d5096f5e",
+        "tests/test_quote_aware_reduction.py": "b0bb7a329b660918431d902294ef0be36567acc3d692213195a8a2e665a9f6af"
       },
       "id": "allocation",
       "prs": [
@@ -533,9 +535,10 @@
         "integrated-fixture"
       ],
       "evidence": {
-        "monstera/reconciliation.py": "f173f34e828914ced742ef69ef60d375a18be1d02db9ee0e0aca59ea14f4ca8a",
+        "monstera/reconciliation.py": "d4a338dd0785aee2d3b48b43f041f26c422b3b8dcc0bdf6982e1d371b3cfce0f",
         "monstera/scale_book.py": "a777ea4a91655a617f5968f8480eb99ca3a742d7d5ca1786e7a6339b33e6c7da",
         "tests/test_durable_scale_allocation.py": "e4e90438bf21ff10a1383eac00ff34046212a76f8b6a924f41dbb213d5096f5e",
+        "tests/test_quote_aware_reduction.py": "b0bb7a329b660918431d902294ef0be36567acc3d692213195a8a2e665a9f6af",
         "tests/test_reconciliation.py": "a3c4f8acb4aa13468c3ad0d6f787a060cb566074c5c7fcd0858d690ae1ddeb52"
       },
       "id": "reconcile",
@@ -554,7 +557,7 @@
       ],
       "evidence": {
         "docs/GOVERNED_FIXTURE_RECOVERY.md": "6d445ab7f724801a214e84e34b422e5beafe6a50c172e00a1a5b6bcf0c0694bb",
-        "monstera/fixture_backup.py": "df6f7a5e90b8eab4b82d083c4ab97ce6a2d5d0e6c69a462980b3ff3eb92c84f8",
+        "monstera/fixture_backup.py": "70fee5b2c24d78f67154a8e061393d933902f8590b0f47bdacbabb11f1c6dbe8",
         "monstera/governed_backup.py": "dd4109042629a6ce56f46d10009b3dd9396eb134a66579344c1f9b844905157e",
         "monstera/journal.py": "b85ffa4436341b6ab94424210d3c8b8805cc6f398220f3ab28f53ac8cf165429",
         "monstera/terminal.py": "860d63c24d7f3a469a8c2b26c1db42fd7e7b9a04bcd9c14a146f805a957826b1",
@@ -562,6 +565,7 @@
         "tests/test_fixture_backup.py": "ac5cde548da0fc383aa435367fd98e7bca49d37019e56f40ad4e3264e9ccd7ad",
         "tests/test_governed_backup.py": "8906671273af4f6eaf36423208ff9db3b69d7421c645ee1a2aa5ae444a06dcb1",
         "tests/test_journal_open_guard.py": "508eb02d9fdbc7f8f46b1c32bcb72822eb3dedda10eb3539c8de8fe090401919",
+        "tests/test_quote_aware_reduction.py": "b0bb7a329b660918431d902294ef0be36567acc3d692213195a8a2e665a9f6af",
         "tests/test_terminal.py": "0589736d4120ea05b4f5169061005bb630ecffbe31c1c281d0698a963c11c3ee"
       },
       "id": "backup",

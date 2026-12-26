@@ -62,7 +62,7 @@ def weights(policy,candidates):
     return out
 
 
-def allocation(registry,pool,obs,now,previous,candidates,reductions,policy,policy_sha256,*,review=None):
+def allocation(registry,pool,obs,now,previous,candidates,reductions,policy,policy_sha256,*,review=None,reduction_capacity=None):
     """Deterministic weighted caps then bounded proportional shrink, central veto last.
     No redistribution, no sell funding, no assumed fills. Costs conservatively
     reserve gross fictional fees; allocations are candidate comparisons only.
@@ -77,7 +77,7 @@ def allocation(registry,pool,obs,now,previous,candidates,reductions,policy,polic
     # No additional same-version same-symbol candidate can game the weights.
     keys=[(c.intent.strategy,c.intent.version,c.intent.horizon,c.intent.symbol) for c in candidates]
     if len(set(keys))!=len(keys): raise ValueError("duplicate sleeve/symbol candidate")
-    initial=evaluate(registry,pool,obs,now,previous,full,review=review)
+    initial=evaluate(registry,pool,obs,now,previous,full,review=review,reduction_capacity=reduction_capacity)
     initial_reject={r["ref"]:r["reasons"] for r in initial["rejections"]}
     admissible=tuple(sorted((c for c in candidates if not set(initial_reject.get(c.intent.ref,()))-RESIZABLE),
                             key=lambda c:c.intent.ref))
@@ -103,7 +103,7 @@ def allocation(registry,pool,obs,now,previous,candidates,reductions,policy,polic
         for c in admissible:
             i=c.intent; v=floor(targets[i.ref]*D(scale)/1000000)
             if v>0: sized.append(replace(i,value=v,risk=risk_for(i,v)))
-        r=evaluate(registry,pool,obs,now,previous,tuple(sized)+excluded+reductions,review=review)
+        r=evaluate(registry,pool,obs,now,previous,tuple(sized)+excluded+reductions,review=review,reduction_capacity=reduction_capacity)
         accepted={x["ref"] for x in r["accepted_fixture_intents"]}
         if r["profile_sha256"]!=initial["profile_sha256"] or r["crisis"]!=initial["crisis"]:
             raise ValueError("profile or crisis changed during allocation")
