@@ -1,3 +1,10 @@
+## Proposed: fictional quote-aware exit capacity (26 Dec 2026)
+
+- Fix: derive reduction capacity from confirmed designated holding quantity times the explicit fixture execution quote, not the obsolete purchase mark. Persist and revalidate the quote/quantity binding during journal replay; retain legacy notional-only previews and old journal compatibility.
+- Preserve: independent attribution, duplicate/import rules, cash and market/crisis vetoes, no overselling or real execution. Allocation carries the same bound; existing fail-closed backup validation includes this narrow field.
+- Test: profitable full/partial, loss-making full, protective crash exit, allocation, oversell, wrong lot, forged capacity, and read-only Trader view. Full regression pending before review.
+- Known limits: 100,000-event/64 MiB journal cutoffs and UI history latency remain separate scale work. Synthetic QA only; no production readiness.
+
 # Monstera project progress and changelog
 
 > **Current production-scope amendment (24 Dec 2026):** [Forecast-only data-purpose boundary](docs/FORECAST_BOUNDARY.md) supersedes earlier real-market paper competition, virtual capital/returns and alternate-feed assumptions. All paper artifacts below are historical or fictional software QA only. No real Kite data may enter a paper ledger. The production Lab remains blocked pending data rights, exact source quality and real workflow timing; no strategy promotion is authorized.

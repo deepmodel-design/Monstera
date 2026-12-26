@@ -151,7 +151,7 @@ class Intent:
             if self.risk != 0: raise ValueError("reduction cannot invent risk credit")
 
 
-def evaluate(registry, pool, obs, now, previous, intents, *, review=None):
+def evaluate(registry, pool, obs, now, previous, intents, *, review=None, reduction_capacity=None):
     """Gross increases checked before netting, never assume sale proceeds or risk relief.
     Results are informational; no fill, allocation, ownership transfer or order created.
     """
@@ -170,6 +170,21 @@ def evaluate(registry, pool, obs, now, previous, intents, *, review=None):
     invalid_data = bool(observation_issues(obs, pool, now)) or "replayed_observation" in issues
     key = profile["profile_sha256"] if profile else None
     lot_by_id = {l.lot_id:l for l in pool.lots if l.designated}
+    # For durable Ledger calls, the confirmed holding units and explicit fixture
+    # quote determine sell capacity, not the old accounting mark. The standalone
+    # legacy notional preview has no unit source and retains its conservative cap.
+    caps = reduction_capacity or {}
+    if type(caps) is not dict:
+        raise ValueError("typed reduction capacity required")
+    requested_lots = {i.lot_id for i in intents if i.direction == "reduce"}
+    for lot_id, cap in caps.items():
+        if lot_id not in requested_lots or lot_id not in lot_by_id or type(cap) is not dict or set(cap) != {"quantity", "quote"}:
+            raise ValueError("foreign reduction capacity")
+        if type(cap["quantity"]) is not int or not 0 < cap["quantity"] <= 10**7:
+            raise ValueError("invalid held quantity")
+        amount(cap["quote"], positive=True)
+        if cap["quote"] != cap["quote"].quantize(D(".01")):
+            raise ValueError("fixture quote cents required")
     known = {l.symbol:(l.sector,l.group,l.median_daily_value) for l in lot_by_id.values()}
     identities = defaultdict(set)
     for i in intents: identities[i.symbol].add((i.sector,i.group,i.adv))
@@ -200,7 +215,9 @@ def evaluate(registry, pool, obs, now, previous, intents, *, review=None):
         else: buys.append(i)
     reductions = []
     for lot_id, group in sorted(sells.items()):
-        if sum((i.value for i in group), D(0)) > lot_by_id[lot_id].marked_value:
+        cap = caps.get(lot_id)
+        ceiling = cap["quantity"] * cap["quote"] if cap is not None else lot_by_id[lot_id].marked_value
+        if sum((i.value for i in group), D(0)) > ceiling:
             for i in group: rejects[i.ref] = ["aggregate_reduction_exceeds_held_value"]
         else: reductions.extend(group)
     # Never cancel a protective reduction by accepting an opposing increase.
@@ -256,7 +273,7 @@ def evaluate(registry, pool, obs, now, previous, intents, *, review=None):
         "lot_id":i.lot_id,"protective":i.protective}
         for i in sorted((*buys,*reductions),key=lambda i:i.ref)]
     by_ref = {i.ref:i for i in intents}
-    return {"mode":MODE,"actual_data":False,"real_approved_strategies":0,"live_approved":False,
+    return {**({"reduction_capacity": caps} if caps else {}), "mode":MODE,"actual_data":False,"real_approved_strategies":0,"live_approved":False,
         "real_risk_increase_allowed":False,"orders":[],"forced_liquidation":False,
         "profile_sha256":key,"observation_sha256":digest(obs),"pool_sha256":digest(pool),
         "intents_sha256":digest(tuple(sorted(intents,key=lambda i:i.ref))),

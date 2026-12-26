@@ -215,6 +215,12 @@ class State:
             c=decode_crisis(p["crisis"])
             if canonical(c)!=canonical(source["crisis"]) or c.at<self.crisis.at or c.at>p["at"]:
                 raise ValueError("invalid crisis state")
+            # Old immutable journals had no quote-capacity field. For new reports,
+            # verify the exact quantity/quote binding before trusting the action.
+            if "reduction_capacity" in source:
+                caps=quoted_reduction_capacity(self.snapshot(),intents,p["prices"])
+                if not caps or canonical(caps)!=canonical(source["reduction_capacity"]):
+                    raise ValueError("reduction capacity differs from confirmed holdings and quote")
             expected=derive_actions(source,intents,p["prices"],p["at"])
             if canonical(expected)!=canonical(p["actions"]):raise ValueError("action mismatch")
             extra_refs=set();links={};prepared_by_action={}
@@ -337,6 +343,22 @@ class State:
         else:raise ValueError("foreign reconciliation event")
 
 
+def quoted_reduction_capacity(snapshot, intents, prices):
+    """Bind only held, correctly attributed lots to the current fixture quote.
+    Missing quotes do not grant additional capacity. Replay recomputes this
+    map from the confirmed state before accepting the source.
+    """
+    holdings={h["lot_id"]:h for h in snapshot["holdings"]}
+    caps={}
+    for i in intents:
+        if i.direction!="reduce" or i.symbol not in prices:continue
+        h=holdings.get(i.lot_id)
+        if h is None or (h["symbol"],h["strategy"],h["version"],h["horizon"])!=(i.symbol,i.strategy,i.version,i.horizon):continue
+        quote=D(prices[i.symbol]);money(quote,True)
+        caps[i.lot_id]={"quantity":h["quantity"],"quote":quote}
+    return caps
+
+
 def derive_actions(source,intents,prices,now):
     """Convert accepted unmatched marked value to fixture units, never an order."""
     by_ref={i.ref:i for i in intents};out=[]
@@ -429,13 +451,14 @@ class Ledger:
     def state(self):return self.inspect()[1]
 
     def _batch(self,registry,obs,now,intents,prices,review=None,integration=None,expected_source=None):
-        s=self.state();pool=s.snapshot()["pool"]
+        s=self.state();snapshot=s.snapshot();pool=snapshot["pool"]
         if now<s.at:raise ValueError("ledger time moved backwards")
-        source=evaluate(registry,pool,obs,now,s.crisis,intents,review=review)
+        for k,v in prices.items():ident(k);money(v,True)
+        caps=quoted_reduction_capacity(snapshot,intents,prices)
+        source=evaluate(registry,pool,obs,now,s.crisis,intents,review=review,reduction_capacity=caps)
         if expected_source is not None and canonical(source)!=canonical(expected_source):raise ValueError("central recomputation mismatch")
         if "replayed_observation" in source["observation_issues"]:raise ValueError("fresh source required")
         if any(i.ref in s.intents for i in intents):raise ValueError("duplicate signal source")
-        for k,v in prices.items():ident(k);money(v,True)
         normalized={k:str(v) for k,v in prices.items()}
         actions=derive_actions(source,intents,normalized,now)
         payload={"at":now,"source":source,"source_sha256":digest(source),"intents":intents,
@@ -468,7 +491,8 @@ class Ledger:
 
     def allocate_batch(self,registry,obs,now,candidates,reductions,policy,policy_sha256,prices,review=None):
         s=self.state()
-        r=allocation(registry,s.snapshot()["pool"],obs,now,s.crisis,candidates,reductions,policy,policy_sha256,review=review)
+        r=allocation(registry,s.snapshot()["pool"],obs,now,s.crisis,candidates,reductions,policy,policy_sha256,review=review,
+            reduction_capacity=quoted_reduction_capacity(s.snapshot(),reductions,prices))
         integration={"kind":"allocation","report":r,"report_sha256":digest(r),"candidates":candidates,"reductions":reductions}
         return self._batch(registry,obs,now,r["central_inputs"],prices,review,integration,r["central"])
 
@@ -481,7 +505,8 @@ class Ledger:
             candidates.append(Candidate(p["proposed"],digest(obs),opportunity,regime_fit))
             specs.append({"plan_sha256":key,"original_intent":intent,"conditions":conditions,"preview_sha256":p["preview_sha256"]})
         candidates=tuple(candidates)
-        r=allocation(registry,s.snapshot()["pool"],obs,now,s.crisis,candidates,reductions,policy,policy_sha256,review=review)
+        r=allocation(registry,s.snapshot()["pool"],obs,now,s.crisis,candidates,reductions,policy,policy_sha256,review=review,
+            reduction_capacity=quoted_reduction_capacity(s.snapshot(),reductions,prices))
         integration={"kind":"scaled_allocation","report":r,"report_sha256":digest(r),"candidates":candidates,
                      "reductions":reductions,"scale_specs":specs}
         return self._batch(registry,obs,now,r["central_inputs"],prices,review,integration,r["central"])
