@@ -1,0 +1,21 @@
+{
+  "cycles": 1000,
+  "positions_completed": 2000,
+  "confirmed_fills": 5000,
+  "records": 8001,
+  "peak_overlapping_positions": 2,
+  "partial_reductions": 1000,
+  "risk_admission_batches": 3000,
+  "nav": "96750.00",
+  "realized_by_strategy": {
+    "FIXTURE_A:v1:swing": "-150.00",
+    "FIXTURE_B:v1:intraday": "-3100.00"
+  },
+  "warm_seconds": 254.765,
+  "cold_seconds": 2.115,
+  "peak_rss_kib": 74152,
+  "exact_independent_cash_attribution": true,
+  "exact_legacy_accounting_comparison": true,
+  "exact_cold_replay": true,
+  "limits": "fictional two registered strategy/horizon pairs, 2 symbols, max 2 overlapping positions, 1 partial split per cycle; no production or installed app"
+}
