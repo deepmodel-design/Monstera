@@ -11,6 +11,7 @@ on:
       - proposal/typed-risk-admission
       - proposal/typed-risk-multiposition
       - proposal/typed-risk-history-view
+      - proposal/typed-risk-history-index
 permissions:
   contents: read
 concurrency:

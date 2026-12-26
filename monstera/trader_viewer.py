@@ -1,6 +1,8 @@
 """Private, read-only local Trader UI. Approved-only default; explicit fixture mode."""
 from pathlib import Path
 from contextlib import contextmanager
+from concurrent.futures import ThreadPoolExecutor
+from threading import Lock
 from datetime import datetime,timezone
 from decimal import Decimal as D
 from html import escape
@@ -18,6 +20,7 @@ from .fixture_history import verified
 from .typed_fixture_journal import _receipt
 from .typed_fixture_receipt_store import TypedReceiptStore
 from .typed_risk_fixture_ledger import TypedRiskFixtureLedger
+from .typed_fixture_history_index import TypedHistoryIndex
 
 MODE="FICTIONAL_TRADER_VIEWER"
 TABS=(("overview","Overview"),("portfolio","Portfolio"),("strategies","Strategies"),("risk","Risk & crisis"),
@@ -293,17 +296,65 @@ def indexed_history(projection,query):
 
 
 class TypedHistoryProjection:
-    """Explicit, caller-pinned synthetic receipt read-only view. No default route,
-    no reuse across HTTP request threads; opens verified store per request.
-    Cold replay cost is intentionally not hidden as an indexed path.
+    """Explicit pinned fictional view. One worker owns its SQLite connections;
+    HTTP threads never share a connection or cached source state directly.
+    Every page still checks the exact locked independent authority and journal.
+    A source failure discards the cache, not the pinned receipt.
     """
     def __init__(self,journal,authority,expected_receipt):
         self.journal=no_symlink(journal);self.authority=no_symlink(authority)
-        self.receipt=_receipt(expected_receipt)
+        self._receipt=_receipt(expected_receipt)
+        self._worker=ThreadPoolExecutor(max_workers=1,thread_name_prefix="typed-history")
+        self._gate=Lock();self._closed=False
+        self._store=None;self._ledger=None;self._index=None;self._identity=None
+
+    def _source_identity(self):
+        result=[]
+        for p in (self.journal,self.authority):
+            no_symlink(p)
+            if not p.is_file():raise ValueError("missing named typed history source")
+            st=p.stat();result.append((st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns,st.st_ctime_ns))
+        if result[0][:2]==result[1][:2]:raise ValueError("distinct typed history files required")
+        return tuple(result)
+
+    def _release(self):
+        if self._index is not None:self._index.close()
+        if self._store is not None:self._store.close()
+        self._index=None;self._store=None;self._ledger=None
+
+    def _page(self,params):
+        try:
+            identity=self._source_identity()
+            if self._identity is None:self._identity=identity
+            if identity!=self._identity:
+                if any(a[:2]!=b[:2] for a,b in zip(identity,self._identity)):
+                    raise ValueError("typed history source path replaced; explicit reopen required")
+                raise ValueError("stale typed history source modified; explicit reopen required")
+            if self._store is None:
+                self._store=TypedReceiptStore(self.journal,self.authority)
+                self._ledger=TypedRiskFixtureLedger(self._store,expected_receipt=self._receipt)
+                self._index=TypedHistoryIndex()
+            result=self._ledger._indexed_history_page(self._index,**params)
+            if self._source_identity()!=identity:raise ValueError("typed history source replaced during read")
+            return result
+        except (ValueError,KeyError,TypeError,OSError,ArithmeticError,sqlite3.Error,RuntimeError):
+            # Never reuse a cache following an unverifiable source or query.
+            # The pinned identity persists, even if a later request follows.
+            self._release();raise
+
     def page(self,**params):
-        with TypedReceiptStore(self.journal,self.authority) as store:
-            ledger=TypedRiskFixtureLedger(store,expected_receipt=self.receipt)
-            return ledger.history_page(**params)
+        # Serialize submissions to bound the worker queue as well as preserve
+        # SQLite's thread affinity. Existing HTTP origin/session checks apply.
+        with self._gate:
+            if self._closed:raise ValueError("typed history viewer is closed")
+            return self._worker.submit(self._page,params).result()
+
+    def close(self):
+        with self._gate:
+            if self._closed:return
+            self._closed=True
+            try:self._worker.submit(self._release).result()
+            finally:self._worker.shutdown(wait=True)
 
 def typed_history(projection,query):
     q=parse_qs(query,keep_blank_values=True,max_num_fields=5)
@@ -319,7 +370,7 @@ def typed_history(projection,query):
     form='<form class="filters" method="get" action="/fixture-typed-history">'+''.join(f'<label>{e(k.title())}<input name="{e(k)}" value="{e(raw.get(k,""))}" maxlength="48"></label>' for k in ("symbol","strategy","horizon"))+'<button type="submit">Apply filters</button></form>'
     next_params={k:raw[k] for k in ("symbol","strategy","horizon","limit") if k in raw}
     next_link=('<p><a class="button" href="/fixture-typed-history?'+e(urlencode({**next_params,"cursor":json.dumps(result["next_cursor"],separators=(",",":"))}))+'">Next page</a></p>' if result["next_cursor"] else "")
-    body=page("Verified typed fictional fill history",'<p>Exact pinned receipt · Matching confirmed fills: '+e(result["total"])+' · Read-only synthetic evidence. Cold verification per request; no actual data, live orders or production readiness.</p>'+form+
+    body=page("Verified typed fictional fill history",'<p>Exact pinned receipt · Matching confirmed fills: '+e(result["total"])+' · Read-only synthetic evidence. Exact source verification per request; session-local indexed pages, no actual data, live orders or production readiness.</p>'+form+
         table(("Fill","Original action ref","Effective action ref","Symbol","Strategy","Horizon","Direction","Quantity","Price units","Fees","Execution tick"),rows)+next_link)
     return shell(body,"Typed history","history",True)
 
@@ -379,6 +430,10 @@ class TraderServer(ThreadingHTTPServer):
         self.typed_history=typed_history
         super().__init__(("127.0.0.1",port),TraderHandler)
         self.expected_host=f"127.0.0.1:{self.server_port}"
+    def server_close(self):
+        try:super().server_close()
+        finally:
+            if self.typed_history is not None:self.typed_history.close()
     @property
     def launch_url(self):return "http://"+self.expected_host+"/?key="+self.session
 

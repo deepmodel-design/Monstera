@@ -11,7 +11,7 @@ MODULES=("__init__","access","agents","agents_demo","alerts","allocation","centr
     "forecast","forecast_research","forecast_worker","fundamentals","ingest","journal","ledger",
     "models","private_worker","profiles","reconciliation","replay","reporting","runner",
     "scale_book","scaling","scenario","state","strategy_catalog","strategy_lab","trader_risk",
-    "trader_viewer","typed_fixture_journal","typed_fixture_receipt_store","typed_risk_fixture_ledger","terminal","universe","validation","validation_demo")
+    "trader_viewer","typed_fixture_history_index","typed_fixture_journal","typed_fixture_receipt_store","typed_risk_fixture_ledger","terminal","universe","validation","validation_demo")
 FILES=tuple(sorted(("__main__.py",*(f"monstera/{m}.py" for m in MODULES))))
 
 def build(source):

@@ -74,3 +74,30 @@ class TypedTraderViewerTests(unittest.TestCase):
                         with op.open(base+'/fixture-typed-history',timeout=5) as r:body=r.read().decode()
                         self.assertIn('Typed history unavailable',body);self.assertNotIn('FIXTURE_BUY_',body)
                 finally:server.shutdown();t.join(5)
+    def test_installed_warm_cache_refuses_advanced_source(self):
+        data=pkg.build(ROOT);artifact=self.p/'candidate.pyz';artifact.write_bytes(data)
+        install=pkg.TraderInstallation(self.p/'program');sha=pkg.sha(data);install.activate(artifact,sha)
+        proc=subprocess.Popen([sys.executable,'-I','-S',str(install.artifact(sha)),'--state-dir',str(self.p/'nonexistent-legacy'),
+            '--typed-journal',str(self.jp),'--typed-authority',str(self.ap),'--typed-receipt',str(self.rp),'--port','0'],
+            stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+        try:
+            u=proc.stdout.readline().strip();self.assertTrue(u.startswith('http://127.0.0.1:'),u)
+            op=build_opener(ProxyHandler({}),HTTPCookieProcessor(CookieJar()))
+            with op.open(u,timeout=5) as r:base=r.url.rstrip('/')
+            path=base+'/fixture-typed-history?symbol=FIXTURE_X&limit=2'
+            with op.open(path,timeout=5) as r:
+                body=r.read().decode();self.assertIn('Matching confirmed fills: 9',body)
+            next_path=base+html.unescape(re.search(r'href="([^"]+)">Next page</a>',body).group(1))
+            with op.open(next_path,timeout=5) as r:self.assertIn('Matching confirmed fills: 9',r.read().decode())
+            # Real external fixture source change, not a mocked stale flag.
+            with TypedReceiptStore(self.jp,self.ap) as st:
+                ledger=TypedRiskFixtureLedger(st,expected_receipt=self.receipt)
+                multi_cycle(ledger,self.reg,self.key,3)
+            updated=self.hashes()
+            for path in (next_path,base+'/fixture-typed-history'):
+                with op.open(path,timeout=5) as r:
+                    body=r.read().decode()
+                    self.assertIn('Typed history unavailable',body);self.assertNotIn('FIXTURE_BUY_',body)
+            self.assertEqual(updated,self.hashes())
+        finally:proc.terminate();proc.communicate(timeout=10)
+        self.assertFalse((self.p/'nonexistent-legacy').exists())

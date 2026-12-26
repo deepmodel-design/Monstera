@@ -11,6 +11,7 @@ from .trader_risk import ident
 from .typed_fixture_receipt_store import TypedReceiptStore
 from .typed_fixture_journal import _receipt
 from .fixture_semantic_checkpoint import state_payload
+from .typed_fixture_history_index import TypedHistoryIndex
 
 class TypedRiskFixtureLedger:
     def __init__(self,store,*,expected_receipt):
@@ -35,6 +36,8 @@ class TypedRiskFixtureLedger:
                 elif kind=='fill':out=(s.imports.get(fill.ref)==fill or digest(fill) in s.exceptions or digest(fill) in s.review_refs)
                 elif kind=='semantic':out=state_payload(s)
                 elif kind=='history':out=self._history_locked(s,query)
+                elif kind=='indexed_history':
+                    index,scope=query;out=index.page(s,expected,scope)
                 else:raise ValueError("unknown bounded read")
                 st._assert_same_file();j._db.execute("COMMIT");db.execute("COMMIT")
                 return out
@@ -54,6 +57,15 @@ class TypedRiskFixtureLedger:
         receipt and query. Scans verified in-memory state; not a million-row
         indexed query or new durable authority. No actual trading data.
         """
+        return self._read_view('history',query=self._history_query(limit,symbol,strategy,horizon,cursor))
+
+    def _indexed_history_page(self,index,*,limit=100,symbol=None,strategy=None,horizon=None,cursor=None):
+        # Explicit private viewer cache only; the original reference scan remains
+        # available for independent comparison. Shared cursor contract is exact.
+        if type(index) is not TypedHistoryIndex:raise ValueError("private typed history index required")
+        return self._read_view('indexed_history',query=(index,self._history_query(limit,symbol,strategy,horizon,cursor)))
+
+    def _history_query(self,limit,symbol,strategy,horizon,cursor):
         if type(limit) is not int or not 1<=limit<=100:raise ValueError("bounded history limit")
         for v in (symbol,strategy):
             if v is not None:ident(v)
@@ -62,9 +74,9 @@ class TypedRiskFixtureLedger:
         binding=digest({"receipt":self._receipt,"filters":filters})
         after=None
         if cursor is not None:
-            if type(cursor) is not dict or set(cursor)!={"binding","at","ref"} or cursor["binding"]!=binding or type(cursor["at"]) is not int or cursor["at"]<0:raise ValueError("stale or malformed history cursor")
+            if type(cursor) is not dict or set(cursor)!={"binding","at","ref"} or cursor["binding"]!=binding or type(cursor["at"]) is not int or not 0<=cursor["at"]<=10**12:raise ValueError("stale or malformed history cursor")
             ident(cursor["ref"]);after=(cursor["at"],cursor["ref"])
-        return self._read_view('history',query=(limit,filters,binding,after))
+        return limit,filters,binding,after
 
     def _history_locked(self,state,query):
         limit,filters,binding,after=query
