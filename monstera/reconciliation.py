@@ -469,6 +469,26 @@ def validate_allocation_integration(integration,source,intents):
     return set(original)|{i.ref for i in reductions}
 
 
+def build_fixture_batch(snapshot,at,crisis,duplicate_intent,registry,obs,now,intents,prices,
+                        review=None,integration=None,expected_source=None):
+    """Shared existing fictional central-risk admission; caller must bind exact source state on commit."""
+    pool=snapshot["pool"]
+    if now<at:raise ValueError("ledger time moved backwards")
+    for k,v in prices.items():ident(k);money(v,True)
+    caps=quoted_reduction_capacity(snapshot,intents,prices)
+    source=evaluate(registry,pool,obs,now,crisis,intents,review=review,reduction_capacity=caps)
+    if expected_source is not None and canonical(source)!=canonical(expected_source):raise ValueError("central recomputation mismatch")
+    if "replayed_observation" in source["observation_issues"]:raise ValueError("fresh source required")
+    if duplicate_intent:raise ValueError("duplicate signal source")
+    normalized={k:str(v) for k,v in prices.items()}
+    actions=derive_actions(source,intents,normalized,now)
+    payload={"at":now,"source":source,"source_sha256":digest(source),"intents":intents,
+             "prices":normalized,"actions":actions,"crisis":source["crisis"],
+             "previous_crisis_sha256":digest(crisis),"observation":obs}
+    if integration is not None:payload["integration"]=integration
+    return payload,actions
+
+
 class Ledger:
     def __init__(self,root):self.path=Path(root)/"fixture-reconciliation.sqlite3"
 
@@ -504,20 +524,9 @@ class Ledger:
     def state(self):return self.inspect()[1]
 
     def _batch(self,registry,obs,now,intents,prices,review=None,integration=None,expected_source=None):
-        s=self.state();snapshot=s.snapshot();pool=snapshot["pool"]
-        if now<s.at:raise ValueError("ledger time moved backwards")
-        for k,v in prices.items():ident(k);money(v,True)
-        caps=quoted_reduction_capacity(snapshot,intents,prices)
-        source=evaluate(registry,pool,obs,now,s.crisis,intents,review=review,reduction_capacity=caps)
-        if expected_source is not None and canonical(source)!=canonical(expected_source):raise ValueError("central recomputation mismatch")
-        if "replayed_observation" in source["observation_issues"]:raise ValueError("fresh source required")
-        if any(i.ref in s.intents for i in intents):raise ValueError("duplicate signal source")
-        normalized={k:str(v) for k,v in prices.items()}
-        actions=derive_actions(source,intents,normalized,now)
-        payload={"at":now,"source":source,"source_sha256":digest(source),"intents":intents,
-                    "prices":normalized,"actions":actions,"crisis":source["crisis"],
-                    "previous_crisis_sha256":digest(s.crisis),"observation":obs}
-        if integration is not None:payload["integration"]=integration
+        s=self.state()
+        payload,actions=build_fixture_batch(s.snapshot(),s.at,s.crisis,any(i.ref in s.intents for i in intents),
+            registry,obs,now,intents,prices,review,integration,expected_source)
         self._event("fixture_batch",payload)
         return actions
 

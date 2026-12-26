@@ -1,0 +1,21 @@
+{
+  "round_trips": 1000,
+  "confirmed_fills": 2000,
+  "records": 4001,
+  "strategies": {
+    "FIXTURE_A:swing": 500,
+    "FIXTURE_B:intraday": 500
+  },
+  "exit_quotes": {
+    "9": 334,
+    "10": 333,
+    "11": 333
+  },
+  "expected_nav": "99896.00",
+  "warm_seconds": 154.723,
+  "cold_seconds": 1.049,
+  "exact_independent_accounting": true,
+  "exact_durable_replay": true,
+  "peak_rss_kib": 43264,
+  "limits": "only two actually registered fictional strategy/horizon pairs, one fictional security, sequential positions, no installed app or million-scale changing fills"
+}
