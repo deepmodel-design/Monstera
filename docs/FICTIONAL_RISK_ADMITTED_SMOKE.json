@@ -1,0 +1,10 @@
+{
+  "round_trips": 100,
+  "fills": 200,
+  "records": 401,
+  "expected_nav": "1190.00",
+  "full_risk_admission": true,
+  "typed_persistent_replay": true,
+  "seconds": 89.97,
+  "limits": "one fictional profile, one security, alternating flat and +1 exit quote, 100 sequential round trips; NOT million-scale changing fills or installed app"
+}

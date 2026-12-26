@@ -8,6 +8,7 @@ on:
       - proposal/semantic-fixture-checkpoint
       - proposal/typed-fixture-journal
       - proposal/typed-receipt-store
+      - proposal/typed-risk-admission
 permissions:
   contents: read
 concurrency:

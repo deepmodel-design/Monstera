@@ -1,0 +1,17 @@
+{
+  "records": 2000000,
+  "seed_records": 6,
+  "clock_records": 1999994,
+  "build_seconds": 126.937,
+  "backup_seconds": 43.027,
+  "restore_seconds": 64.001,
+  "stale_refusal_seconds": 0.001,
+  "restored_cold_check_seconds": 27.595,
+  "exact_restored_state": true,
+  "exact_receipt": true,
+  "older_snapshot_refused": true,
+  "restored_both_integrity": "ok",
+  "snapshot_bytes": 577912832,
+  "peak_rss_kib": 28160,
+  "limits": "fictional seed plus mostly clocks; not changing fills; no external trust root or encryption guarantee"
+}
