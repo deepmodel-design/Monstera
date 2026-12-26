@@ -9,6 +9,7 @@ on:
       - proposal/typed-fixture-journal
       - proposal/typed-receipt-store
       - proposal/typed-risk-admission
+      - proposal/typed-risk-multiposition
 permissions:
   contents: read
 concurrency:

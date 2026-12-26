@@ -548,6 +548,8 @@
         "docs/FICTIONAL_TYPED_RECEIPT_SCALE.json": "d41beb32f8c6643926be3d46377c35cb93858d44db4c114f8b206db9c8084850",
         "docs/FICTIONAL_TYPED_RECEIPT_STORE.md": "94a84e5205213f3ce5e28d861d7385a4df55afc4d2291e0ef6fe4fc684e4afcc",
         "docs/FICTIONAL_TYPED_RISK_ADMISSION.md": "e7f25f0b7ca57bfb230040223be20145f896cf17c80f7839bdeb311c0469d765",
+        "docs/FICTIONAL_TYPED_RISK_MULTIPOSITION.md": "cdf03ed22299b9d5763445fa6c1ccf16836edd97fbba8bad0c89ce1b7f456959",
+        "docs/FICTIONAL_TYPED_RISK_MULTIPOSITION_SCALE.json": "d162c19838953fc4952469c9860fe7da781d9d2884dd9dff8b627d7de752034e",
         "docs/FICTIONAL_TYPED_RISK_SCALE.json": "3f600de88b7987ae52dbccb7e63746832842c6b1f81589a2c56be837372ab659",
         "monstera/fixture_accounting_book.py": "a71e6340a37e9bb7e26a8a44f1d0c33d264a98fb0df83b5665886e503a910433",
         "monstera/fixture_semantic_checkpoint.py": "cffc6f98fb36eb802e2520c0dc603b225603ecfd7aed700fa9da3c7d545ef107",
@@ -564,14 +566,15 @@
         "tests/test_typed_fixture_journal.py": "ce78508d7cfa17621f2308b46abce927e5d001fa6c5d45b2f05992e1105a4108",
         "tests/test_typed_fixture_receipt_store.py": "e9fe8f724737c47ef4b3d7a34ad8748c4c0625f67c4bf7f43b44001cabd9b71c",
         "tests/test_typed_risk_concurrency.py": "437e5ce6fb14129c307d186c7069a19855baec47e1745986f912184b470d72f8",
-        "tests/test_typed_risk_fixture_ledger.py": "38d2bbdde33a9f25cc7539177fab1f03fd8aab68b2f27e77c51f60ed95a71c52"
+        "tests/test_typed_risk_fixture_ledger.py": "38d2bbdde33a9f25cc7539177fab1f03fd8aab68b2f27e77c51f60ed95a71c52",
+        "tests/test_typed_risk_multiposition.py": "7ab34ea08f935a7efc12eaf2a520d98233ae667505b0926ea84c6723498c23cc"
       },
       "id": "reconcile",
       "prs": [
         16,
         17
       ],
-      "remaining": "Fictional typed journal and receipt recovery verified at 2M mostly clocks, including major paired backup/restore. Actual typed central-risk admission verified for 1,000 sequential fictional round trips across two registered strategy/horizon pairs and exact independent accounting/replay, including 25 synchronized independent writer races; million-scale changing fills, encrypted backup, installed app, real read-only import and owner controls remain unproved.",
+      "remaining": "Fictional typed journal and receipt recovery verified at 2M mostly clocks, including major paired backup/restore. Actual typed central-risk admission verified for 1,000 sequential fictional round trips across two registered strategy/horizon pairs and exact independent accounting/replay, including 25 synchronized independent writer races; million-scale changing fills, encrypted backup, installed app, real read-only import and owner controls remain unproved. Additional actual multi-position test: 2,000 completed positions, 5,000 fills, max two overlapping positions and 1,000 partial closes; exact cash attribution and cold replay. Not integrated installed app.",
       "title": "Explicit actual fills, conflicts and immutable corrections"
     },
     {
