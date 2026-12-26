@@ -615,7 +615,7 @@
         "packaging/native_windows/trader_native_http_qa.py": "18416aa2a3e0fd680c8616288d509e0734fbc72c01ad6ee074020949a3b56597",
         "packaging/native_windows/trader_tool.py": "3a9dd27b51dc8a94e44374ae990deb04b7aaf97c1018e00b7a2ae1d087a9c57f",
         "packaging/trader_entry.py": "d934123aa341cbf23ab77bcf0068260e5f92a1734e07749c58b4a29bccb637b5",
-        "packaging/trader_package.py": "9ac2196be703a0207a88282957bc6f446e5eee5ecc67f2f81ccf57a1b495a90b",
+        "packaging/trader_package.py": "ba99f82c63427a293277861298a4fe17d2c88003c3f6f88d50fa9f629f984ddd",
         "packaging/viewer_entry.py": "f1421e841c58a2716d074087f3394d45daebc02604d2ff77de1c8fa724af1827",
         "packaging/viewer_package.py": "329365509586e6beeedf122b689b69d1d874e4d3adeac89187156b2bfd62bdcb",
         "packaging/windows_browser_fixture.py": "236f98640df74eb6526c088298f5e7086a3b5243fc4436871d9201e4016eced3",
